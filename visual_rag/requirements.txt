@@ -1,0 +1,10 @@
+psycopg[binary]
+pgvector
+sentence-transformers
+transformers
+open_clip_torch
+fastapi
+uvicorn
+pandas
+pyarrow
+streamlit

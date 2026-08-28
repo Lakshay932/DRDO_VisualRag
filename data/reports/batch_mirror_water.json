@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-08-16T08:46:19.699411+00:00",
+  "funnel": {
+    "attempted": 500,
+    "verified": 457,
+    "flagged_vlm_disagreement": 0,
+    "rejected_duplicate": 43,
+    "rejected_quality": 0
+  },
+  "survival_rate": 0.914,
+  "difficulty_histogram": {
+    "1": 3,
+    "2": 148,
+    "3": 168,
+    "4": 137,
+    "5": 1
+  },
+  "subtype_difficulty_heatmap": {
+    "arrow_diagonal_anti": {
+      "3": 1
+    },
+    "arrow_diagonal_main": {
+      "3": 1
+    },
+    "arrow_horizontal": {
+      "1": 1,
+      "2": 17
+    },
+    "arrow_vertical": {
+      "2": 17,
+      "3": 3
+    },
+    "flag_diagonal_anti": {
+      "3": 1
+    },
+    "flag_diagonal_main": {
+      "3": 1
+    },
+    "flag_horizontal": {
+      "2": 17,
+      "3": 3
+    },
+    "flag_vertical": {
+      "2": 15,
+      "3": 2
+    },
+    "hook_diagonal_anti": {
+      "3": 1
+    },
+    "hook_diagonal_main": {
+      "2": 1
+    },
+    "hook_horizontal": {
+      "2": 16,
+      "3": 2
+    },
+    "hook_vertical": {
+      "2": 16,
+      "3": 3
+    },
+    "notch_diagonal_anti": {
+      "3": 1
+    },
+    "notch_diagonal_main": {
+      "3": 1
+    },
+    "notch_horizontal": {
+      "2": 15,
+      "3": 4
+    },
+    "notch_vertical": {
+      "1": 2,
+      "2": 8,
+      "3": 3
+    },
+    "procedural_diagonal_anti": {
+      "4": 46
+    },
+    "procedural_diagonal_main": {
+      "4": 33,
+      "5": 1
+    },
+    "procedural_horizontal": {
+      "3": 76,
+      "4": 32
+    },
+    "procedural_vertical": {
+      "3": 60,
+      "4": 26
+    },
+    "step_diagonal_anti": {
+      "3": 1
+    },
+    "step_diagonal_main": {
+      "3": 1
+    },
+    "step_horizontal": {
+      "2": 16,
+      "3": 2
+    },
+    "step_vertical": {
+      "2": 10,
+      "3": 1
+    }
+  },
+  "distractor_rule_histogram": {
+    "glide_reflection": 185,
+    "identical_copy": 152,
+    "partial_reflection": 152,
+    "rotated_180": 175,
+    "rotated_90": 170,
+    "scaled_reflection": 188,
+    "shifted_reflection": 166,
+    "wrong_axis": 183
+  },
+  "elapsed_seconds": 100.73,
+  "verified_per_hour": 16333.0
+}

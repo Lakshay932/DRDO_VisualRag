@@ -1,0 +1,634 @@
+{
+  "generated_at": "2026-08-16T08:44:30.362581+00:00",
+  "funnel": {
+    "attempted": 500,
+    "verified": 500,
+    "flagged_vlm_disagreement": 0,
+    "rejected_duplicate": 0,
+    "rejected_quality": 0
+  },
+  "survival_rate": 1.0,
+  "difficulty_histogram": {
+    "2": 116,
+    "3": 152,
+    "4": 136,
+    "5": 96
+  },
+  "subtype_difficulty_heatmap": {
+    "diagonal_1punch_circle": {
+      "2": 2,
+      "3": 1
+    },
+    "diagonal_1punch_shapes": {
+      "2": 3,
+      "3": 5
+    },
+    "diagonal_1punch_square": {
+      "2": 2
+    },
+    "diagonal_2punch_circle": {
+      "2": 2,
+      "3": 1
+    },
+    "diagonal_2punch_shapes": {
+      "3": 9
+    },
+    "diagonal_2punch_square": {
+      "2": 3,
+      "3": 1
+    },
+    "diagonal_3punch_circle": {
+      "2": 1,
+      "3": 2
+    },
+    "diagonal_3punch_shapes": {
+      "3": 12
+    },
+    "diagonal_3punch_square": {
+      "2": 2,
+      "3": 1
+    },
+    "diagonal_4punch_circle": {
+      "3": 1,
+      "4": 1
+    },
+    "diagonal_4punch_shapes": {
+      "3": 7,
+      "4": 2
+    },
+    "diagonal_4punch_square": {
+      "3": 1
+    },
+    "horizontal_1punch_circle": {
+      "2": 2
+    },
+    "horizontal_1punch_rectangle_2_1": {
+      "2": 3
+    },
+    "horizontal_1punch_shapes": {
+      "2": 8
+    },
+    "horizontal_1punch_square": {
+      "2": 3
+    },
+    "horizontal_2punch_circle": {
+      "2": 1
+    },
+    "horizontal_2punch_rectangle_2_1": {
+      "2": 2
+    },
+    "horizontal_2punch_shapes": {
+      "2": 6
+    },
+    "horizontal_2punch_square": {
+      "2": 1
+    },
+    "horizontal_3punch_circle": {
+      "2": 3,
+      "3": 1
+    },
+    "horizontal_3punch_rectangle_2_1": {
+      "2": 3
+    },
+    "horizontal_3punch_shapes": {
+      "2": 9,
+      "3": 7
+    },
+    "horizontal_3punch_square": {
+      "2": 1
+    },
+    "horizontal_4punch_circle": {
+      "2": 2,
+      "3": 1
+    },
+    "horizontal_4punch_rectangle_2_1": {
+      "3": 2
+    },
+    "horizontal_4punch_shapes": {
+      "3": 6
+    },
+    "horizontal_4punch_square": {
+      "2": 1,
+      "3": 5
+    },
+    "horizontal_horizontal_1punch_rectangle_2_1": {
+      "3": 1
+    },
+    "horizontal_horizontal_1punch_shapes": {
+      "2": 1,
+      "3": 5
+    },
+    "horizontal_horizontal_1punch_square": {
+      "2": 1
+    },
+    "horizontal_horizontal_2punch_rectangle_2_1": {
+      "3": 2
+    },
+    "horizontal_horizontal_2punch_shapes": {
+      "3": 5
+    },
+    "horizontal_horizontal_2punch_square": {
+      "3": 1
+    },
+    "horizontal_horizontal_3punch_rectangle_2_1": {
+      "3": 2
+    },
+    "horizontal_horizontal_3punch_shapes": {
+      "3": 2,
+      "4": 8
+    },
+    "horizontal_horizontal_3punch_square": {
+      "3": 1,
+      "4": 1
+    },
+    "horizontal_horizontal_4punch_rectangle_2_1": {
+      "4": 4
+    },
+    "horizontal_horizontal_4punch_shapes": {
+      "4": 6
+    },
+    "horizontal_horizontal_4punch_square": {
+      "4": 1
+    },
+    "horizontal_horizontal_horizontal_1punch_shapes": {
+      "4": 2
+    },
+    "horizontal_horizontal_horizontal_1punch_square": {
+      "4": 2
+    },
+    "horizontal_horizontal_horizontal_2punch_shapes": {
+      "5": 2
+    },
+    "horizontal_horizontal_horizontal_3punch_shapes": {
+      "5": 4
+    },
+    "horizontal_horizontal_horizontal_4punch_shapes": {
+      "5": 2
+    },
+    "horizontal_horizontal_horizontal_4punch_square": {
+      "5": 4
+    },
+    "horizontal_horizontal_vertical_1punch_rectangle_2_1": {
+      "4": 1
+    },
+    "horizontal_horizontal_vertical_1punch_shapes": {
+      "4": 1
+    },
+    "horizontal_horizontal_vertical_1punch_square": {
+      "4": 2
+    },
+    "horizontal_horizontal_vertical_2punch_rectangle_2_1": {
+      "4": 2
+    },
+    "horizontal_horizontal_vertical_2punch_square": {
+      "4": 2
+    },
+    "horizontal_horizontal_vertical_3punch_rectangle_2_1": {
+      "4": 2
+    },
+    "horizontal_horizontal_vertical_3punch_shapes": {
+      "4": 1
+    },
+    "horizontal_horizontal_vertical_3punch_square": {
+      "4": 2
+    },
+    "horizontal_horizontal_vertical_horizontal_3punch_square": {
+      "5": 2
+    },
+    "horizontal_horizontal_vertical_horizontal_4punch_square": {
+      "5": 1
+    },
+    "horizontal_horizontal_vertical_vertical_2punch_square": {
+      "5": 1
+    },
+    "horizontal_horizontal_vertical_vertical_3punch_rectangle_2_1": {
+      "5": 2
+    },
+    "horizontal_vertical_1punch_shapes": {
+      "3": 6
+    },
+    "horizontal_vertical_1punch_square": {
+      "3": 1
+    },
+    "horizontal_vertical_2punch_circle": {
+      "3": 1
+    },
+    "horizontal_vertical_2punch_shapes": {
+      "3": 3
+    },
+    "horizontal_vertical_2punch_square": {
+      "3": 1
+    },
+    "horizontal_vertical_3punch_shapes": {
+      "4": 6
+    },
+    "horizontal_vertical_3punch_square": {
+      "3": 1,
+      "4": 1
+    },
+    "horizontal_vertical_4punch_rectangle_2_1": {
+      "4": 1
+    },
+    "horizontal_vertical_4punch_shapes": {
+      "4": 6
+    },
+    "horizontal_vertical_diagonal_1punch_circle": {
+      "4": 1
+    },
+    "horizontal_vertical_diagonal_1punch_square": {
+      "4": 1
+    },
+    "horizontal_vertical_diagonal_2punch_square": {
+      "4": 1,
+      "5": 1
+    },
+    "horizontal_vertical_diagonal_3punch_square": {
+      "5": 2
+    },
+    "horizontal_vertical_diagonal_4punch_circle": {
+      "5": 1
+    },
+    "horizontal_vertical_diagonal_4punch_shapes": {
+      "5": 2
+    },
+    "horizontal_vertical_horizontal_2punch_rectangle_2_1": {
+      "4": 1
+    },
+    "horizontal_vertical_horizontal_2punch_shapes": {
+      "4": 4
+    },
+    "horizontal_vertical_horizontal_2punch_square": {
+      "4": 1
+    },
+    "horizontal_vertical_horizontal_3punch_shapes": {
+      "4": 2,
+      "5": 3
+    },
+    "horizontal_vertical_horizontal_3punch_square": {
+      "4": 1
+    },
+    "horizontal_vertical_horizontal_4punch_rectangle_2_1": {
+      "4": 1
+    },
+    "horizontal_vertical_horizontal_4punch_shapes": {
+      "5": 5
+    },
+    "horizontal_vertical_horizontal_4punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_horizontal_1punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_horizontal_4punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_vertical_1punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_vertical_2punch_rectangle_2_1": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_vertical_2punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_vertical_3punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_horizontal_vertical_4punch_rectangle_2_1": {
+      "5": 1
+    },
+    "horizontal_vertical_vertical_1punch_shapes": {
+      "4": 4
+    },
+    "horizontal_vertical_vertical_1punch_square": {
+      "4": 1
+    },
+    "horizontal_vertical_vertical_2punch_rectangle_2_1": {
+      "4": 1
+    },
+    "horizontal_vertical_vertical_2punch_shapes": {
+      "4": 3
+    },
+    "horizontal_vertical_vertical_2punch_square": {
+      "4": 1
+    },
+    "horizontal_vertical_vertical_3punch_rectangle_2_1": {
+      "4": 1
+    },
+    "horizontal_vertical_vertical_3punch_shapes": {
+      "4": 2,
+      "5": 3
+    },
+    "horizontal_vertical_vertical_4punch_rectangle_2_1": {
+      "5": 2
+    },
+    "horizontal_vertical_vertical_4punch_shapes": {
+      "5": 1
+    },
+    "horizontal_vertical_vertical_horizontal_1punch_rectangle_2_1": {
+      "5": 1
+    },
+    "horizontal_vertical_vertical_horizontal_1punch_square": {
+      "5": 1
+    },
+    "horizontal_vertical_vertical_vertical_2punch_square": {
+      "5": 2
+    },
+    "horizontal_vertical_vertical_vertical_3punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_1punch_circle": {
+      "2": 1
+    },
+    "vertical_1punch_rectangle_2_1": {
+      "2": 4
+    },
+    "vertical_1punch_shapes": {
+      "2": 14
+    },
+    "vertical_2punch_circle": {
+      "2": 4
+    },
+    "vertical_2punch_rectangle_2_1": {
+      "2": 5
+    },
+    "vertical_2punch_shapes": {
+      "2": 8
+    },
+    "vertical_2punch_square": {
+      "2": 2
+    },
+    "vertical_3punch_circle": {
+      "2": 3
+    },
+    "vertical_3punch_rectangle_2_1": {
+      "2": 1
+    },
+    "vertical_3punch_shapes": {
+      "2": 6,
+      "3": 3
+    },
+    "vertical_3punch_square": {
+      "2": 1
+    },
+    "vertical_4punch_circle": {
+      "2": 1,
+      "3": 3
+    },
+    "vertical_4punch_rectangle_2_1": {
+      "2": 2,
+      "3": 1
+    },
+    "vertical_4punch_shapes": {
+      "3": 11
+    },
+    "vertical_4punch_square": {
+      "2": 1
+    },
+    "vertical_diagonal_1punch_rectangle_2_1": {
+      "3": 2
+    },
+    "vertical_diagonal_2punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_diagonal_3punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_diagonal_4punch_rectangle_2_1": {
+      "4": 3
+    },
+    "vertical_horizontal_1punch_circle": {
+      "2": 1,
+      "3": 1
+    },
+    "vertical_horizontal_1punch_rectangle_2_1": {
+      "3": 1
+    },
+    "vertical_horizontal_1punch_shapes": {
+      "3": 3
+    },
+    "vertical_horizontal_1punch_square": {
+      "3": 1
+    },
+    "vertical_horizontal_2punch_circle": {
+      "3": 3
+    },
+    "vertical_horizontal_2punch_rectangle_2_1": {
+      "3": 2
+    },
+    "vertical_horizontal_2punch_shapes": {
+      "3": 7
+    },
+    "vertical_horizontal_2punch_square": {
+      "3": 3
+    },
+    "vertical_horizontal_3punch_circle": {
+      "4": 1
+    },
+    "vertical_horizontal_3punch_rectangle_2_1": {
+      "3": 2,
+      "4": 1
+    },
+    "vertical_horizontal_3punch_shapes": {
+      "3": 2,
+      "4": 3
+    },
+    "vertical_horizontal_3punch_square": {
+      "3": 1
+    },
+    "vertical_horizontal_4punch_circle": {
+      "4": 1
+    },
+    "vertical_horizontal_4punch_shapes": {
+      "4": 3
+    },
+    "vertical_horizontal_4punch_square": {
+      "3": 1,
+      "4": 2
+    },
+    "vertical_horizontal_diagonal_1punch_circle": {
+      "4": 2
+    },
+    "vertical_horizontal_diagonal_1punch_shapes": {
+      "4": 1,
+      "5": 2
+    },
+    "vertical_horizontal_diagonal_1punch_square": {
+      "4": 1
+    },
+    "vertical_horizontal_diagonal_2punch_circle": {
+      "5": 1
+    },
+    "vertical_horizontal_diagonal_2punch_shapes": {
+      "5": 4
+    },
+    "vertical_horizontal_diagonal_2punch_square": {
+      "4": 1,
+      "5": 2
+    },
+    "vertical_horizontal_diagonal_3punch_circle": {
+      "5": 2
+    },
+    "vertical_horizontal_diagonal_3punch_shapes": {
+      "5": 2
+    },
+    "vertical_horizontal_diagonal_4punch_circle": {
+      "5": 1
+    },
+    "vertical_horizontal_diagonal_4punch_shapes": {
+      "5": 5
+    },
+    "vertical_horizontal_horizontal_1punch_shapes": {
+      "4": 1
+    },
+    "vertical_horizontal_horizontal_2punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_horizontal_horizontal_2punch_shapes": {
+      "4": 1
+    },
+    "vertical_horizontal_horizontal_2punch_square": {
+      "4": 1
+    },
+    "vertical_horizontal_horizontal_3punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_horizontal_horizontal_3punch_shapes": {
+      "4": 4,
+      "5": 2
+    },
+    "vertical_horizontal_horizontal_3punch_square": {
+      "4": 1
+    },
+    "vertical_horizontal_horizontal_4punch_rectangle_2_1": {
+      "4": 1,
+      "5": 1
+    },
+    "vertical_horizontal_horizontal_4punch_shapes": {
+      "5": 4
+    },
+    "vertical_horizontal_horizontal_horizontal_2punch_square": {
+      "5": 1
+    },
+    "vertical_horizontal_horizontal_horizontal_3punch_square": {
+      "5": 1
+    },
+    "vertical_horizontal_vertical_1punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_horizontal_vertical_1punch_shapes": {
+      "4": 1
+    },
+    "vertical_horizontal_vertical_2punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_horizontal_vertical_2punch_shapes": {
+      "4": 3
+    },
+    "vertical_horizontal_vertical_3punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_horizontal_vertical_diagonal_1punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_horizontal_vertical_diagonal_3punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_horizontal_vertical_vertical_1punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_horizontal_vertical_vertical_2punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_horizontal_vertical_vertical_3punch_square": {
+      "5": 1
+    },
+    "vertical_vertical_1punch_shapes": {
+      "3": 2
+    },
+    "vertical_vertical_1punch_square": {
+      "3": 2
+    },
+    "vertical_vertical_2punch_rectangle_2_1": {
+      "3": 1
+    },
+    "vertical_vertical_2punch_shapes": {
+      "3": 2
+    },
+    "vertical_vertical_2punch_square": {
+      "3": 2
+    },
+    "vertical_vertical_3punch_shapes": {
+      "3": 1,
+      "4": 2
+    },
+    "vertical_vertical_4punch_shapes": {
+      "4": 2
+    },
+    "vertical_vertical_4punch_square": {
+      "4": 2
+    },
+    "vertical_vertical_horizontal_1punch_shapes": {
+      "4": 1
+    },
+    "vertical_vertical_horizontal_2punch_shapes": {
+      "4": 3
+    },
+    "vertical_vertical_horizontal_3punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_vertical_horizontal_4punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_vertical_horizontal_4punch_shapes": {
+      "5": 3
+    },
+    "vertical_vertical_horizontal_horizontal_1punch_rectangle_2_1": {
+      "5": 1
+    },
+    "vertical_vertical_horizontal_vertical_4punch_square": {
+      "5": 1
+    },
+    "vertical_vertical_vertical_1punch_shapes": {
+      "4": 1
+    },
+    "vertical_vertical_vertical_1punch_square": {
+      "4": 1
+    },
+    "vertical_vertical_vertical_2punch_rectangle_2_1": {
+      "4": 1
+    },
+    "vertical_vertical_vertical_2punch_shapes": {
+      "4": 2
+    },
+    "vertical_vertical_vertical_3punch_shapes": {
+      "5": 1
+    },
+    "vertical_vertical_vertical_3punch_square": {
+      "4": 1
+    },
+    "vertical_vertical_vertical_4punch_shapes": {
+      "5": 3
+    },
+    "vertical_vertical_vertical_4punch_square": {
+      "5": 1
+    },
+    "vertical_vertical_vertical_horizontal_4punch_square": {
+      "5": 1
+    }
+  },
+  "distractor_rule_histogram": {
+    "extra_hole": 288,
+    "last_fold_axis_swapped": 60,
+    "mirrored_wrong": 85,
+    "missing_hole": 272,
+    "phantom_diagonal_fold": 75,
+    "rotated_90": 85,
+    "shifted_hole": 257,
+    "single_hole_wrong_side": 83,
+    "wrong_diagonal_variant": 16,
+    "wrong_symmetry_axis": 279
+  },
+  "elapsed_seconds": 55.27,
+  "verified_per_hour": 32568.2
+}

@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-08-16T08:48:19.899484+00:00",
+  "funnel": {
+    "attempted": 500,
+    "verified": 475,
+    "flagged_vlm_disagreement": 0,
+    "rejected_duplicate": 25,
+    "rejected_quality": 0
+  },
+  "survival_rate": 0.95,
+  "difficulty_histogram": {
+    "1": 3,
+    "2": 75,
+    "3": 246,
+    "4": 131,
+    "5": 20
+  },
+  "subtype_difficulty_heatmap": {
+    "120deg_ccw_3step": {
+      "1": 2,
+      "2": 18,
+      "3": 3
+    },
+    "120deg_ccw_4step": {
+      "2": 2,
+      "3": 23
+    },
+    "120deg_cw_3step": {
+      "1": 1,
+      "2": 21,
+      "3": 10
+    },
+    "120deg_cw_4step": {
+      "2": 1,
+      "3": 20
+    },
+    "30deg_ccw_3step": {
+      "3": 2,
+      "4": 13
+    },
+    "30deg_ccw_4step": {
+      "3": 2,
+      "4": 7,
+      "5": 12
+    },
+    "30deg_cw_3step": {
+      "3": 3,
+      "4": 18
+    },
+    "30deg_cw_4step": {
+      "4": 11,
+      "5": 8
+    },
+    "45deg_ccw_3step": {
+      "2": 3,
+      "3": 19,
+      "4": 5
+    },
+    "45deg_ccw_4step": {
+      "3": 1,
+      "4": 23
+    },
+    "45deg_cw_3step": {
+      "2": 2,
+      "3": 26,
+      "4": 2
+    },
+    "45deg_cw_4step": {
+      "3": 2,
+      "4": 23
+    },
+    "60deg_ccw_3step": {
+      "2": 1,
+      "3": 19
+    },
+    "60deg_ccw_4step": {
+      "2": 1,
+      "3": 14,
+      "4": 15
+    },
+    "60deg_cw_3step": {
+      "2": 1,
+      "3": 28
+    },
+    "60deg_cw_4step": {
+      "3": 11,
+      "4": 14
+    },
+    "90deg_ccw_3step": {
+      "2": 14,
+      "3": 8
+    },
+    "90deg_ccw_4step": {
+      "2": 1,
+      "3": 22
+    },
+    "90deg_cw_3step": {
+      "2": 9,
+      "3": 13
+    },
+    "90deg_cw_4step": {
+      "2": 1,
+      "3": 20
+    }
+  },
+  "distractor_rule_histogram": {
+    "reflected_instead": 339,
+    "skipped_a_step": 282,
+    "stale_repeat": 241,
+    "wrong_direction": 219,
+    "wrong_step_size": 344
+  },
+  "elapsed_seconds": 114.09,
+  "verified_per_hour": 14988.8
+}
