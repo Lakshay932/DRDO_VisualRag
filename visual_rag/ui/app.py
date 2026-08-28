@@ -1,12 +1,8 @@
 """Visual RAG inspection UI. One tab per phase; each checks its own prerequisites.
 
-Covers Phase 0-3 (DB foundation, normalization, embedding, DB load). Phase 4
-(hybrid retrieval) has no UI tab yet. Later phases (API, dedup, eval, ingest)
-add their own tabs on top of this file.
+Covers Phase 0-5 (DB foundation through hybrid retrieval + API serving). Later
+phases (dedup, eval, ingest) add their own tabs on top of this file.
 """
-import json
-import os
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +13,7 @@ import psycopg
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 DB_DSN = os.environ.get("VISUAL_RAG_DSN", "dbname=visual_rag")
+API_URL = os.environ.get("VISUAL_RAG_API_URL", "http://localhost:8000")
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RAG_DATA = Path(__file__).resolve().parents[1] / "data"
 CORPUS_PATH = RAG_DATA / "corpus.jsonl"
@@ -184,7 +181,69 @@ def tab_db_browser():
     except Exception as e:
         st.error(f"DB query failed: {e}")
 
-tabs = st.tabs(["DB Status", "Corpus Browser", "Similarity Explorer", "DB Browser"])
+
+def _api_search(query, filters, top_k, rerank):
+    payload = json.dumps({"query": query, "filters": filters or None,
+                           "top_k": top_k, "rerank": rerank}).encode()
+    req = urllib.request.Request(f"{API_URL}/search", data=payload,
+                                  headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)["results"]
+
+
+def tab_search_playground():
+    st.header("Search Playground")
+    if not TEXT_PARQUET.exists():
+        st.warning("Complete Phase 4 first (run `rag/embed.py` then `db/load.py`).")
+        return
+
+    query = st.text_input("Query", "45 degree clockwise rotation series")
+    col_a, col_b, col_c = st.columns(3)
+    family = col_a.selectbox("family filter", ["(none)", "fold_punch", "mirror_water", "rotation_series"])
+    difficulty = col_b.selectbox("difficulty filter", ["(none)", 1, 2, 3, 4, 5])
+    rerank = col_c.checkbox("rerank", value=True)
+    use_api = st.checkbox("Call live API (Phase 5) instead of retrieve.py directly", value=False)
+
+    if st.button("Search") and query:
+        filters = {}
+        if family != "(none)":
+            filters["family"] = family
+        if difficulty != "(none)":
+            filters["difficulty"] = difficulty
+
+        try:
+            if use_api:
+                results = _api_search(query, filters, 10, rerank)
+            else:
+                from rag.retrieve import search
+                results = search(query, filters=filters or None, top_k=10, rerank=rerank)
+        except urllib.error.URLError as e:
+            st.error(f"API not reachable at {API_URL}: {e}")
+            return
+
+        for r in results:
+            c1, c2 = st.columns([1, 4])
+            img_path = r.get("question_image_path") or str(REPO_ROOT / "data" / r["image_dir"] / "question.png")
+            c1.image(img_path, width=120)
+            c2.write(f"**{r['family']} / {r['sub_type']}**  (difficulty {r['difficulty']})")
+            c2.code(r["embedding_text"])
+            c2.json(r["scores"])
+
+
+def tab_api_console():
+    st.header("API Console")
+    st.caption(f"Target: {API_URL}  (start with `uvicorn rag.api:app`)")
+    try:
+        with urllib.request.urlopen(f"{API_URL}/health", timeout=5) as resp:
+            st.success(json.load(resp))
+    except urllib.error.URLError as e:
+        st.error(f"API not reachable: {e}")
+        return
+    st.markdown(f"[Swagger UI]({API_URL}/docs)")
+
+
+tabs = st.tabs(["DB Status", "Corpus Browser", "Similarity Explorer", "DB Browser",
+                "Search Playground", "API Console"])
 with tabs[0]:
     tab_db_status()
 with tabs[1]:
@@ -193,3 +252,7 @@ with tabs[2]:
     tab_similarity_explorer()
 with tabs[3]:
     tab_db_browser()
+with tabs[4]:
+    tab_search_playground()
+with tabs[5]:
+    tab_api_console()
