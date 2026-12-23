@@ -1,0 +1,27 @@
+# Fast checks that need no database, models or API: static analysis and the
+# repetition-evaluator self-check. The full system test (eval/system_test.py)
+# needs PostgreSQL + pgvector, ~7.7 GB of models and the running API, so it is
+# run locally before a release.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: visual_rag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the lightweight dependencies
+        run: pip install pyflakes numpy shapely pillow python-dotenv
+      - name: Static analysis (pyflakes)
+        run: python -m pyflakes rag eval ui db
+      - name: Repetition evaluator self-check
+        run: python -m rag.user_repetition

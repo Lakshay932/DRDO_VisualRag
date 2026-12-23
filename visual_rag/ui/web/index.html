@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html class="h-full bg-surface" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In // Visual RAG</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#000000", "on-primary": "#ffffff",
+          secondary: "#005cba", "on-secondary": "#ffffff",
+          error: "#ba1a1a",
+          surface: "#faf8fe", "surface-bright": "#faf8fe",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f4f3f8",
+          "surface-container": "#eeedf3",
+          "on-surface": "#1a1b1f", "on-surface-variant": "#444748",
+          outline: "#747878", "outline-variant": "#c4c7c7",
+        },
+        borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        fontFamily: {
+          sans: ["Inter", "-apple-system", "sans-serif"],
+          mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+  .bg-dot-matrix {
+    background-image: radial-gradient(rgba(116, 120, 120, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .typewriter-caret {
+    display: inline-block; width: 3px; height: 0.88em; vertical-align: -0.06em; margin-left: 2px;
+    background: linear-gradient(to bottom, #2563eb, #9333ea); border-radius: 1px;
+    animation: typewriter-blink 0.85s infinite;
+  }
+  @keyframes typewriter-blink { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .typewriter-caret { animation: none; opacity: 0; display: none; } }
+  .term {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0, 92, 186, 0.08);
+    color: #005cba;
+    padding: 0.08em 0.4em;
+    border-radius: 0.3em;
+    font-weight: 600;
+    font-size: 0.93em;
+    white-space: nowrap;
+  }
+
+  /* Flow diagram connectors */
+  .flow-h { position: relative; width: 28px; height: 2px; flex-shrink: 0; align-self: center; }
+  .flow-h::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, var(--line, #c4c7c7) 0 5px, transparent 5px 10px);
+  }
+  .flow-h.live::before { background: repeating-linear-gradient(90deg, #005cba 0 5px, transparent 5px 10px); }
+  .flow-h .flow-dot {
+    position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+    background: #005cba; animation: flow-move-h 1.6s linear infinite;
+  }
+  @keyframes flow-move-h { 0% { left: -3px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+  .flow-v { position: relative; width: 2px; height: 26px; margin: 0 auto; }
+  .flow-v::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(180deg, var(--line, #c4c7c7) 0 5px, transparent 5px 10px);
+  }
+  .flow-v .flow-dot {
+    position: absolute; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+    background: #9333ea; animation: flow-move-v 1.6s linear infinite;
+  }
+  @keyframes flow-move-v { 0% { top: -3px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+  .flow-node { width: 108px; flex-shrink: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-dot { animation: none !important; opacity: .7; left: 50% !important; top: 50% !important; }
+  }
+</style>
+</head>
+<body class="h-full bg-surface text-on-surface antialiased bg-dot-matrix flex flex-col justify-between min-h-screen">
+<div class="w-full max-w-[1440px] mx-auto min-h-screen px-6 sm:px-10 flex flex-col justify-between py-6 md:py-8">
+
+  <header class="flex items-center justify-between w-full pb-4">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <span class="font-mono-code text-[10px] text-outline flex items-center gap-1.5 uppercase tracking-wider">
+        <span class="material-symbols-outlined text-[14px]">dns</span> runtime: local · fastapi
+      </span>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center my-auto py-4">
+    <section class="lg:col-span-7 flex flex-col justify-center space-y-8 pr-0 lg:pr-6">
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-1.5 font-mono-code text-[10px] text-secondary uppercase tracking-widest font-semibold">
+          <span>Visual Reasoning Corpus</span><span class="text-outline-variant">/</span><span>Hybrid Retrieval</span>
+        </div>
+        <h1 class="text-[42px] sm:text-[48px] text-primary font-medium tracking-tight leading-[1.1]">
+          Search visual reasoning questions <span class="inline-block whitespace-nowrap"><span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text font-semibold" id="typewriter-text">in seconds.</span><span aria-hidden="true" class="typewriter-caret"></span></span>
+        </h1>
+        <p class="text-[15px] text-on-surface-variant max-w-xl leading-relaxed">
+          Dense text + sparse FTS retrieval, RRF-fused and cross-encoder reranked, over
+          1,445 procedurally generated paper-folding, mirror/water, and rotation-series
+          questions.
+        </p>
+      </div>
+
+      <div class="w-full max-w-lg bg-surface-container-lowest/80 backdrop-blur-md rounded-xl border border-outline-variant/50 p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+          <span class="font-mono-code text-[10px] text-outline tracking-wider flex items-center gap-1.5 uppercase">
+            <span class="material-symbols-outlined text-[13px] text-secondary">dataset</span> synthetic spatial matrix
+          </span>
+          <span class="font-mono-code text-[10px] text-secondary font-medium">RULE: ROTATE 45° + INVERT</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 p-1 bg-surface-container-low/50 rounded-lg">
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><rect class="stroke-outline-variant" height="20" stroke-dasharray="2 2" width="20" x="10" y="10"></rect><polygon points="20,10 30,30 10,30"></polygon><circle class="fill-primary" cx="20" cy="23" r="2.5"></circle></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><rect class="stroke-outline-variant" height="20" stroke-dasharray="2 2" width="20" x="10" y="10"></rect><g transform="rotate(45, 20, 20)"><polygon points="20,10 30,30 10,30"></polygon><circle class="fill-primary" cx="20" cy="23" r="2.5"></circle></g></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><rect class="stroke-outline-variant" height="20" stroke-dasharray="2 2" width="20" x="10" y="10"></rect><g transform="rotate(90, 20, 20)"><polygon points="20,10 30,30 10,30"></polygon><circle class="fill-primary" cx="20" cy="23" r="2.5"></circle></g></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><circle class="stroke-outline-variant" cx="20" cy="20" r="12" stroke-dasharray="2 2"></circle><polygon points="20,12 28,26 12,26"></polygon><circle class="fill-primary" cx="20" cy="21" r="2.5"></circle></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><circle class="stroke-outline-variant" cx="20" cy="20" r="12" stroke-dasharray="2 2"></circle><g transform="rotate(45, 20, 20)"><polygon points="20,12 28,26 12,26"></polygon><circle class="fill-primary" cx="20" cy="21" r="2.5"></circle></g></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><circle class="stroke-outline-variant" cx="20" cy="20" r="12" stroke-dasharray="2 2"></circle><g transform="rotate(90, 20, 20)"><polygon points="20,12 28,26 12,26"></polygon><circle class="fill-primary" cx="20" cy="21" r="2.5"></circle></g></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><line class="stroke-outline-variant" stroke-dasharray="2 2" x1="8" x2="32" y1="20" y2="20"></line><polygon points="20,10 29,28 11,28"></polygon><circle class="stroke-secondary fill-secondary/20" cx="20" cy="22" r="3"></circle></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3"><svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewBox="0 0 40 40"><line class="stroke-outline-variant" stroke-dasharray="2 2" x1="8" x2="32" y1="20" y2="20"></line><g transform="rotate(45, 20, 20)"><polygon points="20,10 29,28 11,28"></polygon><circle class="stroke-secondary fill-secondary/20" cx="20" cy="22" r="3"></circle></g></svg></div>
+          <div class="aspect-square bg-surface-container-lowest rounded-md border border-dashed border-secondary/70 flex flex-col items-center justify-center p-3 bg-secondary/5">
+            <span class="font-mono-code text-[15px] font-semibold text-secondary animate-pulse">?</span>
+            <span class="font-mono-code text-[8px] text-secondary/80 mt-1">EVAL</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-mono-code text-[10px] text-outline">1,445 QUESTIONS · 66 SUB-TYPES</span>
+          <span class="font-mono-code text-[10px] text-on-surface-variant flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> hybrid rrf fusion
+          </span>
+        </div>
+      </div>
+
+      <div class="w-full max-w-lg bg-surface-container-lowest/80 backdrop-blur-md rounded-xl border border-outline-variant/50 p-5 space-y-3.5">
+        <span class="font-mono-code text-[10px] text-outline tracking-wider flex items-center gap-1.5 uppercase">
+          <span class="material-symbols-outlined text-[13px] text-secondary">route</span> the flow, button by button
+        </span>
+
+        <div class="flex gap-2.5">
+          <span class="font-mono-code text-[10px] text-secondary font-bold shrink-0 w-5 pt-0.5">1</span>
+          <p class="text-[12px] text-on-surface-variant leading-snug">
+            Set <span class="font-mono-code text-primary">Family</span> / <span class="font-mono-code text-primary">Difficulty</span>
+            chips, type a <span class="font-mono-code text-primary">Query</span>, pick <span class="font-mono-code text-primary">Top K</span>
+            (5/10/20), leave <span class="font-mono-code text-primary">Rerank (cross-encoder)</span> checked, hit
+            <span class="font-mono-code text-primary">Search</span>.
+          </p>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="font-mono-code text-[10px] text-secondary font-bold shrink-0 w-5 pt-0.5">2</span>
+          <p class="text-[12px] text-on-surface-variant leading-snug">
+            Three retrieval legs run against Postgres: <span class="font-mono-code text-primary">dense text</span>
+            (<span class="font-mono-code">bge-m3</span> cosine vs. <span class="font-mono-code">text_vec</span>),
+            <span class="font-mono-code text-primary">sparse</span> (<span class="font-mono-code">ts_rank_cd</span> full-text),
+            and — only if a query image is supplied — <span class="font-mono-code text-primary">dense image</span>
+            (SigLIP vs. <span class="font-mono-code">image_vec</span>).
+          </p>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="font-mono-code text-[10px] text-secondary font-bold shrink-0 w-5 pt-0.5">3</span>
+          <p class="text-[12px] text-on-surface-variant leading-snug">
+            The legs' ranked lists merge by <span class="font-mono-code text-primary">Reciprocal Rank Fusion</span>
+            (<span class="font-mono-code">1/(60+rank)</span> per leg, summed) into one top-20 candidate list.
+          </p>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="font-mono-code text-[10px] text-secondary font-bold shrink-0 w-5 pt-0.5">4</span>
+          <p class="text-[12px] text-on-surface-variant leading-snug">
+            If <span class="font-mono-code text-primary">Rerank</span> was checked, a
+            <span class="font-mono-code">bge-reranker-v2-m3</span> cross-encoder re-scores those 20 for the final order — this
+            is the slow step (~1s vs. ~80ms without it).
+          </p>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="font-mono-code text-[10px] text-secondary font-bold shrink-0 w-5 pt-0.5">5</span>
+          <p class="text-[12px] text-on-surface-variant leading-snug">
+            Real rows from <span class="font-mono-code text-primary">Postgres</span> render as cards — image, family/sub_type,
+            difficulty, and every leg's score (<span class="font-mono-code">dense / sparse / rrf / rerank</span>). Click a
+            card for the full question + 4 options.
+          </p>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="font-mono-code text-[10px] text-secondary font-bold shrink-0 w-5 pt-0.5">6</span>
+          <div class="text-[12px] text-on-surface-variant leading-snug space-y-1.5">
+            <p>From those exact results, three paths:</p>
+            <p>→ <span class="font-mono-code text-primary">Candidate paper (PDF)</span> /
+              <span class="font-mono-code text-primary">Answer key (PDF)</span> — exports them as a real printable exam.</p>
+            <p>→ <span class="font-mono-code text-primary">Generate questions from these results</span> — the retrieved
+              records' params become the <span class="term">LLM</span> context; it proposes new params only, and the
+              geometry engine computes the answer, renders the images and runs the dedup + quality gates. <span class="font-mono-code text-primary">View context before
+              generating</span> shows that exact prompt first.</p>
+            <p>→ <span class="font-mono-code text-primary">Ask about the dataset</span> — same idea, but the
+              <span class="term">LLM</span> answers your question grounded only in the retrieved records, citing [1][2].</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-2">
+        <div class="w-10 h-10 rounded-full border border-primary flex items-center justify-center bg-surface-container-lowest">
+          <span class="font-mono-code text-[11px] font-bold">VR</span>
+        </div>
+        <div>
+          <div class="text-[15px] font-bold tracking-tight text-primary">Visual RAG</div>
+          <div class="font-mono-code text-[10px] text-outline">GEOMETRIC REASONING RETRIEVAL SYSTEM</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg:col-span-5 flex justify-center lg:justify-end lg:self-start lg:mt-10">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] p-8 sm:p-10">
+        <div class="flex items-center justify-between mb-6">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container font-mono-code text-[10px] font-semibold text-on-surface-variant border border-outline-variant/40">
+            <span class="material-symbols-outlined text-[12px]">lock</span> workspace access
+          </span>
+        </div>
+        <div class="space-y-1.5 mb-7">
+          <h2 class="text-[22px] font-semibold text-primary tracking-tight">Sign in</h2>
+          <p class="text-[12px] text-on-surface-variant leading-relaxed">
+            Sign in with your examiner account. Each examiner keeps their own
+            history of generated questions, and new ones never repeat it.
+          </p>
+        </div>
+        <form class="space-y-5" id="login-form">
+          <div class="space-y-1.5">
+            <label class="block font-mono-code text-[10px] font-medium text-on-surface tracking-wide uppercase" for="username">Username</label>
+            <div class="relative rounded-lg">
+              <input class="w-full bg-surface-container-lowest border border-outline-variant/70 rounded-lg px-3.5 py-2.5 font-mono-code text-[13px] text-primary placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="username" name="username" placeholder="examiner1" required type="text" autocomplete="username"/>
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-outline">
+                <span class="material-symbols-outlined text-[18px]">badge</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block font-mono-code text-[10px] font-medium text-on-surface tracking-wide uppercase" for="password">Password</label>
+            <div class="relative rounded-lg">
+              <input class="w-full bg-surface-container-lowest border border-outline-variant/70 rounded-lg px-3.5 py-2.5 font-mono-code text-[13px] text-primary placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="password" name="password" placeholder="••••••••••••" required type="password"/>
+              <button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center pr-3 text-outline hover:text-primary transition-colors" id="toggle-pwd-btn" type="button">
+                <span class="material-symbols-outlined text-[18px]" id="pwd-icon">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div id="form-error" class="hidden text-[12px] text-error font-medium"></div>
+          <div class="pt-2">
+            <button class="w-full bg-primary hover:bg-neutral-800 text-on-primary rounded-lg py-2.5 px-4 text-[13px] font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.99]" id="submit-btn" type="submit">
+              <span id="submit-label">Sign in to Workspace</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <section class="py-10 border-t border-outline-variant/40 flex flex-col gap-8">
+    <div class="max-w-2xl space-y-2">
+      <span class="font-mono-code text-[10px] font-semibold tracking-widest text-secondary uppercase">Data & Generation</span>
+      <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-0.02em] text-primary leading-tight">Every question is computed, not guessed.</h2>
+      <p class="text-[14px] text-on-surface-variant leading-relaxed">
+        These questions are not written by an <span class="term">LLM</span>. A separate
+        engine builds each one out of real, exact shapes — folding, reflecting, or
+        rotating a figure — and then double-checks the answer before it's allowed in.
+        So every question you search here has already been <span class="term">verified</span>.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-5 sm:p-7 overflow-x-auto">
+      <div class="flex items-center justify-between mb-5 min-w-[700px]">
+        <span class="font-mono-code text-[10px] font-semibold uppercase tracking-wide text-primary flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-secondary">account_tree</span> system flow — live today vs. coming next
+        </span>
+        <div class="flex items-center gap-4 font-mono-code text-[9px] text-on-surface-variant uppercase">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span>live now</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full border border-outline-variant"></span>built, not in this UI yet</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full border border-dashed border-outline"></span>not built yet</span>
+        </div>
+      </div>
+
+      <!-- Row 1: live pipeline, Phases 0-5 -->
+      <div class="flex items-start min-w-[700px]">
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-primary bg-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-primary">architecture</span>
+          </div>
+          <span class="text-[11px] font-semibold text-primary leading-tight">Generate</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">procedural geometry engine</span>
+        </div>
+        <div class="flow-h live mt-5"><span class="flow-dot" style="animation-delay:0s"></span></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-primary bg-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-primary">fact_check</span>
+          </div>
+          <span class="text-[11px] font-semibold text-primary leading-tight">Verify</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">checked &amp; de-duplicated</span>
+        </div>
+        <div class="flow-h live mt-5"><span class="flow-dot" style="animation-delay:.2s"></span></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-primary bg-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-primary">data_object</span>
+          </div>
+          <span class="text-[11px] font-semibold text-primary leading-tight">Describe</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">template text from params</span>
+        </div>
+        <div class="flow-h live mt-5"><span class="flow-dot" style="animation-delay:.4s"></span></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-primary bg-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-primary">memory</span>
+          </div>
+          <span class="text-[11px] font-semibold text-primary leading-tight">Embed</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">bge-m3 + SigLIP</span>
+        </div>
+        <div class="flow-h live mt-5"><span class="flow-dot" style="animation-delay:.6s"></span></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-primary bg-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-primary">database</span>
+          </div>
+          <span class="text-[11px] font-semibold text-primary leading-tight">Store</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">Postgres + pgvector</span>
+        </div>
+        <div class="flow-h live mt-5"><span class="flow-dot" style="animation-delay:.8s"></span></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-secondary bg-secondary/5 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-secondary">travel_explore</span>
+          </div>
+          <span class="text-[11px] font-semibold text-secondary leading-tight">Search</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">this page, right now</span>
+        </div>
+      </div>
+
+      <!-- Branch down to "what's next", centered under the Search node (6th node: 5×108 + 5×28 = 680px in, 108px wide) -->
+      <div class="flex min-w-[700px] items-center">
+        <div style="margin-left: 733px;" class="flow-v"><span class="flow-dot"></span></div>
+        <span class="font-mono-code text-[9px] text-outline ml-3 whitespace-nowrap">beyond search, today — what's next ↓</span>
+      </div>
+
+      <!-- Row 2: what's next -->
+      <div class="flex items-start min-w-[700px]">
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-dashed border-outline-variant bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-outline">smart_toy</span>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant leading-tight">Corpus stem text</span>
+          <span class="text-[9px] text-outline leading-tight">not built — still stub text</span>
+        </div>
+        <div class="flow-h mt-5"></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-outline-variant bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">content_copy</span>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant leading-tight">Dedup gate</span>
+          <span class="text-[9px] text-outline leading-tight">built — Streamlit only</span>
+        </div>
+        <div class="flow-h mt-5"></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-outline-variant bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">monitoring</span>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant leading-tight">Eval harness</span>
+          <span class="text-[9px] text-outline leading-tight">built — numbers in README</span>
+        </div>
+        <div class="flow-h mt-5"></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-outline-variant bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">sync</span>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant leading-tight">Live ingest</span>
+          <span class="text-[9px] text-outline leading-tight">built — CLI only</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 my-4 min-w-[700px]">
+        <div class="h-px flex-1 bg-outline-variant/40"></div>
+        <span class="font-mono-code text-[9px] font-semibold text-secondary uppercase tracking-wide">llm-powered, live now — built on top of search, step 6</span>
+        <div class="h-px flex-1 bg-outline-variant/40"></div>
+      </div>
+
+      <!-- Row 3: LLM features, actually live -->
+      <div class="flex items-start min-w-[700px]">
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-secondary bg-secondary/5 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-secondary">forum</span>
+          </div>
+          <span class="text-[11px] font-semibold text-secondary leading-tight">Ask</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">answers grounded in results</span>
+        </div>
+        <div class="flow-h live mt-5"><span class="flow-dot" style="animation-delay:0s"></span></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-secondary bg-secondary/5 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-secondary">auto_awesome</span>
+          </div>
+          <span class="text-[11px] font-semibold text-secondary leading-tight">Generate</span>
+          <span class="text-[9px] text-on-surface-variant leading-tight">new geometry-verified Qs</span>
+        </div>
+        <div class="flow-h mt-5"></div>
+        <div class="flow-node flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-outline-variant border-dashed bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-outline">image</span>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant leading-tight">Image generation</span>
+          <span class="text-[9px] text-outline leading-tight">not built — context is ready for it</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div class="rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4">
+        <div class="font-mono-code text-[22px] font-bold text-primary">1,445</div>
+        <div class="font-mono-code text-[10px] text-on-surface-variant uppercase tracking-wide mt-1">Verified questions indexed</div>
+      </div>
+      <div class="rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4">
+        <div class="font-mono-code text-[22px] font-bold text-primary">66</div>
+        <div class="font-mono-code text-[10px] text-on-surface-variant uppercase tracking-wide mt-1">Distinct sub-types</div>
+      </div>
+      <div class="rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4">
+        <div class="font-mono-code text-[22px] font-bold text-primary">3</div>
+        <div class="font-mono-code text-[10px] text-on-surface-variant uppercase tracking-wide mt-1">Question families</div>
+      </div>
+      <div class="rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4">
+        <div class="font-mono-code text-[22px] font-bold text-secondary">1–5</div>
+        <div class="font-mono-code text-[10px] text-on-surface-variant uppercase tracking-wide mt-1">Difficulty: easy · moderate · difficult</div>
+      </div>
+      <div class="rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4">
+        <div class="font-mono-code text-[22px] font-bold text-primary">12,000</div>
+        <div class="font-mono-code text-[10px] text-on-surface-variant uppercase tracking-wide mt-1">Records generated to date²</div>
+      </div>
+    </div>
+    <p class="font-mono-code text-[10px] text-outline -mt-4">
+      ² largest batch run by the generation engine so far; 1,445 of those are currently loaded into this system.
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 rounded-xl border border-outline-variant/60 bg-surface-container-lowest overflow-hidden">
+        <div class="px-5 py-3 border-b border-outline-variant/40 font-mono-code text-[11px] font-semibold uppercase tracking-wide text-primary">
+          Generic LLM question bank vs. this engine
+        </div>
+        <table class="w-full text-[12px]">
+          <tbody>
+            <tr class="border-b border-outline-variant/30">
+              <td class="px-5 py-3 text-on-surface-variant w-1/3">How is the answer worked out?</td>
+              <td class="px-4 py-3 text-on-surface-variant/70 w-1/3 border-l border-outline-variant/20">The <span class="term">LLM</span> guesses it, word by word — the same way it writes any sentence</td>
+              <td class="px-4 py-3 text-primary font-medium w-1/3 border-l border-outline-variant/20">Calculated with real <span class="term">geometry</span> — no guessing involved</td>
+            </tr>
+            <tr class="border-b border-outline-variant/30">
+              <td class="px-5 py-3 text-on-surface-variant">What proves it's correct?</td>
+              <td class="px-4 py-3 text-on-surface-variant/70 border-l border-outline-variant/20">Nothing — you just trust the model</td>
+              <td class="px-4 py-3 text-primary font-medium border-l border-outline-variant/20">Every answer is re-derived from its stored <span class="term">geometry</span> params — it's checked, not assumed</td>
+            </tr>
+            <tr class="border-b border-outline-variant/30">
+              <td class="px-5 py-3 text-on-surface-variant">What stops repeats?</td>
+              <td class="px-4 py-3 text-on-surface-variant/70 border-l border-outline-variant/20">Nothing — the model can repeat itself</td>
+              <td class="px-4 py-3 text-primary font-medium border-l border-outline-variant/20">A 4-way <span class="term">dedup</span> check (exact match, geometry, image look-alike, and meaning)</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-on-surface-variant">Can you double-check an answer?</td>
+              <td class="px-4 py-3 text-on-surface-variant/70 border-l border-outline-variant/20">Not really — the reasoning is buried inside the model</td>
+              <td class="px-4 py-3 text-primary font-medium border-l border-outline-variant/20">Yes — anyone can redo the math from the stored <span class="term">params</span> and get the same answer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lg:col-span-5 rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-5 space-y-3">
+        <span class="font-mono-code text-[11px] font-semibold uppercase tracking-wide text-primary">So what do we actually search, and where does an LLM fit in?</span>
+        <p class="text-[12px] text-on-surface-variant leading-relaxed">
+          Every question has a short description made from its real, checked details
+          (not written by an AI). That description is turned into numbers — called an
+          <span class="term">embedding</span> — using two models: <span class="term">bge-m3</span>
+          for the text, and <span class="term">SigLIP</span> for the image. Search just
+          compares these numbers to find the closest match.
+        </p>
+        <p class="text-[12px] text-on-surface-variant leading-relaxed">
+          Separately, the search page now has a live <span class="term">LLM</span>
+          (<span class="font-mono-code">nvidia/nemotron-3-ultra-550b-a55b:free</span>, swapped in through
+          <span class="term">OpenRouter</span> — nothing is locked in) wired to two features:
+          answering questions grounded in retrieved records, and proposing params for brand-new
+          questions that the geometry engine verifies and renders. Answering never touches the corpus — the 1,445 questions
+          you search are still stub-text, procedurally generated, geometry-verified, untouched
+          by any model.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pt-6 border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant/70">
+    <div class="font-mono-code text-[10px]">VISUAL RAG // GEOMETRIC REASONING RETRIEVAL SYSTEM</div>
+    <div class="font-mono-code text-[10px] text-outline">PHASES 0–5 · HYBRID RETRIEVAL + FASTAPI SERVING</div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("toggle-pwd-btn").addEventListener("click", () => {
+    const pwd = document.getElementById("password");
+    const icon = document.getElementById("pwd-icon");
+    const isPassword = pwd.getAttribute("type") === "password";
+    pwd.setAttribute("type", isPassword ? "text" : "password");
+    icon.textContent = isPassword ? "visibility_off" : "visibility";
+  });
+
+  (function initTypewriter() {
+    const el = document.getElementById("typewriter-text");
+    const fullText = "in seconds.";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fullText; return; }
+    let charIndex = 0, isDeleting = false;
+    el.textContent = "";
+    function step() {
+      if (!isDeleting) {
+        charIndex++;
+        el.textContent = fullText.slice(0, charIndex);
+        if (charIndex === fullText.length) { isDeleting = true; setTimeout(step, 2400); return; }
+        setTimeout(step, 85 + Math.random() * 40);
+      } else {
+        charIndex--;
+        el.textContent = fullText.slice(0, charIndex);
+        if (charIndex === 0) { isDeleting = false; setTimeout(step, 600); return; }
+        setTimeout(step, 45);
+      }
+    }
+    setTimeout(step, 400);
+  })();
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const errorEl = document.getElementById("form-error");
+    const showError = (msg) => { errorEl.textContent = msg; errorEl.classList.remove("hidden"); };
+    if (!username || !password) { showError("Enter your username and password."); return; }
+    errorEl.classList.add("hidden");
+    const label = document.getElementById("submit-label");
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    label.textContent = "Signing in…";
+    try {
+      const res = await fetch("/login", { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ username, password }) });
+      if (res.status === 401) throw new Error("Wrong username or password.");
+      if (!res.ok) throw new Error(`Sign-in failed (HTTP ${res.status}).`);
+      const session = await res.json();
+      sessionStorage.setItem("visual_rag_token", session.token);
+      sessionStorage.setItem("visual_rag_user", session.display_name || session.username);
+      window.location.href = "search.html";
+    } catch (err) {
+      showError(err.message);
+      btn.disabled = false;
+      label.textContent = "Sign in to Workspace";
+    }
+  });
+</script>
+</body>
+</html>

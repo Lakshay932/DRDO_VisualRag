@@ -20,15 +20,12 @@ MISSING_PATH = OUT_DIR / "missing_images.txt"
 
 
 def _fold_punch(p):
-    base = (f"paper folding and punching, {p['fold_count']} folds "
-            f"{' '.join(p['axis_sequence'])}, {p['punch_count']} punches, "
-            f"{p['start_shape']} sheet")
-    shapes = p.get("punch_shapes")
-    if shapes:
-        kinds = sorted({s["kind"] for s in shapes if "kind" in s})
-        if kinds:
-            base += f", punch shapes {' '.join(kinds)}"
-    return base
+    diagonal = any(f["axis"].startswith("diagonal") for stage in p["stages"] for f in stage)
+    folds = ("all symmetrical folds" if p["asymmetric_folds"] == 0
+             else f"{p['asymmetric_folds']} asymmetrical off-centre fold{'s' if p['asymmetric_folds'] > 1 else ''}")
+    return (f"paper folding and punching, {p['level']} level, {p['fold_count']} folds, {p['punch_count']} punches, "
+            f"{'with a diagonal fold' if diagonal else 'only vertical and horizontal folds, no diagonal'}, "
+            f"{folds}, square sheet")
 
 
 def _mirror_water(p):
@@ -82,6 +79,8 @@ def main():
     n = 0
     with open(CORPUS_PATH, "w") as out:
         for jsonl_file in sorted(RECORDS_DIR.glob("*.jsonl")):
+            if jsonl_file.stem.endswith("_rejected"):  # batch scripts' rejection logs, not records
+                continue
             for line in open(jsonl_file):
                 rec = json.loads(line)
                 check_images(rec, missing)

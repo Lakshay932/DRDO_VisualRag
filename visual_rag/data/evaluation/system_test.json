@@ -1,0 +1,260 @@
+{
+ "run_at": "2026-10-22 16:54:27",
+ "environment": {
+  "python": "3.12.14",
+  "os": "Darwin 25.5.0 arm64",
+  "postgres": "16.15 (Homebrew)",
+  "pgvector": "0.8.6",
+  "rows_by_family": {
+   "fold_punch": 522,
+   "mirror_water": 464,
+   "rotation_series": 480
+  },
+  "rows_total": 1466,
+  "distinct_sub_types": 66,
+  "rows_missing_a_vector": 0,
+  "packages": {
+   "fastapi": "0.141.1",
+   "uvicorn": "0.52.4",
+   "psycopg": "3.3.4",
+   "pgvector": "0.5.0",
+   "sentence-transformers": "6.0.0",
+   "open_clip_torch": "3.3.0",
+   "torch": "2.13.0",
+   "shapely": "2.2.0",
+   "numpy": "2.5.2",
+   "scipy": "1.18.0",
+   "pillow": "12.3.0",
+   "openai": "3.28.0",
+   "streamlit": "1.62.0",
+   "pydantic": "2.13.4"
+  }
+ },
+ "environment_seconds": 0.029,
+ "answer_rederivation": {
+  "fold_punch": {
+   "checked": 522,
+   "pixel_identical": 522,
+   "within_edge_noise": 0,
+   "wrong_key": 0,
+   "wrong_examples": []
+  },
+  "mirror_water": {
+   "checked": 464,
+   "pixel_identical": 453,
+   "within_edge_noise": 11,
+   "wrong_key": 0,
+   "wrong_examples": []
+  },
+  "rotation_series": {
+   "checked": 480,
+   "pixel_identical": 463,
+   "within_edge_noise": 17,
+   "wrong_key": 0,
+   "wrong_examples": []
+  }
+ },
+ "answer_rederivation_seconds": 3.436,
+ "fold_brute_force": {
+  "checked": 522,
+  "mismatched": 0
+ },
+ "fold_brute_force_seconds": 0.865,
+ "dedup": {
+  "answer_geometry_collisions": 0,
+  "copy_with_new_id_flagged": "20/20",
+  "original_record_flagged_against_others": "0/20"
+ },
+ "dedup_seconds": 22.219,
+ "option_audit": {
+  "sources": [
+   "/Users/lakshaysachdeva/Desktop/DRDO/Visual-Que-Gen/visual_rag/data/corpus.jsonl"
+  ],
+  "by_family": {
+   "fold_punch": {
+    "questions": 522,
+    "flagged": 0
+   },
+   "mirror_water": {
+    "questions": 464,
+    "flagged": 368
+   },
+   "rotation_series": {
+    "questions": 480,
+    "flagged": 15
+   }
+  },
+  "issue_counts": {
+   "mirror_water/malformed": 89,
+   "mirror_water/near_identical": 1,
+   "mirror_water/same_shape_moved": 321,
+   "rotation_series/same_shape_moved": 15
+  }
+ },
+ "option_audit_seconds": 4.877,
+ "api": {
+  "health_s": 0.009,
+  "health": {
+   "db_ok": true,
+   "models_loaded": true
+  },
+  "page_index.html": 200,
+  "page_search.html": 200,
+  "search": {
+   "easy 2 symmetrical folds then 3 punches": {
+    "seconds": 1.391,
+    "top5": [
+     "fold_punch/easy_2fold_3punch",
+     "fold_punch/easy_2fold_3punch",
+     "fold_punch/easy_2fold_3punch",
+     "fold_punch/easy_2fold_3punch",
+     "fold_punch/easy_2fold_3punch"
+    ],
+    "filters_respected": true
+   },
+   "arrow reflected across a horizontal mirror line": {
+    "seconds": 0.368,
+    "top5": [
+     "mirror_water/arrow_horizontal",
+     "mirror_water/arrow_horizontal",
+     "mirror_water/arrow_horizontal",
+     "mirror_water/arrow_horizontal",
+     "mirror_water/arrow_horizontal"
+    ],
+    "filters_respected": true
+   },
+   "45 degree clockwise rotation series": {
+    "seconds": 0.368,
+    "top5": [
+     "rotation_series/45deg_cw_3step",
+     "rotation_series/45deg_cw_3step",
+     "rotation_series/45deg_cw_3step",
+     "rotation_series/45deg_cw_3step",
+     "rotation_series/45deg_cw_3step"
+    ],
+    "filters_respected": true
+   }
+  },
+  "export_paper": {
+   "status": 200,
+   "is_pdf": true,
+   "bytes": 343781,
+   "seconds": 0.302
+  },
+  "export_answer_key": {
+   "status": 200,
+   "is_pdf": true,
+   "bytes": 37834,
+   "seconds": 0.017
+  },
+  "generate_prompt": {
+   "status": 200,
+   "chars": 4994,
+   "seconds": 0.026
+  },
+  "ask": {
+   "status": 200,
+   "seconds": 6.426,
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "answer_chars": 597
+  },
+  "generate": [
+   {
+    "family": "fold_punch",
+    "requested": 3,
+    "seconds": 81.038,
+    "generated": 3,
+    "not_ingested": 0,
+    "origin": {
+     "random_fallback": 3
+    },
+    "llm_rounds": 1,
+    "usage": {
+     "llm_calls": 1,
+     "prompt_tokens": 2040,
+     "completion_tokens": 8000,
+     "seconds": 73.4
+    },
+    "log": [
+     "round 1: LLM call failed (ValueError: reply cut off at max_tokens=8000 (the model ran out of room)) - stopping LLM rounds"
+    ]
+   },
+   {
+    "family": "mirror_water",
+    "requested": 3,
+    "seconds": 77.968,
+    "generated": 3,
+    "not_ingested": 0,
+    "origin": {
+     "llm": 3
+    },
+    "llm_rounds": 3,
+    "usage": {
+     "llm_calls": 3,
+     "prompt_tokens": 5427,
+     "completion_tokens": 8068,
+     "seconds": 76.7
+    },
+    "log": [
+     "round 1: 3 proposed, 2 still needed, errors: ['question 2 (mirror_water): figure is too symmetric: it differs from a flip about its vertical axis by only 13% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only', 'question 3 (mirror_water): duplicate of an existing question - change the figure (a new procedural shape is the surest way) or the axis/offset/step, not just a tiny value']",
+     "round 2: 2 proposed, 1 still needed, errors: ['question 2 (mirror_water): figure is too symmetric: it differs from a flip about its horizontal axis by only 13% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only']",
+     "round 3: 1 proposed, 0 still needed, errors: []"
+    ]
+   },
+   {
+    "family": "rotation_series",
+    "requested": 3,
+    "seconds": 40.495,
+    "generated": 3,
+    "not_ingested": 0,
+    "origin": {
+     "llm": 1,
+     "random_fallback": 2
+    },
+    "llm_rounds": 3,
+    "usage": {
+     "llm_calls": 3,
+     "prompt_tokens": 5484,
+     "completion_tokens": 4838,
+     "seconds": 39.4
+    },
+    "log": [
+     "round 1: 3 proposed, 2 still needed, errors: ['question 1 (rotation_series): figure is too symmetric: it differs from a flip about a diagonal by only 7% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only', 'question 3 (rotation_series): figure is too symmetric: it differs from its own 180 degree rotation by only 5% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only']",
+     "round 2: 2 proposed, 2 still needed, errors: ['question 1 (rotation_series): figure is too symmetric: it differs from its own 180 degree rotation by only 13% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only', 'question 2 (rotation_series): figure is too symmetric: it differs from a flip about a diagonal by only 11% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only']",
+     "round 3: 2 proposed, 2 still needed, errors: ['question 1 (rotation_series): figure is too symmetric: it differs from its own 180 degree rotation by only 8% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only', 'question 2 (rotation_series): figure is too symmetric: it differs from its own 180 degree rotation by only 10% of its area (need >= 15%); make it irregular - uneven vertex distances from the centre, uneven angles, e.g. one long spike or notch on one side only']"
+    ]
+   }
+  ]
+ },
+ "api_seconds": 3.08,
+ "auth": {
+  "wrong_password": 401,
+  "history_without_token": 401,
+  "login": 200,
+  "history": {
+   "status": 200,
+   "questions": 0
+  },
+  "history_after_logout": 401
+ },
+ "auth_seconds": 0.124,
+ "batch_smoke": {
+  "generate_fold_punch_batch": {
+   "exit_code": 0,
+   "seconds": 3.1,
+   "summary": "Gated fold_punch batch: 20/20 verified (duplicate=0, quality=0) -> /Users/lakshaysachdeva/Desktop/DRDO/Visual-Que-Gen/visual_rag/rag/geometry/data/generate_fold_punch_batch.jsonl"
+  },
+  "generate_mirror_water_batch": {
+   "exit_code": 0,
+   "seconds": 0.6,
+   "summary": "Gated mirror_water batch: 20/20 verified (duplicate=0, quality=0) -> /Users/lakshaysachdeva/Desktop/DRDO/Visual-Que-Gen/visual_rag/rag/geometry/data/generate_mirror_water_batch.jsonl"
+  },
+  "generate_rotation_series_batch": {
+   "exit_code": 0,
+   "seconds": 0.7,
+   "summary": "Gated rotation_series batch: 20/20 verified (duplicate=0, quality=0) -> /Users/lakshaysachdeva/Desktop/DRDO/Visual-Que-Gen/visual_rag/rag/geometry/data/generate_rotation_series_batch.jsonl"
+  }
+ },
+ "batch_smoke_seconds": 4.354,
+ "llm_results_from_run_at": "2026-10-22 03:25:13"
+}

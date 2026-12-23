@@ -1,0 +1,15 @@
+{
+  "timestamp": "20261018T175826Z",
+  "source_file": "data/records/llm_generated_20261018T175826518320Z.jsonl",
+  "added": 3,
+  "skipped": 0,
+  "flagged": 0,
+  "added_ids": [
+    "f037b95a-5766-41b8-aa21-fea21e43765a",
+    "d5213ed2-54ab-4c07-a71c-d05d0ffb09cb",
+    "3294ee64-1530-43bd-be82-43bab40da7d2"
+  ],
+  "skipped_ids": [],
+  "flagged_ids": [],
+  "duplicates_report": null
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp": "20260820T002440Z",
+  "source_file": "/tmp/dup_test.jsonl",
+  "added": 0,
+  "skipped": 0,
+  "flagged": 1,
+  "added_ids": [],
+  "skipped_ids": [],
+  "flagged_ids": [
+    "9ea8bc2f-4ae1-4f54-af7c-e3a5178e1aae"
+  ],
+  "duplicates_report": "visual_rag/data/ingest_reports/20260820T002440Z_duplicates.jsonl"
+}

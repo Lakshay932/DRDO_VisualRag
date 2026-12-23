@@ -1,0 +1,5955 @@
+{
+  "sources": [
+    "visual_rag/data/corpus.jsonl"
+  ],
+  "by_family": {
+    "fold_punch": {
+      "questions": 520,
+      "flagged": 0
+    },
+    "mirror_water": {
+      "questions": 464,
+      "flagged": 368
+    },
+    "rotation_series": {
+      "questions": 479,
+      "flagged": 15
+    }
+  },
+  "issue_counts": {
+    "mirror_water/malformed": 89,
+    "mirror_water/near_identical": 1,
+    "mirror_water/same_shape_moved": 321,
+    "rotation_series/same_shape_moved": 15
+  },
+  "flagged": [
+    {
+      "question_id": "89de1421-1b87-44da-947f-bda5aad36960",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C malformed: solidity 0.81, 2.57x the answer's area"
+      ]
+    },
+    {
+      "question_id": "9fd8ca85-2c43-4f1a-8a63-59523383a0e0",
+      "family": "mirror_water",
+      "sub_type": "step_diagonal_anti",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "shifted_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0c5763c1-bfde-47dd-85b3-4838ae219375",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "identical_copy",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.91 overlap once aligned",
+        "A malformed: solidity 0.42, 1.93x the answer's area"
+      ]
+    },
+    {
+      "question_id": "47eff04e-414f-448a-9782-27d3c9dcb74a",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_90",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7231b18e-764c-47c1-b12e-97e8de1eaeb6",
+      "family": "mirror_water",
+      "sub_type": "notch_diagonal_main",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "324034b6-f1fd-4e79-980a-a4a84f92934c",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5c9c520a-e4c4-4c14-815f-ecde292dbfb0",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.98 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6bcce56f-ba15-4d24-9bab-e857bb5d0ef7",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cf32147b-3c7e-4ae6-b73f-6372edf384b6",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b61d280d-4025-4c39-9325-a9cc1b12d764",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9c3d5d22-95f5-4e21-a29d-d68ad4b19b29",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "shifted_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "D malformed: solidity 0.68, 2.99x the answer's area"
+      ]
+    },
+    {
+      "question_id": "f792e93d-c3f5-4b53-96d6-22845d693ffb",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9f404353-6a19-42f5-979d-4906fa1c0a7c",
+      "family": "mirror_water",
+      "sub_type": "flag_diagonal_anti",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "partial_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "D malformed: solidity 0.77, 2.87x the answer's area"
+      ]
+    },
+    {
+      "question_id": "47247005-0c92-499f-98b2-f385b0be4e4e",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C malformed: solidity 0.73, 1.71x the answer's area"
+      ]
+    },
+    {
+      "question_id": "7a399e2b-2cc0-46e8-b0a4-61931db5494f",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d6f61764-f7c4-4cd4-be0a-992a825e4a57",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "aec75fc3-9624-42b8-8272-ca3c22170c34",
+      "family": "mirror_water",
+      "sub_type": "flag_diagonal_main",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C malformed: solidity 0.00, 0.06x the answer's area"
+      ]
+    },
+    {
+      "question_id": "52ff7403-b1a0-4c69-a6a8-27a784a52dd2",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b95d5e4e-aefd-4b3e-a67a-9c3289e529f3",
+      "family": "mirror_water",
+      "sub_type": "arrow_diagonal_main",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bb4efa55-06ea-42c2-ad2d-4025875a5db7",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.92 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4eda5f01-cd58-4203-b656-0a61f17ded1c",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "303254c6-721d-433a-9739-b2239fabadd4",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "614b5ec3-f80f-4af4-9851-1777a81f10be",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "rotated_180",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7a382b74-5564-4df6-a79e-541c4b513a20",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A malformed: solidity 0.74, 5.89x the answer's area"
+      ]
+    },
+    {
+      "question_id": "abf21491-4b42-4408-a818-9aae54beb51e",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "78ef397d-0f14-4050-91f4-a3b9a4e16c54",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "18139ef7-c483-4bf0-9393-11d93d4b5a20",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9fe40149-5668-412f-bf00-6d4b13704a69",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "rotated_90"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0e856c5f-024d-4f2a-bf5f-cbb85414e567",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2b9907b8-b6d8-4ec9-8397-2e3f3df7aa2b",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C malformed: solidity 0.74, 2.76x the answer's area"
+      ]
+    },
+    {
+      "question_id": "47961316-bcd6-43ea-8333-7199a12ae320",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A malformed: solidity 0.74, 3.35x the answer's area"
+      ]
+    },
+    {
+      "question_id": "f0a803e3-bad9-4c0d-ad8e-4da379793ff1",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "wrong_axis",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9dab8f57-4bf1-42df-ae79-4b62e3c82cfd",
+      "family": "mirror_water",
+      "sub_type": "step_diagonal_main",
+      "figure_id": "step",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5be874d9-0f66-4025-99a9-ca518b024438",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "170fd451-a8e8-4c15-afa2-168107bf5c07",
+      "family": "mirror_water",
+      "sub_type": "hook_diagonal_main",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "C/D same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d979fd83-aef7-4912-9d43-f9346ae97171",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "identical_copy",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.77, 2.01x the answer's area"
+      ]
+    },
+    {
+      "question_id": "649175f8-72c2-42df-a92e-379f6404b1ba",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "00158920-f4de-47c1-a3f6-1f843743405a",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "C malformed: solidity 0.77, 3.16x the answer's area"
+      ]
+    },
+    {
+      "question_id": "7c42d392-4ff5-41a7-80b0-8eadb8503285",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b9738869-b540-4ceb-bb0f-30cfed2c7291",
+      "family": "mirror_water",
+      "sub_type": "arrow_diagonal_anti",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ffeabc72-df76-480a-9d24-c226aa7b7cc8",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.93 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "64a67b1b-261b-47fc-ab9a-95bdea65fdde",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "8b1c1054-1bbb-4782-984b-4720055bae45",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "15674e8d-7b81-4c3e-aa86-e3b87ebaacd9",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fdb5af65-ab10-4025-98b3-82c32b696647",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ba012fbe-f02c-4726-9a83-43a806efd2f8",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "83845c8f-cc2e-486f-8673-4fc0a1da5d00",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c0d4c4be-611e-4ac8-b94f-c639de5deb5c",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ff26eb4a-0aa5-4781-b83f-c67ad6e06612",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.82, 2.45x the answer's area"
+      ]
+    },
+    {
+      "question_id": "d4603597-b948-4ff8-afb8-d37df3424550",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d951d421-7c74-4166-aeff-ff30c1ab3896",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_90",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c7339632-d8f8-43a4-b4c7-934b7ad45fef",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3c068474-18c6-466a-af97-5fe0e2028224",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ad1f9260-7fee-41a3-b06b-7fd74f3399b3",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "e2e3b662-0813-4491-ad67-3e532e92e4c9",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.93 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d2a9d006-b4a8-45e8-87bd-40f6e505c368",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "D malformed: solidity 0.71, 2.62x the answer's area"
+      ]
+    },
+    {
+      "question_id": "1aa968b5-2a5d-4d27-a182-a1dd13bcd27a",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "scaled_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.65, 2.29x the answer's area"
+      ]
+    },
+    {
+      "question_id": "86989679-5374-45cc-a355-80b80e866be0",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_90",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "D malformed: solidity 0.72, 2.12x the answer's area"
+      ]
+    },
+    {
+      "question_id": "008f316d-eaa4-41fe-b141-e5cda396a231",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "partial_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B malformed: solidity 0.80, 6.96x the answer's area"
+      ]
+    },
+    {
+      "question_id": "829e00a6-d1f4-4b14-8bd3-7ed19b43a1f4",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6b833b10-627d-428b-9221-c5841ea16ce8",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0027f345-2815-45d2-96d2-1cf61f893412",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "63f6f590-46fb-444b-8d9d-4c59f3a8af64",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9e124f3e-af4f-43b6-bedb-eda3e6de8902",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "C/D same_shape_moved (two distractors): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b066a124-1876-4e64-a809-8c31553928db",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "e4ee0306-676e-493e-bf7d-3e3e45fbb716",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a6858116-ff7d-4be2-88d8-5c55ab70f6a5",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "932c52df-c43b-4bcd-9442-eea0458a1103",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a8d90ba3-8342-4e2e-a5d7-7d74de9e5ca8",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d03db218-0719-4bd0-8a99-f3c19d881500",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0bc8c697-ea89-4a02-a473-bad73aa38e98",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0c6c71ed-987a-4bfb-9a41-5bc005efc2e2",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "wrong_axis",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2701fdd7-194d-45dd-9412-17bffa466ab6",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ae4ad536-3770-4bb1-8080-e0297b19124b",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.94 overlap once aligned",
+        "D malformed: solidity 0.70, 2.55x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b339deb1-2a1f-45df-9394-3c94e25cbc5e",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f22e7900-75f9-4eee-a06d-3fab46914f97",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "99601434-f6e3-4020-a99e-e6eb702b6b15",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "91108e6d-6a65-4d32-a8fd-9133d07e7d53",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "789a97e2-76b8-4af7-b7ec-39f54f53bd47",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1cd752d8-b995-4e03-904e-a54b9b9a31a7",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cb53c53d-6734-4de7-9f5d-6e42f8c47d21",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B malformed: solidity 0.77, 1.93x the answer's area"
+      ]
+    },
+    {
+      "question_id": "029ef0f1-9f86-4e69-a03e-8b3dc86ab178",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.74, 3.41x the answer's area"
+      ]
+    },
+    {
+      "question_id": "7434429f-ae05-4083-974b-d9cc8e7379e1",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.85, 3.09x the answer's area"
+      ]
+    },
+    {
+      "question_id": "fdcd0762-02d2-4b0a-8211-a7cb0134d433",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "identical_copy",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A malformed: solidity 0.75, 2.49x the answer's area"
+      ]
+    },
+    {
+      "question_id": "06c94c0f-a5bd-48dd-9833-30b545620006",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "wrong_axis",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d25cf6b0-c127-4645-86b1-db269015c292",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "664d344a-5e6e-490e-8db4-08ba89cfc428",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.62, 2.39x the answer's area"
+      ]
+    },
+    {
+      "question_id": "a4d2e146-d70c-4fbf-9f4e-a760ee2d149f",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D near_identical (two distractors): only 20px differ"
+      ]
+    },
+    {
+      "question_id": "6e9e58d4-5e9b-49d7-a18a-6563de17b5d0",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.76, 2.10x the answer's area"
+      ]
+    },
+    {
+      "question_id": "395f5486-870c-4a46-8f64-d97185be91de",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.98 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c941fdf0-4a33-45d1-8bd7-48eb52458443",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "66158791-d2dd-4b6b-88da-92a7045308ff",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "720d8da2-1053-4042-89fc-a4e25d195f6d",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.73, 2.62x the answer's area"
+      ]
+    },
+    {
+      "question_id": "d78fc4b0-4028-491d-98e5-e869ced11d4c",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "partial_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a01b2b4b-de56-428f-aefa-763645bccfe8",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "D",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "rotated_90"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.82, 1.68x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b71311ca-244f-48de-8727-574d0454aca0",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.90 overlap once aligned",
+        "D malformed: solidity 0.79, 7.69x the answer's area"
+      ]
+    },
+    {
+      "question_id": "800f5a58-6009-41bd-9248-603fe7507947",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "D malformed: solidity 0.62, 1.95x the answer's area"
+      ]
+    },
+    {
+      "question_id": "dc63141b-40eb-4f01-a8c1-06ae0ce7fddd",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bf80b3b8-09b2-4248-ab67-ce3f628ac47d",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "930e4f3b-e67d-4f65-b953-73707fc11776",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "19a213a4-1b01-4a03-aee1-01457e85cd15",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3c43d08f-f14c-47a2-904e-87c29d4ba1cb",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ff138b65-a144-44d2-aa27-f8373ffb5157",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_90",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9319a518-3710-4acc-aed0-da72fea744fc",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A malformed: solidity 0.69, 1.64x the answer's area"
+      ]
+    },
+    {
+      "question_id": "9da4f882-8968-4ec9-a818-00f33d428fc0",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7c10141f-1091-4d28-a576-79ec87296bd4",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "shifted_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 0.98 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "16bb0302-9cbc-4e90-9965-6720eb90b3fb",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "16ef18d0-f965-44a7-8f22-a8952f7a80b3",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.94 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 0.98 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5f25177b-3bd5-4947-a67a-010151eb52d8",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "e1d061e0-6f79-4ba9-899d-07ed01ced4d0",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_90",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0d5b0162-7c8b-4466-b3f8-1f08ca0de912",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0f5059be-cb75-4f41-8f7a-4df0b56c341a",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "shifted_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.94 overlap once aligned",
+        "B/C same_shape_moved (two distractors): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "47157fff-0954-45fc-842c-b74c13c592cd",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "088d383d-34f5-4a73-95ee-e94de7ab04a8",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "scaled_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5fbf355a-89d8-440e-b789-536873452ccb",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_90",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f4558e63-0bda-41b0-977a-2a147d2e8dd0",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.70, 1.72x the answer's area"
+      ]
+    },
+    {
+      "question_id": "f4458d43-b76d-4de9-977a-da639a192feb",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B malformed: solidity 0.81, 2.87x the answer's area"
+      ]
+    },
+    {
+      "question_id": "dbedb9e3-2920-4d7d-b8d6-656e08de0d7b",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "91dff0bd-abb3-4248-b9f7-e5a6f7d8fec4",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9e0d5eaa-a09b-442a-951e-52e75ef607d6",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "8ef68684-380e-43c8-a165-d444b63025b2",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3ed04643-cf77-44ad-a994-39cbf4f7e2c8",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "78d9dc0b-2ac7-46ee-8c18-6b50c8572451",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "wrong_axis",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "81ccdf03-b978-4976-a75e-454c8fc6283d",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2e52f2b4-10dc-4617-85d5-e69a6fb68968",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4c613258-aa08-49c6-a3ea-80c43f7eb8e8",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (two distractors): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "11d8e3cf-b2c6-4da7-9fe6-9bc2b7c3ca5c",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "partial_reflection",
+        "shifted_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A malformed: solidity 0.80, 2.85x the answer's area"
+      ]
+    },
+    {
+      "question_id": "bdfe522d-dc69-4942-9920-763200b8642a",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0e918c05-c5a9-4628-8e9b-0096ce0401bc",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "df112bed-b201-4a9d-bf34-3ed0135f6dd1",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "dc70ebc2-a7c9-451c-9c45-b86ad9f93815",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b3fb95b8-1a21-453c-9019-6142ebcc0c0d",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7ff4d4e5-8a12-465d-8cbb-0f958fe5aaf4",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fdb0124b-eb5b-45ae-9679-78a1af384820",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b2aa0cc1-0504-4121-b18e-ae23d69a8f14",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.92 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2b4102c5-7a70-4d19-9b03-c4592f98f505",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "88d0d5c6-48f1-4990-ae38-8021a5f4c91a",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "14b57dbb-b825-4883-bdad-8d05ed8f3a62",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1de507d7-980a-4aa7-a661-e05dba88d890",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3313bebd-1fdb-4e02-b5d5-1643426f56c7",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f102820d-14fe-4702-9ae6-87f99ebe1f18",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.61, 2.20x the answer's area"
+      ]
+    },
+    {
+      "question_id": "35e20017-0b5f-4466-b29e-932edf9f9b5a",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b3715529-d2b1-4262-b6cd-6fc493b19b0e",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a12e93af-6236-4719-9582-a96d469b32c7",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bd8c61d2-7aa6-4340-9498-bb66a232361d",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0e0278fb-b20d-43d1-8044-893fa9e17ec1",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.73, 4.44x the answer's area"
+      ]
+    },
+    {
+      "question_id": "d62e6177-6da4-404a-9d17-92369a8cff31",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B malformed: solidity 0.77, 1.63x the answer's area"
+      ]
+    },
+    {
+      "question_id": "717e9125-d1f2-47cd-87e6-40a2ec11b7d5",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ffcf4f65-1b00-4bb1-9520-94b0f8d10a17",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "scaled_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A malformed: solidity 0.74, 5.29x the answer's area"
+      ]
+    },
+    {
+      "question_id": "7d8ba083-73af-401b-98e5-c4d4bd1e656c",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "B malformed: solidity 0.77, 2.41x the answer's area"
+      ]
+    },
+    {
+      "question_id": "9369bcb5-fdb4-4f35-86c1-5075f233df55",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A malformed: solidity 0.71, 2.43x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b80b6a8d-6531-43b5-8517-ec85f5e02a7e",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 0.93 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9a5b93e1-ba48-47d2-8b05-37c0fbe75767",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4088aef9-2b1c-4f0f-8a99-380a485532b9",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "A malformed: solidity 0.80, 4.67x the answer's area"
+      ]
+    },
+    {
+      "question_id": "2beadffe-340c-4443-9d33-3fa6662c5367",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "A malformed: solidity 0.65, 2.75x the answer's area"
+      ]
+    },
+    {
+      "question_id": "9370a589-e219-4dfa-8df2-13100a512a52",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f572c26e-032e-4c65-915f-7f219dc3b8fd",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "wrong_axis",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a5e0687a-6771-428e-9428-ee937b998635",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7b2d9703-9dba-4c0b-83b6-968dc2fd54ba",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "551edb6c-3444-48af-a62d-6049c4bfd272",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "D",
+      "distractor_rules": [
+        "partial_reflection",
+        "identical_copy",
+        "wrong_axis"
+      ],
+      "issues": [
+        "C malformed: solidity 0.86, 4.01x the answer's area"
+      ]
+    },
+    {
+      "question_id": "06be5d07-a2ee-44fb-9e17-35c5759e5707",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "wrong_axis",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "dc406e7d-9e87-4cf1-8ca3-07ad9c2e98dc",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.93 overlap once aligned",
+        "D malformed: solidity 0.86, 3.12x the answer's area"
+      ]
+    },
+    {
+      "question_id": "994a4fa0-541c-4606-adcc-4ddd68dc7c63",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.96 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3b325218-f51c-4bce-a613-7e339ab1bcf8",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "rotated_180"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7e14730d-66a5-4bf6-8001-9267cd9ed0f2",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.99 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "54a0329d-ea55-45a4-8135-a95d0b0d9ebf",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "identical_copy",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B malformed: solidity 0.77, 2.01x the answer's area"
+      ]
+    },
+    {
+      "question_id": "e51f05c9-785e-4518-b167-c01e1eacf56f",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5868fd48-21c6-419e-bfb3-56bea17929a5",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "shifted_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7bc59a88-a9de-433d-a736-2032f8597022",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "D malformed: solidity 0.82, 1.92x the answer's area"
+      ]
+    },
+    {
+      "question_id": "9fb3d4af-de9c-4163-bb43-de736c96110e",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ca1e8e33-c196-44a4-b3b7-40c6dca82d8d",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3454d6a0-5f07-40cd-9bda-5ef4fa9c457b",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.99 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "8e09f957-3d46-4ea4-a19a-b70308bc3fc4",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "B malformed: solidity 0.69, 2.03x the answer's area"
+      ]
+    },
+    {
+      "question_id": "19bc4150-402c-467c-a32f-c51144376a87",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "60d3ba82-e970-4ef1-b5a4-ff06709bc8b1",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "identical_copy",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/C same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "34c74efa-4c06-4784-9f98-d120efac6291",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "wrong_axis",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c2229180-459b-4cad-8863-0aa72faf6268",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cb0ccfc7-33f1-493f-8489-314e92a48988",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b3c14d9a-93e4-45e7-92b3-74d089cb0e4c",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b9ef206d-327e-42b0-92f7-e1c927ce9290",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1fabc452-42f7-419a-a9ba-8433085153f8",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C malformed: solidity 0.60, 1.83x the answer's area"
+      ]
+    },
+    {
+      "question_id": "3fbc6a48-1b8b-413a-a6b2-549a21f4e31c",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ca9fb260-c07a-4c68-8d8f-37bdc63fbcac",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A malformed: solidity 0.66, 2.04x the answer's area"
+      ]
+    },
+    {
+      "question_id": "ccb3b5be-0d12-40e4-a6bc-3ab9df157a09",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "682acac3-1248-4e3e-9af7-6974eba75315",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.64, 2.70x the answer's area"
+      ]
+    },
+    {
+      "question_id": "8f3f91b2-338c-4a96-889f-6e0c79ab62eb",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3255f5b5-7483-4319-b397-9a9f27e5b152",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1cf6fc68-a362-401b-8e50-4bc35a357b86",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fb1d5b08-b90e-4eef-9c32-d1b112d0c250",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "db285f54-bcfc-4a1b-9518-2eb8c414e1ae",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9fc1f3f4-1da5-433a-94e0-483af9bc6b72",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "wrong_axis",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ed59cdef-6510-4ba7-b2eb-7d623409f9dd",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d0655818-1025-4e1d-8b66-935e650d3d64",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1b61fff8-8e06-4d21-9914-b24d2028d021",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "partial_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A malformed: solidity 0.81, 6.77x the answer's area"
+      ]
+    },
+    {
+      "question_id": "43e6cd1a-dfef-4c90-931f-686b9fe87551",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "638f416a-7b26-4848-a254-0becc1c1fe88",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "B malformed: solidity 0.76, 1.92x the answer's area"
+      ]
+    },
+    {
+      "question_id": "0a856586-a60b-4dbb-a908-df20c95ae36b",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "65e8f7b8-f503-45a0-97b9-df211f3651d0",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1b7c97e7-2e3b-40aa-b4c8-f173e98c4ff5",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1c45c2d2-e3ca-49fd-9bfc-280cd3d77f20",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.81, 1.90x the answer's area"
+      ]
+    },
+    {
+      "question_id": "46c53b36-6ae5-4db7-a49f-f965da786f2e",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fa591554-8c54-4e41-9d6c-f0cdf5d190c6",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "identical_copy",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "778eb3b1-b09a-4b43-9d1f-63ed1f9b6701",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.96 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.39, 2.36x the answer's area"
+      ]
+    },
+    {
+      "question_id": "e2644636-f0ad-4e39-853b-0244076cf4a3",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "wrong_axis",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1b46be2b-aef7-4019-a5cb-0e7667afe33d",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_180",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A malformed: solidity 0.76, 2.28x the answer's area"
+      ]
+    },
+    {
+      "question_id": "8713307e-4396-4f16-ae82-0e6efd7e039a",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "441a395d-bb74-4a1e-bc6a-767e50a6db79",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9734c981-4e5e-4efd-9a4a-cdcb60090f13",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "95303b0d-914c-43f1-b2f6-bc3334cd62d7",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2567eb28-c836-4341-9f2f-14c60ccf881b",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c3e00584-0c04-4e3b-9555-3505ae9e139c",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_90",
+        "rotated_180"
+      ],
+      "issues": [
+        "D malformed: solidity 0.84, 3.97x the answer's area"
+      ]
+    },
+    {
+      "question_id": "cd683686-b32b-4200-99d5-7646347c2f57",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "519de9f8-dd7b-43fd-8d0c-6e53295d678c",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0fea28f9-d61c-4463-b490-0d47d67432a6",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "db0b6551-b76d-4ae8-a0bc-7bb766d51538",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "B malformed: solidity 0.61, 2.22x the answer's area"
+      ]
+    },
+    {
+      "question_id": "bcf5b4ea-11d1-46ca-bac7-a65e886ce8d5",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4b9c7db8-7bfd-478c-ba0f-b376d5992851",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2c8000d7-0ab0-460d-8fb5-9b407e7bb408",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "partial_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "941e5110-deff-4b52-ae0a-735e18cf5725",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "81cace34-48c0-405a-bde2-eb8922c6a6fb",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ce258d99-bfee-455b-a89f-4b5979183aa8",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d43c4aa9-6718-4d51-8e1f-eee1bee362a3",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.93 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bf91de8e-9a79-4c27-8e27-cf328a61e5ea",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "80be5ae3-7561-46c2-ae03-1b9c10efe40a",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ce3620bd-228c-4e97-a1cb-b361548b9b60",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c2646dcf-04ce-4e23-b3a6-9c1c484d0639",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.98 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "aefe76ad-30d2-49e6-9a91-f1817bf51844",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_90",
+        "wrong_axis",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a43c7b56-b02e-4fef-90b9-ad80d456d61f",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.93 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.94 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5c04a22d-cd1e-41ed-842f-7ef2b2e68db7",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f72de2f5-3f00-4766-a9db-8098272d04c7",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "42efee2f-7990-4d4a-82e8-50ded8697503",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_180",
+        "wrong_axis"
+      ],
+      "issues": [
+        "D malformed: solidity 0.72, 2.05x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b70710f4-0140-4564-8649-aa3aa4837e90",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.93 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (two distractors): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "871f0e8b-348a-4558-bc29-f68f58a87315",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9703fd09-a0e1-4dec-b4ba-e0f41d0640e7",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A malformed: solidity 0.67, 4.01x the answer's area"
+      ]
+    },
+    {
+      "question_id": "cb9c7b70-7f13-4147-9ecb-9ec90c6d49f1",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "wrong_axis",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.93 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 0.93 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1bf0fc8e-c4c6-478c-bac2-101b2c152362",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "D malformed: solidity 0.61, 3.60x the answer's area"
+      ]
+    },
+    {
+      "question_id": "817e010d-a5b2-4c5a-8dc7-4d8948bc7e6a",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "scaled_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9134ed20-c72c-4e91-85d1-84e360fcc12a",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5dcfea90-ef16-4abf-98b3-64e7aa591ca2",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "B/C same_shape_moved (two distractors): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5d44a232-eb2d-4f6a-b6cf-3eaaf8bcaf18",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "39cbb07e-47a7-4025-af64-4ba0b67b1639",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d8f1e034-7743-4758-b19a-3e36fee5fb36",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B malformed: solidity 0.00, 0.07x the answer's area"
+      ]
+    },
+    {
+      "question_id": "209b80dd-8a8e-4654-937c-3b7f3804cf60",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7231255f-1ebd-42f4-88fb-5b993c2fa669",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B malformed: solidity 0.73, 2.51x the answer's area"
+      ]
+    },
+    {
+      "question_id": "462f19c7-74e4-4fcb-ae4e-951416597281",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f231b185-0cd5-425a-a76a-84b50ead1887",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "A",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_180",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "512e43fb-2f76-4cba-86ab-46c25e9178fb",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B malformed: solidity 0.81, 2.11x the answer's area"
+      ]
+    },
+    {
+      "question_id": "39635626-60e8-4c05-ac5a-08c32e74923a",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "8cbcec69-d191-426c-a547-1d261f613bdf",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "86e0a3f2-46e1-4769-bc6b-d850b67d5d53",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ad7fe87c-44b6-4608-9e99-7bc856bf3dfe",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "dc2249dc-1f9e-4240-b168-dd62494b1ca5",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "identical_copy",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B malformed: solidity 0.70, 2.06x the answer's area"
+      ]
+    },
+    {
+      "question_id": "24e00e59-e1bd-4f6d-bb13-ec049cfb7876",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "406ff201-a4c4-4360-bbd2-3402a2b6d82b",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b406eded-3787-49ff-a187-add81b167875",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.77, 2.40x the answer's area"
+      ]
+    },
+    {
+      "question_id": "de75cdf8-f720-46a8-96e1-44b5a710eab9",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "B malformed: solidity 0.72, 1.67x the answer's area"
+      ]
+    },
+    {
+      "question_id": "10078827-f2ab-4e64-90a4-a5a5cf560df9",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "b69ae9ff-4ed2-4d4f-8338-5b73e9f8615d",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.85, 3.85x the answer's area"
+      ]
+    },
+    {
+      "question_id": "d49b347f-1891-494c-bb53-c0f2939e55ac",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "e4569e48-9eaa-4e1f-af2e-57b208c1ed4a",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A malformed: solidity 0.71, 1.98x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b3033af5-805c-4f6b-be25-ff79b93aedd8",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "46016fdc-612f-4a98-952a-1cd9effd1474",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "777236c2-5b6e-4c51-b76a-6235841c1967",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/C same_shape_moved (two distractors): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "9a9bf217-059c-4435-85c9-564d77ebe133",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.92 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "285df6b3-f2cc-45c3-8f1c-18422c11ab22",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.82, 1.95x the answer's area"
+      ]
+    },
+    {
+      "question_id": "82ddcb39-17ad-4e3e-995f-c05b776ba543",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5861d94c-f9b4-4165-bb12-c2ac1eafa674",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "31e0fbca-e204-41ce-99fc-dd39e5ff6197",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7d218c96-65d7-46e9-a18a-31c658f14578",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d456f143-4371-4718-ad94-e9456ce40008",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "C",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_90",
+        "partial_reflection"
+      ],
+      "issues": [
+        "D malformed: solidity 0.78, 2.27x the answer's area"
+      ]
+    },
+    {
+      "question_id": "f95e5fe0-1d01-4946-ab2c-3af383c2fb82",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "wrong_axis",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6f5a523d-f0ac-4c86-b059-b6f0c33ecdfd",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cb15e2fc-d55d-47c8-bd26-05bb8f003693",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1c993f4d-11c2-42ad-b66a-c8a515e80cc3",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A malformed: solidity 0.65, 1.91x the answer's area"
+      ]
+    },
+    {
+      "question_id": "1c55c83c-99f0-46d8-b34b-ed4f61672725",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6b331274-16c1-44c0-82d3-345d2e9c6309",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/C same_shape_moved (two distractors): 0.93 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fd83913e-d43a-4de5-b96e-0db13a6ae5a9",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "be80aa4e-8594-4ad4-b1a0-6040cd325d82",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fb9717a5-205f-4255-8a25-42db4cdea90e",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "828e3dbb-6e7c-4455-995f-e0e50109e7c0",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "55775af4-563f-4e82-b723-d9460f027d35",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (two distractors): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f760c05f-cec2-4263-b4b1-1b30abdde79c",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "wrong_axis",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A malformed: solidity 0.75, 4.60x the answer's area"
+      ]
+    },
+    {
+      "question_id": "df4f267f-52fb-4284-b2c9-a2cf4d89e1e8",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "98f62950-7b62-4748-a055-40aed0000b3e",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "scaled_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c968caf8-d990-4e7a-a177-96caafb15501",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bb9fbd6a-bd52-4306-8986-635afb1a617d",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.93 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f4540b89-610d-4074-a236-47e47b2f78e5",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_90",
+        "shifted_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "897532c7-3c87-4c4b-8790-664531168e1e",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B malformed: solidity 0.68, 2.31x the answer's area"
+      ]
+    },
+    {
+      "question_id": "f25b016b-77ba-47d0-859a-8ce8dba46473",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.59, 1.73x the answer's area"
+      ]
+    },
+    {
+      "question_id": "41dfd4f6-dc6c-494f-808a-a8e066cb226e",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "e43c69ed-d58f-4203-b4f8-8a97bbacd7b9",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "wrong_axis",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B malformed: solidity 0.68, 3.12x the answer's area"
+      ]
+    },
+    {
+      "question_id": "57ba7906-5732-49b2-8a34-db7b5e405dff",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cce2a034-6a98-4438-addf-48ec017b57d3",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "66019546-58b5-42d9-a604-3e2caf5ab28b",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6e8474c0-db16-4123-a1ae-95c6dcb222e1",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_90",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B malformed: solidity 0.75, 4.27x the answer's area"
+      ]
+    },
+    {
+      "question_id": "2ce16333-24fb-417b-b9d4-3ac2d4a40aca",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "partial_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "C malformed: solidity 0.69, 2.22x the answer's area"
+      ]
+    },
+    {
+      "question_id": "6650341a-70a3-4d0d-977d-f01a9c1bd633",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_180",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "c4c1c1ba-fe3f-45a3-a80a-56b7b6be14ac",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "dfde6c4a-fcf4-4d71-85b8-30daf7027efb",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.94 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "eeea52ca-20df-42b9-8c1f-09e58e3303d0",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B malformed: solidity 0.55, 3.20x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b31e22ec-41d1-4b83-a952-211cf86d252b",
+      "family": "mirror_water",
+      "sub_type": "step_vertical",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ab8f1608-3c53-4e57-a912-867e3049edf7",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "C malformed: solidity 0.71, 2.72x the answer's area"
+      ]
+    },
+    {
+      "question_id": "6e938fec-f02b-41de-aaea-b3700cdbb8b4",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "67e71e08-5398-4772-95fe-5265bf94e343",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned",
+        "B malformed: solidity 0.64, 2.66x the answer's area"
+      ]
+    },
+    {
+      "question_id": "0362434e-16e0-4317-9f69-9ac5174c4b56",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "B/C same_shape_moved (two distractors): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7f3d9754-026c-4940-9c79-bbabaa941782",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "A",
+      "distractor_rules": [
+        "identical_copy",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6bd7c9df-04d7-4ed2-971e-ead8be23f620",
+      "family": "mirror_water",
+      "sub_type": "notch_horizontal",
+      "figure_id": "notch",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_90",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "62bd025d-d45f-4f8e-9769-981afc29d1fb",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "D malformed: solidity 0.78, 3.55x the answer's area"
+      ]
+    },
+    {
+      "question_id": "7d6c6430-c746-469e-bfb6-efc855a0fccf",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "partial_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A malformed: solidity 0.64, 1.63x the answer's area"
+      ]
+    },
+    {
+      "question_id": "717ce326-33a0-4931-9a62-80f67eeff505",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "23be024c-9a95-42e0-bf5b-707cd41f2d1c",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_180",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bc8d7bf6-a7be-451e-a01c-5ee2258fa0ae",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_90",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "29eb804f-7bf6-4cf2-87d6-66684b061d47",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "34f52fe6-0f68-4d1b-9fa0-2303a87257c9",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_90",
+        "partial_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B malformed: solidity 0.73, 2.38x the answer's area"
+      ]
+    },
+    {
+      "question_id": "a4d69be5-0155-4005-9386-3dcf5e04b76e",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "glide_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d6f31dbf-e48d-4289-a3df-7de80cdf578a",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_180",
+        "shifted_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2a8ebd7c-1892-4cc0-a405-df5b851dce2b",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5db7c5a0-651a-4c9d-8d28-3cee48aefb83",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f84d5bb3-77ca-4643-8da3-23139f4862d7",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7d27ec45-795b-40ad-8552-8cf38bb79a8b",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7d947e32-529b-445f-8af8-8945652f908e",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.91 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.94 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7037d114-4a5d-47a3-8ade-4205a580f209",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_axis",
+        "shifted_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.97 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "379bf0ec-e9b0-4aad-92dc-5a5139e05b37",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "251d1dac-d135-44d3-b325-238dd6d0c82b",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "821f4121-a077-4573-bb48-f3ff5a7e2e38",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_main",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "identical_copy",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4bae8050-d2db-4d8b-9766-8b08f4cc68cc",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0fe395d4-dd67-48a3-9e8c-b1a9091eed87",
+      "family": "mirror_water",
+      "sub_type": "arrow_horizontal",
+      "figure_id": "arrow",
+      "correct": "B",
+      "distractor_rules": [
+        "glide_reflection",
+        "rotated_180",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.97 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "83a8ca1c-77fb-4c3f-9181-1725c8129b71",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.94 overlap once aligned",
+        "C malformed: solidity 0.65, 1.99x the answer's area"
+      ]
+    },
+    {
+      "question_id": "9ce83b35-1f8f-4179-aaf9-21de8cff6763",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "rotated_180",
+        "partial_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A malformed: solidity 0.61, 2.03x the answer's area"
+      ]
+    },
+    {
+      "question_id": "7ce78c8f-bec0-42fc-94d2-f6f0830d2703",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "59ef9e6c-4b26-471b-86ff-70d211eecc94",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "shifted_reflection",
+        "identical_copy",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "586aeb95-9860-4f80-b743-717db8129d71",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "D",
+      "distractor_rules": [
+        "partial_reflection",
+        "glide_reflection",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "011bb8af-9fae-43f3-8eba-aa2855cddecf",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "shifted_reflection",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.98 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.92 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "dddc5885-b7d4-4aba-ae4b-1984ba2662e6",
+      "family": "mirror_water",
+      "sub_type": "arrow_vertical",
+      "figure_id": "arrow",
+      "correct": "D",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_90",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "009c065f-3021-4d6b-b2e4-720ecb6b3ab5",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 1.00 overlap once aligned",
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "D malformed: solidity 0.79, 4.95x the answer's area"
+      ]
+    },
+    {
+      "question_id": "ed8ff738-2066-4c3a-96d1-10fef71dc4d7",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "shifted_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bc484937-3967-4aa4-9f15-8c8f64af3c79",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "f43d5142-b4be-47e2-a790-37244801e14a",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "shifted_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "bf286eee-2ee7-49c1-8288-5bcef6e3f6f4",
+      "family": "mirror_water",
+      "sub_type": "flag_vertical",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "10f55607-4034-40d2-a502-6165be0a254c",
+      "family": "mirror_water",
+      "sub_type": "procedural_diagonal_anti",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.97 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.96 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "14add4da-77ac-4028-83e9-1d39235f01cb",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0cee43b1-e5dd-4f22-9dd8-e16a69b0d955",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6b2d3bee-61cd-48c7-bcd7-f9191f5ccc5d",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "identical_copy",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A malformed: solidity 0.58, 2.28x the answer's area"
+      ]
+    },
+    {
+      "question_id": "ca62cac1-fdbd-4998-a4d8-53c2e8267801",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2a73745c-e4e4-40a2-9855-0b95b4cab48a",
+      "family": "mirror_water",
+      "sub_type": "hook_horizontal",
+      "figure_id": "hook",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_axis",
+        "identical_copy",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "69f436d4-bc71-4231-bdc3-8d9cb9a1d2d9",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "761158a4-4980-427b-bcd3-7b23721e9cf9",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "wrong_axis",
+        "scaled_reflection"
+      ],
+      "issues": [
+        "C malformed: solidity 0.59, 1.78x the answer's area"
+      ]
+    },
+    {
+      "question_id": "57d9ee46-bbff-494d-9690-f1cf2c1d84da",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "partial_reflection",
+        "identical_copy",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A malformed: solidity 0.67, 1.77x the answer's area"
+      ]
+    },
+    {
+      "question_id": "257769b7-3e53-45c8-ac86-cdaefdc68899",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "C malformed: solidity 0.48, 1.78x the answer's area"
+      ]
+    },
+    {
+      "question_id": "b34a9b5d-1e41-49f4-9618-aee413b572ae",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "C",
+      "distractor_rules": [
+        "rotated_180",
+        "scaled_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A malformed: solidity 0.77, 2.57x the answer's area"
+      ]
+    },
+    {
+      "question_id": "09a7388a-eb3a-423c-a004-190743529947",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "401d495e-b2bf-49d7-895a-8d6e8c41292e",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_axis",
+        "rotated_90",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4a2484d9-4785-476f-b091-e20e17bb8709",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "glide_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C malformed: solidity 0.65, 1.88x the answer's area"
+      ]
+    },
+    {
+      "question_id": "1aabd03b-becf-44b3-bc55-6c975ad0726d",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "rotated_180"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.91 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "2432356a-f48a-4612-9365-92345d88b1c7",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 0.95 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a40ee1ef-15d2-4827-924e-3a86b4d26349",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.99 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.99 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "535299ca-eae3-42e8-941f-db3bab21c296",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "glide_reflection",
+        "rotated_90"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 0.98 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 1.00 overlap once aligned",
+        "C/D same_shape_moved (two distractors): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "a8a6f168-5dfe-4b45-bc35-2e36a65f5725",
+      "family": "mirror_water",
+      "sub_type": "hook_vertical",
+      "figure_id": "hook",
+      "correct": "B",
+      "distractor_rules": [
+        "partial_reflection",
+        "rotated_90",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/D same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "82608cf3-5fc5-4f05-863e-b6d2a204f26e",
+      "family": "mirror_water",
+      "sub_type": "notch_vertical",
+      "figure_id": "notch",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "glide_reflection",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d5db8d90-7b4b-412c-b2b9-143e5655c807",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "partial_reflection",
+        "scaled_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cd2db5ac-a177-4b52-856f-078ea31bd4e0",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "glide_reflection",
+        "shifted_reflection",
+        "partial_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.92 overlap once aligned",
+        "A/D same_shape_moved (two distractors): 0.94 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "966e15e5-15f5-4ad9-af4e-b574352667e5",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "identical_copy",
+        "wrong_axis",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "ad9cad0c-bd5f-40db-b243-ab3c093b5523",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "scaled_reflection",
+        "rotated_90",
+        "glide_reflection"
+      ],
+      "issues": [
+        "B/C same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "28276963-93af-4460-a06a-ccab23275f9f",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "shifted_reflection",
+        "scaled_reflection",
+        "identical_copy"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.99 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "daa3473c-17ea-4213-a90a-8924ddbf1b97",
+      "family": "mirror_water",
+      "sub_type": "procedural_vertical",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "shifted_reflection",
+        "partial_reflection",
+        "glide_reflection"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.94 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.94 overlap once aligned",
+        "C/D same_shape_moved (correct answer): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7c45f1db-4cad-4cf6-92c6-7102b6e58e12",
+      "family": "mirror_water",
+      "sub_type": "procedural_horizontal",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "scaled_reflection",
+        "partial_reflection",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "B/D same_shape_moved (correct answer): 0.96 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "be0fb193-1774-4497-9927-a63f743a0f1a",
+      "family": "mirror_water",
+      "sub_type": "step_horizontal",
+      "figure_id": "step",
+      "correct": "D",
+      "distractor_rules": [
+        "rotated_90",
+        "rotated_180",
+        "shifted_reflection"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.98 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "45bbab5a-be8e-4b0f-a959-b84e5094c0df",
+      "family": "mirror_water",
+      "sub_type": "flag_horizontal",
+      "figure_id": "flag",
+      "correct": "B",
+      "distractor_rules": [
+        "identical_copy",
+        "rotated_180",
+        "wrong_axis"
+      ],
+      "issues": [
+        "A/D same_shape_moved (two distractors): 1.00 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "3d511965-8937-4be5-91a5-1aaa3d53ac80",
+      "family": "rotation_series",
+      "sub_type": "60deg_ccw_3step",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_direction",
+        "reflected_instead",
+        "wrong_step_size"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1b41b169-63cb-431a-ae30-7a19ce479006",
+      "family": "rotation_series",
+      "sub_type": "90deg_ccw_3step",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_direction",
+        "wrong_step_size",
+        "stale_repeat"
+      ],
+      "issues": [
+        "B/C same_shape_moved (two distractors): 0.95 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "0c690cff-7274-487c-a438-e12f9c5aa3c2",
+      "family": "rotation_series",
+      "sub_type": "60deg_ccw_3step",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "reflected_instead",
+        "stale_repeat",
+        "skipped_a_step"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "d7e4e426-143c-4fbb-b166-a2df62610b2a",
+      "family": "rotation_series",
+      "sub_type": "90deg_cw_3step",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "skipped_a_step",
+        "reflected_instead",
+        "wrong_direction"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "1ef03849-b8cf-48a1-9b04-bba0bbc72182",
+      "family": "rotation_series",
+      "sub_type": "60deg_ccw_3step",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "skipped_a_step",
+        "stale_repeat",
+        "reflected_instead"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.91 overlap once aligned",
+        "A/D same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fe35e340-69c2-4795-8e2b-2a66168753df",
+      "family": "rotation_series",
+      "sub_type": "90deg_ccw_4step",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "skipped_a_step",
+        "wrong_direction",
+        "reflected_instead"
+      ],
+      "issues": [
+        "A/D same_shape_moved (two distractors): 0.92 overlap once aligned",
+        "B/D same_shape_moved (correct answer): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6d9338d1-4d56-47a3-8ef7-07558e09e84e",
+      "family": "rotation_series",
+      "sub_type": "90deg_ccw_4step",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_direction",
+        "skipped_a_step",
+        "wrong_step_size"
+      ],
+      "issues": [
+        "A/C same_shape_moved (correct answer): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "eb8c5e60-5af3-4b30-a7c3-efa627edf7e8",
+      "family": "rotation_series",
+      "sub_type": "60deg_cw_4step",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "reflected_instead",
+        "skipped_a_step",
+        "stale_repeat"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "fb77206c-1e03-47be-8bb8-478ee6a6227a",
+      "family": "rotation_series",
+      "sub_type": "120deg_ccw_4step",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_step_size",
+        "stale_repeat",
+        "reflected_instead"
+      ],
+      "issues": [
+        "A/B same_shape_moved (two distractors): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "5ea56d0a-7e5f-4882-9b37-00cbe6c0cdb1",
+      "family": "rotation_series",
+      "sub_type": "120deg_cw_3step",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_step_size",
+        "stale_repeat",
+        "reflected_instead"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.93 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "cd3fcfb2-d7eb-4348-b8b0-440c0c1a8a84",
+      "family": "rotation_series",
+      "sub_type": "45deg_ccw_3step",
+      "figure_id": "procedural",
+      "correct": "A",
+      "distractor_rules": [
+        "wrong_direction",
+        "reflected_instead",
+        "stale_repeat"
+      ],
+      "issues": [
+        "A/D same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "7d6a6c91-c3e0-49bc-a0ed-906cf3335fa3",
+      "family": "rotation_series",
+      "sub_type": "90deg_cw_3step",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_direction",
+        "skipped_a_step",
+        "wrong_step_size"
+      ],
+      "issues": [
+        "A/B same_shape_moved (correct answer): 0.91 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "547b6046-a1e0-4948-9987-7e5d1b00ebc1",
+      "family": "rotation_series",
+      "sub_type": "60deg_ccw_3step",
+      "figure_id": "procedural",
+      "correct": "B",
+      "distractor_rules": [
+        "wrong_direction",
+        "skipped_a_step",
+        "reflected_instead"
+      ],
+      "issues": [
+        "C/D same_shape_moved (two distractors): 0.90 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "4d5a3b59-a077-4dc5-8004-e2fab4aefb72",
+      "family": "rotation_series",
+      "sub_type": "60deg_ccw_4step",
+      "figure_id": "procedural",
+      "correct": "C",
+      "distractor_rules": [
+        "wrong_direction",
+        "stale_repeat",
+        "reflected_instead"
+      ],
+      "issues": [
+        "C/D same_shape_moved (correct answer): 0.92 overlap once aligned"
+      ]
+    },
+    {
+      "question_id": "6fce4697-7eb3-46e5-b640-8a703dbd29ba",
+      "family": "rotation_series",
+      "sub_type": "120deg_ccw_4step",
+      "figure_id": "procedural",
+      "correct": "D",
+      "distractor_rules": [
+        "wrong_step_size",
+        "stale_repeat",
+        "reflected_instead"
+      ],
+      "issues": [
+        "A/C same_shape_moved (two distractors): 0.90 overlap once aligned"
+      ]
+    }
+  ]
+}

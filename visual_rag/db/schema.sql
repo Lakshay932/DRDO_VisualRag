@@ -29,3 +29,19 @@ CREATE INDEX IF NOT EXISTS questions_image_vec_idx ON questions USING hnsw (imag
 CREATE INDEX IF NOT EXISTS questions_family_idx ON questions (family);
 CREATE INDEX IF NOT EXISTS questions_sub_type_idx ON questions (sub_type);
 CREATE INDEX IF NOT EXISTS questions_difficulty_idx ON questions (difficulty);
+
+-- Examiner accounts and who generated which question (rag/users.py creates these too).
+CREATE TABLE IF NOT EXISTS users (
+    username      TEXT PRIMARY KEY,
+    display_name  TEXT,
+    password_hash TEXT NOT NULL,          -- scrypt$salt$digest
+    created_at    TIMESTAMPTZ DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS user_generations (
+    id          BIGSERIAL PRIMARY KEY,
+    username    TEXT NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    question_id UUID NOT NULL REFERENCES questions(question_id) ON DELETE CASCADE,
+    origin      TEXT,                     -- llm | random_fallback
+    created_at  TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS user_generations_user_idx ON user_generations (username, created_at DESC);

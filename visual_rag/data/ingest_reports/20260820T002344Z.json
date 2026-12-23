@@ -1,0 +1,15 @@
+{
+  "timestamp": "20260820T002344Z",
+  "source_file": "/tmp/cube_dice_test.jsonl",
+  "added": 3,
+  "skipped": 0,
+  "flagged": 0,
+  "added_ids": [
+    "7e8a5205-093f-4ddb-b518-2f3a5e17edca",
+    "41e6727d-b59c-4070-abc4-e7747a4859c2",
+    "d2b0b1c5-6b5c-446d-8fdf-4f3a92a11b06"
+  ],
+  "skipped_ids": [],
+  "flagged_ids": [],
+  "duplicates_report": null
+}

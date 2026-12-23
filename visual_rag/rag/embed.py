@@ -5,10 +5,14 @@ Text: bge-m3 over embedding_text. Image: SigLIP over question.png only.
 """
 import json
 import logging
+import sys
 from pathlib import Path
 
 import pandas as pd
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rag.retrieve import IMAGE_MODEL_NAME, IMAGE_PRETRAINED, TEXT_MODEL_NAME, _get_image_model, _get_text_model  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger(__name__)
@@ -19,10 +23,6 @@ RAG_DATA = Path(__file__).resolve().parents[1] / "data"
 CORPUS_PATH = RAG_DATA / "corpus.jsonl"
 TEXT_PARQUET = RAG_DATA / "embeddings" / "text_dense.parquet"
 IMAGE_PARQUET = RAG_DATA / "embeddings" / "image_dense.parquet"
-
-TEXT_MODEL_NAME = "BAAI/bge-m3"
-IMAGE_MODEL_NAME = "ViT-B-16-SigLIP"
-IMAGE_PRETRAINED = "webli"
 
 
 def load_corpus():
@@ -41,11 +41,8 @@ def embed_text(records):
     if not todo:
         log.info("Text: nothing new to embed (%d cached).", len(cached_ids))
         return
-    from sentence_transformers import SentenceTransformer
-
     log.info("Text: embedding %d new records with %s", len(todo), TEXT_MODEL_NAME)
-    model = SentenceTransformer(TEXT_MODEL_NAME)
-    vecs = model.encode([r["embedding_text"] for r in todo], batch_size=32,
+    vecs = _get_text_model().encode([r["embedding_text"] for r in todo], batch_size=32,
                          show_progress_bar=True, normalize_embeddings=True)
     new_df = pd.DataFrame({
         "question_id": [r["question_id"] for r in todo],
@@ -73,11 +70,9 @@ def embed_images(records):
         log.info("Image: nothing new to embed (%d cached).", len(cached_ids))
         return
     import torch
-    import open_clip
 
     log.info("Image: embedding %d new records with %s/%s", len(todo), IMAGE_MODEL_NAME, IMAGE_PRETRAINED)
-    model, _, preprocess = open_clip.create_model_and_transforms(IMAGE_MODEL_NAME, pretrained=IMAGE_PRETRAINED)
-    model.eval()
+    model, preprocess = _get_image_model()
 
     ids, vectors = [], []
     batch_size = 32

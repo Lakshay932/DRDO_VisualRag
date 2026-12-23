@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-10-21T21:16:53.042761+00:00",
+  "funnel": {
+    "attempted": 500,
+    "verified": 500,
+    "flagged_vlm_disagreement": 0,
+    "rejected_duplicate": 0,
+    "rejected_quality": 0
+  },
+  "survival_rate": 1.0,
+  "difficulty_histogram": {
+    "1": 104,
+    "2": 80,
+    "3": 104,
+    "4": 113,
+    "5": 99
+  },
+  "subtype_difficulty_heatmap": {
+    "difficult_3fold_3punch": {
+      "4": 12
+    },
+    "difficult_3fold_3punch_diagonal": {
+      "4": 50
+    },
+    "difficult_3fold_4punch": {
+      "4": 14
+    },
+    "difficult_3fold_4punch_diagonal": {
+      "4": 37
+    },
+    "difficult_4fold_3punch": {
+      "5": 3
+    },
+    "difficult_4fold_3punch_diagonal": {
+      "5": 52
+    },
+    "difficult_4fold_4punch": {
+      "5": 3
+    },
+    "difficult_4fold_4punch_diagonal": {
+      "5": 41
+    },
+    "easy_2fold_2punch": {
+      "1": 5
+    },
+    "easy_2fold_2punch_diagonal": {
+      "1": 11
+    },
+    "easy_2fold_3punch": {
+      "1": 40
+    },
+    "easy_2fold_3punch_diagonal": {
+      "1": 48
+    },
+    "easy_3fold_2punch": {
+      "2": 40
+    },
+    "easy_3fold_2punch_diagonal": {
+      "2": 40
+    },
+    "moderate_2fold_2punch": {
+      "3": 6
+    },
+    "moderate_2fold_2punch_diagonal": {
+      "3": 16
+    },
+    "moderate_2fold_3punch": {
+      "3": 6
+    },
+    "moderate_2fold_3punch_diagonal": {
+      "3": 16
+    },
+    "moderate_3fold_2punch": {
+      "3": 17
+    },
+    "moderate_3fold_2punch_diagonal": {
+      "3": 11
+    },
+    "moderate_3fold_3punch": {
+      "3": 19
+    },
+    "moderate_3fold_3punch_diagonal": {
+      "3": 13
+    }
+  },
+  "distractor_rule_histogram": {
+    "extra_hole": 172,
+    "forgot_one_fold": 223,
+    "mirrored_pattern": 188,
+    "missing_hole": 314,
+    "one_hole_misplaced": 313,
+    "rotated_90": 266,
+    "unfolded_as_symmetric": 24
+  },
+  "elapsed_seconds": 38.35,
+  "verified_per_hour": 46942.2
+}

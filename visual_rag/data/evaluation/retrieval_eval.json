@@ -1,0 +1,4949 @@
+{
+  "n_queries": 27,
+  "methodology": "Ground truth is metadata-based (not human-judged): relevant_ids for each query = every corpus record sharing the query's exact sub_type. NDCG uses graded relevance 2=exact sub_type match, 1=same family, 0=other.",
+  "unfiltered": {
+    "aggregate": {
+      "hit_rate@1": 0.8148148148148148,
+      "precision@1": 0.8148148148148148,
+      "recall@1": 0.1472118851428935,
+      "ndcg@1": 0.9259259259259259,
+      "family_acc@1": 1.0,
+      "subtype_acc@1": 0.8148148148148148,
+      "mrr@1": 0.8148148148148148,
+      "hit_rate@5": 0.9259259259259259,
+      "precision@5": 0.6370370370370371,
+      "recall@5": 0.2670315184530235,
+      "ndcg@5": 0.942090220551132,
+      "family_acc@5": 1.0,
+      "subtype_acc@5": 0.6370370370370371,
+      "mrr@5": 0.8530864197530864,
+      "hit_rate@10": 0.9629629629629629,
+      "precision@10": 0.6037037037037037,
+      "recall@10": 0.3854788617607226,
+      "ndcg@10": 0.9745222882197079,
+      "family_acc@10": 1.0,
+      "subtype_acc@10": 0.6037037037037037,
+      "mrr@10": 0.857201646090535
+    },
+    "per_query": [
+      {
+        "query": "easy: 2 symmetrical vertical or horizontal folds, no diagonal, then 3 punches",
+        "family": "fold_punch",
+        "sub_type": "easy_2fold_3punch",
+        "n_relevant": 42,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "30a76e1f-7d1b-434b-9436-f2d21fbbbcaa",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 10,
+              "sparse_rank": 49,
+              "dense_image_rank": null,
+              "rrf": 0.02346002621231979,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "dfbf2f82-4fde-44d7-aa32-24a368cf1f94",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 16,
+              "sparse_rank": 42,
+              "dense_image_rank": null,
+              "rrf": 0.022961816305469555,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "4202008a-3484-4cfc-9641-9732bba926bb",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": 46,
+              "dense_image_rank": null,
+              "rrf": 0.022420975251163933,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "1320fd1a-0c85-4b31-bb3c-cbbf95d79e55",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 19,
+              "sparse_rank": 47,
+              "dense_image_rank": null,
+              "rrf": 0.02200402224062463,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "ce7ba001-947d-4b98-97eb-3283aacd7881",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 22,
+              "sparse_rank": 45,
+              "dense_image_rank": null,
+              "rrf": 0.021718931475029037,
+              "rerank": 0.9978803396224976
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.023809523809523808,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.11904761904761904,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.7,
+        "recall@10": 0.16666666666666666,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.7,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "easy: 3 symmetrical folds including a diagonal fold, then 2 punches",
+        "family": "fold_punch",
+        "sub_type": "easy_3fold_2punch_diagonal",
+        "n_relevant": 42,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "6a58ece2-6a23-4769-99c8-9fd30ccef0ce",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "0e804b38-aca6-4854-89bd-ffda662ba64b",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "9740a487-7604-48b7-bd29-b1fca4a3927f",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "7cbcdbf1-b739-47fa-b51d-608cce7d0713",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "8d760d8e-c4d2-40ff-8a25-21aa9e7a4664",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9927967190742493
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.023809523809523808,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.11904761904761904,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.23809523809523808,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "easy question, two straight folds through the middle (no diagonal) and two punches",
+        "family": "fold_punch",
+        "sub_type": "easy_2fold_2punch",
+        "n_relevant": 5,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "c152c546-4e58-4520-96f7-1c0ef2b56319",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9529456496238708
+            }
+          },
+          {
+            "question_id": "7b2efef0-e198-4b35-8585-d798f809716c",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9529456496238708
+            }
+          },
+          {
+            "question_id": "9f5bc734-c7ec-450e-be9a-e933c8bf2de5",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.9521388411521912
+            }
+          },
+          {
+            "question_id": "d97350ed-45f1-4994-8212-4f3125135fb0",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.951067328453064
+            }
+          },
+          {
+            "question_id": "26ca1ed5-5033-451a-892c-a6a79b5f8318",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 19,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012658227848101266,
+              "rerank": 0.951067328453064
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.2,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.5,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.5,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "moderate: 3 vertical and horizontal folds, one of them off-centre, no diagonal, then 2 punches",
+        "family": "fold_punch",
+        "sub_type": "moderate_3fold_2punch",
+        "n_relevant": 18,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "a867d50f-54ea-48b8-858e-18279f46e984",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_2punch",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.9988196492195129
+            }
+          },
+          {
+            "question_id": "fb1db0b8-19c0-48e4-baea-7253d7e2e1d6",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9977970123291016
+            }
+          },
+          {
+            "question_id": "3a0a443e-0cf3-42cf-ad9b-af0afccf8488",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9977970123291016
+            }
+          },
+          {
+            "question_id": "19be3c37-87a8-42b2-b12d-29e97a3729d5",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9977970123291016
+            }
+          },
+          {
+            "question_id": "5a0860fe-98a2-4c94-9943-ab41abd411a2",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.9977185726165771
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05555555555555555,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.05555555555555555,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 0.05555555555555555,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "moderate: 2 folds, a diagonal and an asymmetrical off-centre fold, then 3 punches",
+        "family": "fold_punch",
+        "sub_type": "moderate_2fold_3punch_diagonal",
+        "n_relevant": 16,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "0f8240d1-82e6-465d-ac00-cdfc5e811d9e",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 32,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.02699859747545582,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "9ad8efe8-bd09-4c3d-be58-32e25fa1aa06",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 31,
+              "sparse_rank": 5,
+              "dense_image_rank": null,
+              "rrf": 0.026373626373626377,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "0d8545ea-8de9-4ff7-93bc-67b9a704babf",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 30,
+              "sparse_rank": 8,
+              "dense_image_rank": null,
+              "rrf": 0.025816993464052286,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "8e0161e2-7025-4e2a-847e-dbc50217fd09",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 28,
+              "sparse_rank": 10,
+              "dense_image_rank": null,
+              "rrf": 0.02564935064935065,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "6bb187db-4c54-4a35-adb7-5b5249dec2c6",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 29,
+              "sparse_rank": 11,
+              "dense_image_rank": null,
+              "rrf": 0.025320462098433298,
+              "rerank": 0.9992294311523438
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.0625,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.3125,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.625,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "moderate level, 3 folds with one asymmetrical, only vertical and horizontal, 3 punches",
+        "family": "fold_punch",
+        "sub_type": "moderate_3fold_3punch",
+        "n_relevant": 19,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "3a0a443e-0cf3-42cf-ad9b-af0afccf8488",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9989697933197021
+            }
+          },
+          {
+            "question_id": "fb1db0b8-19c0-48e4-baea-7253d7e2e1d6",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9989697933197021
+            }
+          },
+          {
+            "question_id": "19be3c37-87a8-42b2-b12d-29e97a3729d5",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9989697933197021
+            }
+          },
+          {
+            "question_id": "e8426cda-b690-459e-be7d-c66dda849118",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 19,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012658227848101266,
+              "rerank": 0.998907208442688
+            }
+          },
+          {
+            "question_id": "d9adfee8-c316-46f5-b4dd-d16a160f7d3f",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9987990856170654
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05263157894736842,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.2631578947368421,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5263157894736842,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "difficult asymmetrical folds with a diagonal corner fold, 3 folds and 4 punches",
+        "family": "fold_punch",
+        "sub_type": "difficult_3fold_4punch_diagonal",
+        "n_relevant": 40,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "b3147870-64e2-4ec8-ac80-b9ecf55bcf7e",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 14,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013513513513513514,
+              "rerank": 0.9912219047546387
+            }
+          },
+          {
+            "question_id": "8ed3c61d-f1a9-4f35-84b8-ba57a110da9b",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.9912219047546387
+            }
+          },
+          {
+            "question_id": "9e8f62cb-825d-436b-8b87-13940d6e19f8",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 10,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014285714285714285,
+              "rerank": 0.9904204607009888
+            }
+          },
+          {
+            "question_id": "a56eccd3-f5d5-498a-a853-c71edb459644",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.9904204607009888
+            }
+          },
+          {
+            "question_id": "06830323-b478-4195-bc0c-5612d0fe9304",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.9904204607009888
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.025,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.125,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.25,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "difficult: 4 folds with off-centre and diagonal folds, then 3 punches",
+        "family": "fold_punch",
+        "sub_type": "difficult_4fold_3punch_diagonal",
+        "n_relevant": 53,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "52b7212d-6eb1-4e41-bdca-2ea9754b2e8e",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9893084168434143
+            }
+          },
+          {
+            "question_id": "cfa86645-8bd9-4e93-87bd-ef1b76fea181",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9893084168434143
+            }
+          },
+          {
+            "question_id": "4608177e-dc25-435d-9fb5-26290090094f",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9893084168434143
+            }
+          },
+          {
+            "question_id": "310e9d57-a205-4ca5-a376-62af7a1c4fde",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.988811731338501
+            }
+          },
+          {
+            "question_id": "00409d08-0141-4d3d-a75a-15574ccdb619",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.988811731338501
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.0,
+        "mrr@5": 0.0,
+        "hit_rate@10": 0.0,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.0,
+        "mrr@10": 0.0
+      },
+      {
+        "query": "difficult: 3 asymmetrical vertical and horizontal folds, no diagonal, 3 punches",
+        "family": "fold_punch",
+        "sub_type": "difficult_3fold_3punch",
+        "n_relevant": 12,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "57f0b1ca-e12f-48f4-ab29-fb31126b8ae0",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 31,
+              "dense_image_rank": null,
+              "rrf": 0.02738245361196181,
+              "rerank": 0.9962020516395569
+            }
+          },
+          {
+            "question_id": "e6311559-21d9-4a9a-adec-2fb0a88651fe",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 30,
+              "dense_image_rank": null,
+              "rrf": 0.02724014336917563,
+              "rerank": 0.9962020516395569
+            }
+          },
+          {
+            "question_id": "2cf8d24f-4c5e-458f-9aaf-cca326dfcc8b",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 13,
+              "dense_image_rank": null,
+              "rrf": 0.029571646010002173,
+              "rerank": 0.9960587024688721
+            }
+          },
+          {
+            "question_id": "047f50be-11bb-4204-b0fe-f96a30da2d97",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": 12,
+              "dense_image_rank": null,
+              "rrf": 0.029513888888888888,
+              "rerank": 0.9960587024688721
+            }
+          },
+          {
+            "question_id": "b1fde4c3-a7a9-4530-b950-7ec030467017",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": 11,
+              "dense_image_rank": null,
+              "rrf": 0.02946912242686891,
+              "rerank": 0.9960587024688721
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.08333333333333333,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.4166666666666667,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.8333333333333334,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural figure reflected across a vertical mirror line",
+        "family": "mirror_water",
+        "sub_type": "procedural_vertical",
+        "n_relevant": 89,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "ffcf4f65-1b00-4bb1-9520-94b0f8d10a17",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "bdfe522d-dc69-4942-9920-763200b8642a",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "db0b6551-b76d-4ae8-a0bc-7bb766d51538",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "9fdb31e0-615b-4eca-9307-31ec594b555f",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "23be024c-9a95-42e0-bf5b-707cd41f2d1c",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.8927961587905884
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.011235955056179775,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.056179775280898875,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.11235955056179775,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "hook figure reflected across a horizontal mirror line",
+        "family": "mirror_water",
+        "sub_type": "hook_horizontal",
+        "n_relevant": 18,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "7ff4d4e5-8a12-465d-8cbb-0f958fe5aaf4",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "46016fdc-612f-4a98-952a-1cd9effd1474",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 16,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013157894736842105,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "2a73745c-e4e4-40a2-9855-0b95b4cab48a",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "99601434-f6e3-4020-a99e-e6eb702b6b15",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "251d1dac-d135-44d3-b325-238dd6d0c82b",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9119741320610046
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05555555555555555,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.2777777777777778,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5555555555555556,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow figure reflected across a vertical mirror line",
+        "family": "mirror_water",
+        "sub_type": "arrow_vertical",
+        "n_relevant": 20,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "ad7fe87c-44b6-4608-9e99-7bc856bf3dfe",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.8553047776222229
+            }
+          },
+          {
+            "question_id": "71e5373b-56a6-464a-b793-31c912185eb1",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8435178399085999
+            }
+          },
+          {
+            "question_id": "d78fc4b0-4028-491d-98e5-e869ced11d4c",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.8435178399085999
+            }
+          },
+          {
+            "question_id": "6f6b9202-3f5d-459e-b992-2a6db561f2d2",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.8435178399085999
+            }
+          },
+          {
+            "question_id": "06c94c0f-a5bd-48dd-9833-30b545620006",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.8435178399085999
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.25,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural figure reflected across a horizontal mirror line",
+        "family": "mirror_water",
+        "sub_type": "procedural_horizontal",
+        "n_relevant": 111,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "8f3f91b2-338c-4a96-889f-6e0c79ab62eb",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "4e8ff6da-db3c-4700-9404-660ac684155b",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "09a7388a-eb3a-423c-a004-190743529947",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "fd83913e-d43a-4de5-b96e-0db13a6ae5a9",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "e2644636-f0ad-4e39-853b-0244076cf4a3",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9057775735855103
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.009009009009009009,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.04504504504504504,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.09009009009009009,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "step figure reflected across a diagonal_main mirror line",
+        "family": "mirror_water",
+        "sub_type": "step_diagonal_main",
+        "n_relevant": 1,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "9dab8f57-4bf1-42df-ae79-4b62e3c82cfd",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_main",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8191571235656738
+            }
+          },
+          {
+            "question_id": "9fd8ca85-2c43-4f1a-8a63-59523383a0e0",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.5599328875541687
+            }
+          },
+          {
+            "question_id": "ffeabc72-df76-480a-9d24-c226aa7b7cc8",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 20,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0125,
+              "rerank": 0.5256029963493347
+            }
+          },
+          {
+            "question_id": "170fd451-a8e8-4c15-afa2-168107bf5c07",
+            "family": "mirror_water",
+            "sub_type": "hook_diagonal_main",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.47864189743995667
+            }
+          },
+          {
+            "question_id": "5d44a232-eb2d-4f6a-b6cf-3eaaf8bcaf18",
+            "family": "mirror_water",
+            "sub_type": "step_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.2339087277650833
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural figure reflected across a diagonal_main mirror line",
+        "family": "mirror_water",
+        "sub_type": "procedural_diagonal_main",
+        "n_relevant": 34,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "789a97e2-76b8-4af7-b7ec-39f54f53bd47",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "1b7c97e7-2e3b-40aa-b4c8-f173e98c4ff5",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "9fe40149-5668-412f-bf00-6d4b13704a69",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "d6179735-9e82-41d1-97d4-33e1b56cc492",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "e2e3b662-0813-4491-ad67-3e532e92e4c9",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.8531234264373779
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.029411764705882353,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.14705882352941177,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.29411764705882354,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "step figure reflected across a diagonal_anti mirror line",
+        "family": "mirror_water",
+        "sub_type": "step_diagonal_anti",
+        "n_relevant": 1,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "9fd8ca85-2c43-4f1a-8a63-59523383a0e0",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8213180899620056
+            }
+          },
+          {
+            "question_id": "9dab8f57-4bf1-42df-ae79-4b62e3c82cfd",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_main",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.49978169798851013
+            }
+          },
+          {
+            "question_id": "e5801953-652f-4513-a6af-0e87888cfcbd",
+            "family": "mirror_water",
+            "sub_type": "hook_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.46980562806129456
+            }
+          },
+          {
+            "question_id": "be0fb193-1774-4497-9927-a63f743a0f1a",
+            "family": "mirror_water",
+            "sub_type": "step_horizontal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.20350946485996246
+            }
+          },
+          {
+            "question_id": "14add4da-77ac-4028-83e9-1d39235f01cb",
+            "family": "mirror_water",
+            "sub_type": "step_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.20350946485996246
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow figure reflected across a horizontal mirror line",
+        "family": "mirror_water",
+        "sub_type": "arrow_horizontal",
+        "n_relevant": 18,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "3c068474-18c6-466a-af97-5fe0e2028224",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8971375226974487
+            }
+          },
+          {
+            "question_id": "60d3ba82-e970-4ef1-b5a4-ff06709bc8b1",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.8780451416969299
+            }
+          },
+          {
+            "question_id": "0362434e-16e0-4317-9f69-9ac5174c4b56",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 16,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013157894736842105,
+              "rerank": 0.8780451416969299
+            }
+          },
+          {
+            "question_id": "42efee2f-7990-4d4a-82e8-50ded8697503",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.8780451416969299
+            }
+          },
+          {
+            "question_id": "0d5b0162-7c8b-4466-b3f8-1f08ca0de912",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.8780451416969299
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05555555555555555,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.2777777777777778,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5555555555555556,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow figure reflected across a diagonal_anti mirror line",
+        "family": "mirror_water",
+        "sub_type": "arrow_diagonal_anti",
+        "n_relevant": 1,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "b9738869-b540-4ceb-bb0f-30cfed2c7291",
+            "family": "mirror_water",
+            "sub_type": "arrow_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.770794153213501
+            }
+          },
+          {
+            "question_id": "b95d5e4e-aefd-4b3e-a67a-9c3289e529f3",
+            "family": "mirror_water",
+            "sub_type": "arrow_diagonal_main",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.4979376494884491
+            }
+          },
+          {
+            "question_id": "f73b0db4-5b90-44a8-b6d6-c92e05a7d9f2",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.25929179787635803
+            }
+          },
+          {
+            "question_id": "b339deb1-2a1f-45df-9394-3c94e25cbc5e",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.25929179787635803
+            }
+          },
+          {
+            "question_id": "9fc1f3f4-1da5-433a-94e0-483af9bc6b72",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.25929179787635803
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "notch rotating cw in steps of 45 degrees",
+        "family": "rotation_series",
+        "sub_type": "45deg_cw_4step",
+        "n_relevant": 25,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "2f60793e-712d-4b19-aafa-b79d3971c4a9",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9575261473655701
+            }
+          },
+          {
+            "question_id": "8f76cbb8-9335-4be3-9c5c-552a80618af7",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.03200204813108039,
+              "rerank": 0.9571244120597839
+            }
+          },
+          {
+            "question_id": "e0c0655e-a39c-4e5d-aa94-faf895743ce5",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9560815691947937
+            }
+          },
+          {
+            "question_id": "aa9574be-68f2-4e7d-89e2-185ab27164b5",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 13,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0136986301369863,
+              "rerank": 0.9185482859611511
+            }
+          },
+          {
+            "question_id": "45d5c1bb-f2e0-47fe-b042-0d0b35adf0ad",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.9096093773841858
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.04,
+        "ndcg@5": 0.8733683229467235,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 0.3333333333333333,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 0.04,
+        "ndcg@10": 0.9098052407296101,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 0.3333333333333333
+      },
+      {
+        "query": "flag rotating ccw in steps of 45 degrees",
+        "family": "rotation_series",
+        "sub_type": "45deg_ccw_4step",
+        "n_relevant": 24,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "65bd23c9-d172-4700-9a88-87cb3cdf0f86",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.03225806451612903,
+              "rerank": 0.9637200832366943
+            }
+          },
+          {
+            "question_id": "f9502ad6-db1d-42ee-84a0-df0fe7bc9089",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.961292028427124
+            }
+          },
+          {
+            "question_id": "68abb18e-1bb9-4418-b709-123388fa96ce",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9506685733795166
+            }
+          },
+          {
+            "question_id": "45d5c1bb-f2e0-47fe-b042-0d0b35adf0ad",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.8962223529815674
+            }
+          },
+          {
+            "question_id": "79feb3d8-52f8-44e5-aea4-8cfbf8f0cff6",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.8957381248474121
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.041666666666666664,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.041666666666666664,
+        "ndcg@5": 0.8622240278900382,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.08333333333333333,
+        "ndcg@10": 0.955506834268358,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural rotating cw in steps of 60 degrees",
+        "family": "rotation_series",
+        "sub_type": "60deg_cw_4step",
+        "n_relevant": 27,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "d1882b22-1aac-4802-8994-d18a47fa58d8",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 49,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.025567754549556326,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "dea74812-1c22-4eed-bd7a-1230618cb91e",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 50,
+              "sparse_rank": 8,
+              "dense_image_rank": null,
+              "rrf": 0.023796791443850267,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "080a5b17-8b19-4079-aa01-cfb51f56b01d",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 44,
+              "sparse_rank": 15,
+              "dense_image_rank": null,
+              "rrf": 0.022948717948717952,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "c7793020-2edf-409c-8d5d-358225ad3dd4",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 43,
+              "sparse_rank": 21,
+              "dense_image_rank": null,
+              "rrf": 0.022054416876423347,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "b5d37837-da9c-4603-a9c5-32553d98b152",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 42,
+              "sparse_rank": 24,
+              "dense_image_rank": null,
+              "rrf": 0.021708683473389355,
+              "rerank": 0.9766819477081299
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.037037037037037035,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.18518518518518517,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.37037037037037035,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow rotating cw in steps of 45 degrees",
+        "family": "rotation_series",
+        "sub_type": "45deg_cw_3step",
+        "n_relevant": 30,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "79feb3d8-52f8-44e5-aea4-8cfbf8f0cff6",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9316041469573975
+            }
+          },
+          {
+            "question_id": "3d0c072c-8e56-4a5b-85fd-6fcb379b9735",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9295655488967896
+            }
+          },
+          {
+            "question_id": "aa9574be-68f2-4e7d-89e2-185ab27164b5",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 13,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0136986301369863,
+              "rerank": 0.8647328019142151
+            }
+          },
+          {
+            "question_id": "45d5c1bb-f2e0-47fe-b042-0d0b35adf0ad",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.860360860824585
+            }
+          },
+          {
+            "question_id": "f9502ad6-db1d-42ee-84a0-df0fe7bc9089",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.8172969818115234
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 0.06666666666666667,
+        "ndcg@5": 0.740352165303185,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.4,
+        "mrr@5": 0.5,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.4,
+        "recall@10": 0.13333333333333333,
+        "ndcg@10": 0.8899563519699656,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.4,
+        "mrr@10": 0.5
+      },
+      {
+        "query": "flag rotating ccw in steps of 30 degrees",
+        "family": "rotation_series",
+        "sub_type": "30deg_ccw_3step",
+        "n_relevant": 16,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "42ee57d2-377c-402e-9749-cd5af167947e",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9597435593605042
+            }
+          },
+          {
+            "question_id": "daff4af7-afab-44fe-a6f3-27934dfd187d",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 14,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013513513513513514,
+              "rerank": 0.9133638739585876
+            }
+          },
+          {
+            "question_id": "17c19f08-6a2e-4454-8b01-20790b581450",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 13,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0136986301369863,
+              "rerank": 0.889299750328064
+            }
+          },
+          {
+            "question_id": "fc4acfb6-9b2e-4ee7-b9ba-20b39bdb1d2c",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 10,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014285714285714285,
+              "rerank": 0.8832437992095947
+            }
+          },
+          {
+            "question_id": "89c41b57-da06-4a75-924e-a1fc3b9ead75",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.8450406789779663
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.0625,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 0.125,
+        "ndcg@5": 0.9714089025373848,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.4,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.125,
+        "ndcg@10": 0.9787950465815365,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural rotating ccw in steps of 90 degrees",
+        "family": "rotation_series",
+        "sub_type": "90deg_ccw_4step",
+        "n_relevant": 24,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "88f7bd85-fa92-46cf-8550-000b8d05d6cb",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 38,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.026597524255603883,
+              "rerank": 0.9766591191291809
+            }
+          },
+          {
+            "question_id": "d13f423d-fa00-435f-b6e3-62c52fcf0d96",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 27,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.027623285131627734,
+              "rerank": 0.973709762096405
+            }
+          },
+          {
+            "question_id": "0d4df686-dd79-4150-bc97-d2144e19b49d",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 24,
+              "sparse_rank": 8,
+              "dense_image_rank": null,
+              "rrf": 0.02661064425770308,
+              "rerank": 0.973709762096405
+            }
+          },
+          {
+            "question_id": "1b41b169-63cb-431a-ae30-7a19ce479006",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 28,
+              "sparse_rank": 12,
+              "dense_image_rank": null,
+              "rrf": 0.025252525252525252,
+              "rerank": 0.973709762096405
+            }
+          },
+          {
+            "question_id": "2d5190b7-7f7f-4c33-823a-8e91b6784b4d",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 4,
+              "dense_image_rank": null,
+              "rrf": 0.03149801587301587,
+              "rerank": 0.972014307975769
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.041666666666666664,
+        "ndcg@5": 0.565602538756171,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 0.2,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.6,
+        "recall@10": 0.25,
+        "ndcg@10": 0.8314633982851435,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.6,
+        "mrr@10": 0.2
+      },
+      {
+        "query": "step rotating cw in steps of 30 degrees",
+        "family": "rotation_series",
+        "sub_type": "30deg_cw_4step",
+        "n_relevant": 19,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "9608facd-c139-4424-b832-4dbe1ae6f153",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.03252247488101534,
+              "rerank": 0.9571133255958557
+            }
+          },
+          {
+            "question_id": "a1d1882c-46ed-4c75-b91b-cc3542ae354e",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03252247488101534,
+              "rerank": 0.9458968639373779
+            }
+          },
+          {
+            "question_id": "d23d5750-9b06-4a20-bd69-c82ed1caf990",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9306095838546753
+            }
+          },
+          {
+            "question_id": "fe27cf67-f7f8-45cd-83c0-60cc1fad0292",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": 12,
+              "dense_image_rank": null,
+              "rrf": 0.026709401709401708,
+              "rerank": 0.9274517297744751
+            }
+          },
+          {
+            "question_id": "0676daf6-d8b5-4b62-a344-91fb05ee9c53",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 21,
+              "sparse_rank": 13,
+              "dense_image_rank": null,
+              "rrf": 0.02604430914933198,
+              "rerank": 0.9274517297744751
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05263157894736842,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.6,
+        "recall@5": 0.15789473684210525,
+        "ndcg@5": 0.8082168163143322,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.6,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.8,
+        "recall@10": 0.42105263157894735,
+        "ndcg@10": 0.936350074935639,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.8,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural rotating cw in steps of 30 degrees",
+        "family": "rotation_series",
+        "sub_type": "30deg_cw_3step",
+        "n_relevant": 21,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "fe27cf67-f7f8-45cd-83c0-60cc1fad0292",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 10,
+              "dense_image_rank": null,
+              "rrf": 0.0304147465437788,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "0676daf6-d8b5-4b62-a344-91fb05ee9c53",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 7,
+              "sparse_rank": 11,
+              "dense_image_rank": null,
+              "rrf": 0.02900988017658188,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "4b554031-1efe-4eed-943b-a1ed4906cf6d",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": 17,
+              "dense_image_rank": null,
+              "rrf": 0.028612012987012988,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "a9b2e5a0-ff0b-40f3-b258-60c0ee61693b",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 6,
+              "sparse_rank": 16,
+              "dense_image_rank": null,
+              "rrf": 0.028309409888357256,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "863e000c-b263-4bf7-87d2-412c2059c489",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 30,
+              "dense_image_rank": null,
+              "rrf": 0.02750455373406193,
+              "rerank": 0.969614565372467
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.6438542785953449,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.0,
+        "mrr@5": 0.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.09523809523809523,
+        "ndcg@10": 0.8314297885803221,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 0.1111111111111111
+      },
+      {
+        "query": "hook rotating ccw in steps of 120 degrees",
+        "family": "rotation_series",
+        "sub_type": "120deg_ccw_3step",
+        "n_relevant": 23,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "f6cd4619-0648-45b2-ad1e-711a59d319b4",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9611798524856567
+            }
+          },
+          {
+            "question_id": "09115b5b-2766-4d42-992f-8d755422d7a2",
+            "family": "rotation_series",
+            "sub_type": "120deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9337365627288818
+            }
+          },
+          {
+            "question_id": "047d044d-c4f3-4ee3-a733-baac966147cb",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.8918476104736328
+            }
+          },
+          {
+            "question_id": "cf65a900-fc88-423c-ac67-5e57e8ed0ca8",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 9,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014492753623188406,
+              "rerank": 0.8017748594284058
+            }
+          },
+          {
+            "question_id": "2e91373e-df72-4a2e-a784-46ba6604500e",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.800750195980072
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.043478260869565216,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 0.08695652173913043,
+        "ndcg@5": 0.9714089025373848,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.4,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.08695652173913043,
+        "ndcg@10": 0.9787950465815365,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 1.0
+      }
+    ]
+  },
+  "family_filtered": {
+    "aggregate": {
+      "hit_rate@1": 0.8148148148148148,
+      "precision@1": 0.8148148148148148,
+      "recall@1": 0.1472118851428935,
+      "ndcg@1": 0.9259259259259259,
+      "family_acc@1": 1.0,
+      "subtype_acc@1": 0.8148148148148148,
+      "mrr@1": 0.8148148148148148,
+      "hit_rate@5": 0.9259259259259259,
+      "precision@5": 0.6444444444444445,
+      "recall@5": 0.2689808361918149,
+      "ndcg@5": 0.945230592822184,
+      "family_acc@5": 1.0,
+      "subtype_acc@5": 0.6444444444444445,
+      "mrr@5": 0.8530864197530864,
+      "hit_rate@10": 0.9629629629629629,
+      "precision@10": 0.6074074074074074,
+      "recall@10": 0.387428179499514,
+      "ndcg@10": 0.9754405491287537,
+      "family_acc@10": 1.0,
+      "subtype_acc@10": 0.6074074074074074,
+      "mrr@10": 0.857201646090535
+    },
+    "per_query": [
+      {
+        "query": "easy: 2 symmetrical vertical or horizontal folds, no diagonal, then 3 punches",
+        "family": "fold_punch",
+        "sub_type": "easy_2fold_3punch",
+        "n_relevant": 42,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "4202008a-3484-4cfc-9641-9732bba926bb",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 10,
+              "sparse_rank": 46,
+              "dense_image_rank": null,
+              "rrf": 0.02371967654986523,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "1320fd1a-0c85-4b31-bb3c-cbbf95d79e55",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": 47,
+              "dense_image_rank": null,
+              "rrf": 0.023430301434776885,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "30a76e1f-7d1b-434b-9436-f2d21fbbbcaa",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": 49,
+              "dense_image_rank": null,
+              "rrf": 0.023063200815494393,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "dfbf2f82-4fde-44d7-aa32-24a368cf1f94",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 21,
+              "sparse_rank": 42,
+              "dense_image_rank": null,
+              "rrf": 0.02214960058097313,
+              "rerank": 0.9982165694236755
+            }
+          },
+          {
+            "question_id": "ce7ba001-947d-4b98-97eb-3283aacd7881",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_3punch",
+            "scores": {
+              "dense_text_rank": 24,
+              "sparse_rank": 45,
+              "dense_image_rank": null,
+              "rrf": 0.02142857142857143,
+              "rerank": 0.9978803396224976
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.023809523809523808,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.11904761904761904,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.7,
+        "recall@10": 0.16666666666666666,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.7,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "easy: 3 symmetrical folds including a diagonal fold, then 2 punches",
+        "family": "fold_punch",
+        "sub_type": "easy_3fold_2punch_diagonal",
+        "n_relevant": 42,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "8d760d8e-c4d2-40ff-8a25-21aa9e7a4664",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "c5e5771f-c9ec-459b-bd12-3281ac545864",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "0e804b38-aca6-4854-89bd-ffda662ba64b",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "7cbcdbf1-b739-47fa-b51d-608cce7d0713",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9927967190742493
+            }
+          },
+          {
+            "question_id": "9740a487-7604-48b7-bd29-b1fca4a3927f",
+            "family": "fold_punch",
+            "sub_type": "easy_3fold_2punch_diagonal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9927967190742493
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.023809523809523808,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.11904761904761904,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.23809523809523808,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "easy question, two straight folds through the middle (no diagonal) and two punches",
+        "family": "fold_punch",
+        "sub_type": "easy_2fold_2punch",
+        "n_relevant": 5,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "7b2efef0-e198-4b35-8585-d798f809716c",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9529456496238708
+            }
+          },
+          {
+            "question_id": "c152c546-4e58-4520-96f7-1c0ef2b56319",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9529456496238708
+            }
+          },
+          {
+            "question_id": "9f5bc734-c7ec-450e-be9a-e933c8bf2de5",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.9521388411521912
+            }
+          },
+          {
+            "question_id": "d97350ed-45f1-4994-8212-4f3125135fb0",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.951067328453064
+            }
+          },
+          {
+            "question_id": "26ca1ed5-5033-451a-892c-a6a79b5f8318",
+            "family": "fold_punch",
+            "sub_type": "easy_2fold_2punch",
+            "scores": {
+              "dense_text_rank": 19,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012658227848101266,
+              "rerank": 0.951067328453064
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.2,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.5,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.5,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "moderate: 3 vertical and horizontal folds, one of them off-centre, no diagonal, then 2 punches",
+        "family": "fold_punch",
+        "sub_type": "moderate_3fold_2punch",
+        "n_relevant": 18,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "a867d50f-54ea-48b8-858e-18279f46e984",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_2punch",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.9988196492195129
+            }
+          },
+          {
+            "question_id": "fb1db0b8-19c0-48e4-baea-7253d7e2e1d6",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9977970123291016
+            }
+          },
+          {
+            "question_id": "3a0a443e-0cf3-42cf-ad9b-af0afccf8488",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9977970123291016
+            }
+          },
+          {
+            "question_id": "19be3c37-87a8-42b2-b12d-29e97a3729d5",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9977970123291016
+            }
+          },
+          {
+            "question_id": "5b42cbab-dd1f-4cd6-8c01-f54149c25c6d",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.9977185726165771
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05555555555555555,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.05555555555555555,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 0.05555555555555555,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "moderate: 2 folds, a diagonal and an asymmetrical off-centre fold, then 3 punches",
+        "family": "fold_punch",
+        "sub_type": "moderate_2fold_3punch_diagonal",
+        "n_relevant": 16,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "0f8240d1-82e6-465d-ac00-cdfc5e811d9e",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 30,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.02724014336917563,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "9ad8efe8-bd09-4c3d-be58-32e25fa1aa06",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 32,
+              "sparse_rank": 5,
+              "dense_image_rank": null,
+              "rrf": 0.02625418060200669,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "0d8545ea-8de9-4ff7-93bc-67b9a704babf",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 29,
+              "sparse_rank": 8,
+              "dense_image_rank": null,
+              "rrf": 0.02594183740912095,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "8e0161e2-7025-4e2a-847e-dbc50217fd09",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 28,
+              "sparse_rank": 10,
+              "dense_image_rank": null,
+              "rrf": 0.02564935064935065,
+              "rerank": 0.9992294311523438
+            }
+          },
+          {
+            "question_id": "6bb187db-4c54-4a35-adb7-5b5249dec2c6",
+            "family": "fold_punch",
+            "sub_type": "moderate_2fold_3punch_diagonal",
+            "scores": {
+              "dense_text_rank": 31,
+              "sparse_rank": 11,
+              "dense_image_rank": null,
+              "rrf": 0.02507351803126451,
+              "rerank": 0.9992294311523438
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.0625,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.3125,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.625,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "moderate level, 3 folds with one asymmetrical, only vertical and horizontal, 3 punches",
+        "family": "fold_punch",
+        "sub_type": "moderate_3fold_3punch",
+        "n_relevant": 19,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "fb1db0b8-19c0-48e4-baea-7253d7e2e1d6",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9989697933197021
+            }
+          },
+          {
+            "question_id": "3a0a443e-0cf3-42cf-ad9b-af0afccf8488",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9989697933197021
+            }
+          },
+          {
+            "question_id": "19be3c37-87a8-42b2-b12d-29e97a3729d5",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9989697933197021
+            }
+          },
+          {
+            "question_id": "e8426cda-b690-459e-be7d-c66dda849118",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 19,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012658227848101266,
+              "rerank": 0.998907208442688
+            }
+          },
+          {
+            "question_id": "0535fc9b-fe3f-4082-95d6-2fac6e5eb576",
+            "family": "fold_punch",
+            "sub_type": "moderate_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9987990856170654
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05263157894736842,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.2631578947368421,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5263157894736842,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "difficult asymmetrical folds with a diagonal corner fold, 3 folds and 4 punches",
+        "family": "fold_punch",
+        "sub_type": "difficult_3fold_4punch_diagonal",
+        "n_relevant": 40,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "8ed3c61d-f1a9-4f35-84b8-ba57a110da9b",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 14,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013513513513513514,
+              "rerank": 0.9912219047546387
+            }
+          },
+          {
+            "question_id": "b3147870-64e2-4ec8-ac80-b9ecf55bcf7e",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.9912219047546387
+            }
+          },
+          {
+            "question_id": "9e8f62cb-825d-436b-8b87-13940d6e19f8",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 10,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014285714285714285,
+              "rerank": 0.9904204607009888
+            }
+          },
+          {
+            "question_id": "06830323-b478-4195-bc0c-5612d0fe9304",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.9904204607009888
+            }
+          },
+          {
+            "question_id": "a56eccd3-f5d5-498a-a853-c71edb459644",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.9904204607009888
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.025,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.125,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.25,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "difficult: 4 folds with off-centre and diagonal folds, then 3 punches",
+        "family": "fold_punch",
+        "sub_type": "difficult_4fold_3punch_diagonal",
+        "n_relevant": 53,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "52b7212d-6eb1-4e41-bdca-2ea9754b2e8e",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9893084168434143
+            }
+          },
+          {
+            "question_id": "cfa86645-8bd9-4e93-87bd-ef1b76fea181",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9893084168434143
+            }
+          },
+          {
+            "question_id": "4608177e-dc25-435d-9fb5-26290090094f",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9893084168434143
+            }
+          },
+          {
+            "question_id": "310e9d57-a205-4ca5-a376-62af7a1c4fde",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.988811731338501
+            }
+          },
+          {
+            "question_id": "00409d08-0141-4d3d-a75a-15574ccdb619",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_4punch_diagonal",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.988811731338501
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.0,
+        "mrr@5": 0.0,
+        "hit_rate@10": 0.0,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.0,
+        "mrr@10": 0.0
+      },
+      {
+        "query": "difficult: 3 asymmetrical vertical and horizontal folds, no diagonal, 3 punches",
+        "family": "fold_punch",
+        "sub_type": "difficult_3fold_3punch",
+        "n_relevant": 12,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "57f0b1ca-e12f-48f4-ab29-fb31126b8ae0",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 31,
+              "dense_image_rank": null,
+              "rrf": 0.02738245361196181,
+              "rerank": 0.9962020516395569
+            }
+          },
+          {
+            "question_id": "e6311559-21d9-4a9a-adec-2fb0a88651fe",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 30,
+              "dense_image_rank": null,
+              "rrf": 0.02724014336917563,
+              "rerank": 0.9962020516395569
+            }
+          },
+          {
+            "question_id": "b1fde4c3-a7a9-4530-b950-7ec030467017",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 11,
+              "dense_image_rank": null,
+              "rrf": 0.029957522915269395,
+              "rerank": 0.9960587024688721
+            }
+          },
+          {
+            "question_id": "047f50be-11bb-4204-b0fe-f96a30da2d97",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": 12,
+              "dense_image_rank": null,
+              "rrf": 0.029513888888888888,
+              "rerank": 0.9960587024688721
+            }
+          },
+          {
+            "question_id": "2cf8d24f-4c5e-458f-9aaf-cca326dfcc8b",
+            "family": "fold_punch",
+            "sub_type": "difficult_3fold_3punch",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": 13,
+              "dense_image_rank": null,
+              "rrf": 0.029083245521601686,
+              "rerank": 0.9960587024688721
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.08333333333333333,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.4166666666666667,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.8333333333333334,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural figure reflected across a vertical mirror line",
+        "family": "mirror_water",
+        "sub_type": "procedural_vertical",
+        "n_relevant": 89,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "930e4f3b-e67d-4f65-b953-73707fc11776",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "df4f267f-52fb-4284-b2c9-a2cf4d89e1e8",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "defad96a-ba5c-48c5-86e3-15c90aa6f744",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "bc484937-3967-4aa4-9f15-8c8f64af3c79",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.8927961587905884
+            }
+          },
+          {
+            "question_id": "009c065f-3021-4d6b-b2e4-720ecb6b3ab5",
+            "family": "mirror_water",
+            "sub_type": "procedural_vertical",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.8927961587905884
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.011235955056179775,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.056179775280898875,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.11235955056179775,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "hook figure reflected across a horizontal mirror line",
+        "family": "mirror_water",
+        "sub_type": "hook_horizontal",
+        "n_relevant": 18,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "7ff4d4e5-8a12-465d-8cbb-0f958fe5aaf4",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "2a73745c-e4e4-40a2-9855-0b95b4cab48a",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 16,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013157894736842105,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "46016fdc-612f-4a98-952a-1cd9effd1474",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "99601434-f6e3-4020-a99e-e6eb702b6b15",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.9146260619163513
+            }
+          },
+          {
+            "question_id": "16bb0302-9cbc-4e90-9965-6720eb90b3fb",
+            "family": "mirror_water",
+            "sub_type": "hook_horizontal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9119741320610046
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05555555555555555,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.2777777777777778,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5555555555555556,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow figure reflected across a vertical mirror line",
+        "family": "mirror_water",
+        "sub_type": "arrow_vertical",
+        "n_relevant": 20,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "ad7fe87c-44b6-4608-9e99-7bc856bf3dfe",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.8553047776222229
+            }
+          },
+          {
+            "question_id": "a5e0687a-6771-428e-9428-ee937b998635",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8435178399085999
+            }
+          },
+          {
+            "question_id": "81cace34-48c0-405a-bde2-eb8922c6a6fb",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.8435178399085999
+            }
+          },
+          {
+            "question_id": "f231b185-0cd5-425a-a76a-84b50ead1887",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.8435178399085999
+            }
+          },
+          {
+            "question_id": "06c94c0f-a5bd-48dd-9833-30b545620006",
+            "family": "mirror_water",
+            "sub_type": "arrow_vertical",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.8435178399085999
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.25,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural figure reflected across a horizontal mirror line",
+        "family": "mirror_water",
+        "sub_type": "procedural_horizontal",
+        "n_relevant": 111,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "cd2db5ac-a177-4b52-856f-078ea31bd4e0",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "519de9f8-dd7b-43fd-8d0c-6e53295d678c",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "d5db8d90-7b4b-412c-b2b9-143e5655c807",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "f0a803e3-bad9-4c0d-ad8e-4da379793ff1",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.9057775735855103
+            }
+          },
+          {
+            "question_id": "761158a4-4980-427b-bcd3-7b23721e9cf9",
+            "family": "mirror_water",
+            "sub_type": "procedural_horizontal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.9057775735855103
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.009009009009009009,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.04504504504504504,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.09009009009009009,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "step figure reflected across a diagonal_main mirror line",
+        "family": "mirror_water",
+        "sub_type": "step_diagonal_main",
+        "n_relevant": 1,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "9dab8f57-4bf1-42df-ae79-4b62e3c82cfd",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_main",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8191571235656738
+            }
+          },
+          {
+            "question_id": "9fd8ca85-2c43-4f1a-8a63-59523383a0e0",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.5599328875541687
+            }
+          },
+          {
+            "question_id": "ffeabc72-df76-480a-9d24-c226aa7b7cc8",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 20,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0125,
+              "rerank": 0.5256029963493347
+            }
+          },
+          {
+            "question_id": "170fd451-a8e8-4c15-afa2-168107bf5c07",
+            "family": "mirror_water",
+            "sub_type": "hook_diagonal_main",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.47864189743995667
+            }
+          },
+          {
+            "question_id": "1cd752d8-b995-4e03-904e-a54b9b9a31a7",
+            "family": "mirror_water",
+            "sub_type": "step_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.2339087277650833
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural figure reflected across a diagonal_main mirror line",
+        "family": "mirror_water",
+        "sub_type": "procedural_diagonal_main",
+        "n_relevant": 34,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "829e00a6-d1f4-4b14-8bd3-7ed19b43a1f4",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "64a67b1b-261b-47fc-ab9a-95bdea65fdde",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "e2e3b662-0813-4491-ad67-3e532e92e4c9",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "0bc8c697-ea89-4a02-a473-bad73aa38e98",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.8531234264373779
+            }
+          },
+          {
+            "question_id": "fa30785d-7712-46c7-b74d-d89c99b3131b",
+            "family": "mirror_water",
+            "sub_type": "procedural_diagonal_main",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.8531234264373779
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.029411764705882353,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.14705882352941177,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.29411764705882354,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "step figure reflected across a diagonal_anti mirror line",
+        "family": "mirror_water",
+        "sub_type": "step_diagonal_anti",
+        "n_relevant": 1,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "9fd8ca85-2c43-4f1a-8a63-59523383a0e0",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8213180899620056
+            }
+          },
+          {
+            "question_id": "9dab8f57-4bf1-42df-ae79-4b62e3c82cfd",
+            "family": "mirror_water",
+            "sub_type": "step_diagonal_main",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.49978169798851013
+            }
+          },
+          {
+            "question_id": "e5801953-652f-4513-a6af-0e87888cfcbd",
+            "family": "mirror_water",
+            "sub_type": "hook_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.46980562806129456
+            }
+          },
+          {
+            "question_id": "54a0329d-ea55-45a4-8135-a95d0b0d9ebf",
+            "family": "mirror_water",
+            "sub_type": "step_horizontal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.20350946485996246
+            }
+          },
+          {
+            "question_id": "be0fb193-1774-4497-9927-a63f743a0f1a",
+            "family": "mirror_water",
+            "sub_type": "step_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.20350946485996246
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow figure reflected across a horizontal mirror line",
+        "family": "mirror_water",
+        "sub_type": "arrow_horizontal",
+        "n_relevant": 18,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "3c068474-18c6-466a-af97-5fe0e2028224",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.8971375226974487
+            }
+          },
+          {
+            "question_id": "0362434e-16e0-4317-9f69-9ac5174c4b56",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.8780451416969299
+            }
+          },
+          {
+            "question_id": "42efee2f-7990-4d4a-82e8-50ded8697503",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 16,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013157894736842105,
+              "rerank": 0.8780451416969299
+            }
+          },
+          {
+            "question_id": "60d3ba82-e970-4ef1-b5a4-ff06709bc8b1",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 17,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.012987012987012988,
+              "rerank": 0.8780451416969299
+            }
+          },
+          {
+            "question_id": "0d5b0162-7c8b-4466-b3f8-1f08ca0de912",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.8780451416969299
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05555555555555555,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.2777777777777778,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.5555555555555556,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow figure reflected across a diagonal_anti mirror line",
+        "family": "mirror_water",
+        "sub_type": "arrow_diagonal_anti",
+        "n_relevant": 1,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "b9738869-b540-4ceb-bb0f-30cfed2c7291",
+            "family": "mirror_water",
+            "sub_type": "arrow_diagonal_anti",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01639344262295082,
+              "rerank": 0.770794153213501
+            }
+          },
+          {
+            "question_id": "b95d5e4e-aefd-4b3e-a67a-9c3289e529f3",
+            "family": "mirror_water",
+            "sub_type": "arrow_diagonal_main",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.4979376494884491
+            }
+          },
+          {
+            "question_id": "f73b0db4-5b90-44a8-b6d6-c92e05a7d9f2",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.25929179787635803
+            }
+          },
+          {
+            "question_id": "1ea2ece5-9497-4649-9e21-bfda5f038a4f",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 4,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015625,
+              "rerank": 0.25929179787635803
+            }
+          },
+          {
+            "question_id": "324034b6-f1fd-4e79-980a-a4a84f92934c",
+            "family": "mirror_water",
+            "sub_type": "arrow_horizontal",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015384615384615385,
+              "rerank": 0.25929179787635803
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "notch rotating cw in steps of 45 degrees",
+        "family": "rotation_series",
+        "sub_type": "45deg_cw_4step",
+        "n_relevant": 25,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "2f60793e-712d-4b19-aafa-b79d3971c4a9",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9575261473655701
+            }
+          },
+          {
+            "question_id": "8f76cbb8-9335-4be3-9c5c-552a80618af7",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.03200204813108039,
+              "rerank": 0.9571244120597839
+            }
+          },
+          {
+            "question_id": "e0c0655e-a39c-4e5d-aa94-faf895743ce5",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9560815691947937
+            }
+          },
+          {
+            "question_id": "aa9574be-68f2-4e7d-89e2-185ab27164b5",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 13,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0136986301369863,
+              "rerank": 0.9185482859611511
+            }
+          },
+          {
+            "question_id": "45d5c1bb-f2e0-47fe-b042-0d0b35adf0ad",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.9096093773841858
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.04,
+        "ndcg@5": 0.8733683229467235,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 0.3333333333333333,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 0.04,
+        "ndcg@10": 0.9098052407296101,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.1,
+        "mrr@10": 0.3333333333333333
+      },
+      {
+        "query": "flag rotating ccw in steps of 45 degrees",
+        "family": "rotation_series",
+        "sub_type": "45deg_ccw_4step",
+        "n_relevant": 24,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "65bd23c9-d172-4700-9a88-87cb3cdf0f86",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.03225806451612903,
+              "rerank": 0.9637200832366943
+            }
+          },
+          {
+            "question_id": "f9502ad6-db1d-42ee-84a0-df0fe7bc9089",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.961292028427124
+            }
+          },
+          {
+            "question_id": "68abb18e-1bb9-4418-b709-123388fa96ce",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.015873015873015872,
+              "rerank": 0.9506685733795166
+            }
+          },
+          {
+            "question_id": "45d5c1bb-f2e0-47fe-b042-0d0b35adf0ad",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.8962223529815674
+            }
+          },
+          {
+            "question_id": "79feb3d8-52f8-44e5-aea4-8cfbf8f0cff6",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.8957381248474121
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.041666666666666664,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.041666666666666664,
+        "ndcg@5": 0.8622240278900382,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.08333333333333333,
+        "ndcg@10": 0.955506834268358,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural rotating cw in steps of 60 degrees",
+        "family": "rotation_series",
+        "sub_type": "60deg_cw_4step",
+        "n_relevant": 27,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "d1882b22-1aac-4802-8994-d18a47fa58d8",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 42,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.02619736419157827,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "ab882dc7-b617-4748-b2cb-149251c57352",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 45,
+              "sparse_rank": 19,
+              "dense_image_rank": null,
+              "rrf": 0.02218203737191079,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "b5d37837-da9c-4603-a9c5-32553d98b152",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 40,
+              "sparse_rank": 24,
+              "dense_image_rank": null,
+              "rrf": 0.021904761904761906,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "c7793020-2edf-409c-8d5d-358225ad3dd4",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 46,
+              "sparse_rank": 21,
+              "dense_image_rank": null,
+              "rrf": 0.02177964127649662,
+              "rerank": 0.9766819477081299
+            }
+          },
+          {
+            "question_id": "12602eba-cd92-49d9-aa18-32803a1ce6fe",
+            "family": "rotation_series",
+            "sub_type": "60deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 44,
+              "sparse_rank": 29,
+              "dense_image_rank": null,
+              "rrf": 0.02085133967156439,
+              "rerank": 0.9766819477081299
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.037037037037037035,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 1.0,
+        "recall@5": 0.18518518518518517,
+        "ndcg@5": 1.0,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 1.0,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 1.0,
+        "recall@10": 0.37037037037037035,
+        "ndcg@10": 1.0,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 1.0,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "arrow rotating cw in steps of 45 degrees",
+        "family": "rotation_series",
+        "sub_type": "45deg_cw_3step",
+        "n_relevant": 30,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "79feb3d8-52f8-44e5-aea4-8cfbf8f0cff6",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9316041469573975
+            }
+          },
+          {
+            "question_id": "3d0c072c-8e56-4a5b-85fd-6fcb379b9735",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9295655488967896
+            }
+          },
+          {
+            "question_id": "aa9574be-68f2-4e7d-89e2-185ab27164b5",
+            "family": "rotation_series",
+            "sub_type": "45deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 13,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0136986301369863,
+              "rerank": 0.8647328019142151
+            }
+          },
+          {
+            "question_id": "45d5c1bb-f2e0-47fe-b042-0d0b35adf0ad",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.860360860824585
+            }
+          },
+          {
+            "question_id": "f9502ad6-db1d-42ee-84a0-df0fe7bc9089",
+            "family": "rotation_series",
+            "sub_type": "45deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.01282051282051282,
+              "rerank": 0.8172969818115234
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 0.06666666666666667,
+        "ndcg@5": 0.740352165303185,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.4,
+        "mrr@5": 0.5,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.4,
+        "recall@10": 0.13333333333333333,
+        "ndcg@10": 0.8899563519699656,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.4,
+        "mrr@10": 0.5
+      },
+      {
+        "query": "flag rotating ccw in steps of 30 degrees",
+        "family": "rotation_series",
+        "sub_type": "30deg_ccw_3step",
+        "n_relevant": 16,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "42ee57d2-377c-402e-9749-cd5af167947e",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9597435593605042
+            }
+          },
+          {
+            "question_id": "daff4af7-afab-44fe-a6f3-27934dfd187d",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 14,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013513513513513514,
+              "rerank": 0.9133638739585876
+            }
+          },
+          {
+            "question_id": "17c19f08-6a2e-4454-8b01-20790b581450",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 13,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.0136986301369863,
+              "rerank": 0.889299750328064
+            }
+          },
+          {
+            "question_id": "fc4acfb6-9b2e-4ee7-b9ba-20b39bdb1d2c",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 10,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014285714285714285,
+              "rerank": 0.8832437992095947
+            }
+          },
+          {
+            "question_id": "ae32bed9-1c09-4ad1-9b2b-6bb487b808d4",
+            "family": "rotation_series",
+            "sub_type": "30deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 15,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013333333333333334,
+              "rerank": 0.8450406789779663
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.0625,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 0.125,
+        "ndcg@5": 0.9714089025373848,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.4,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.125,
+        "ndcg@10": 0.9787950465815365,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural rotating ccw in steps of 90 degrees",
+        "family": "rotation_series",
+        "sub_type": "90deg_ccw_4step",
+        "n_relevant": 24,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "88f7bd85-fa92-46cf-8550-000b8d05d6cb",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 40,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.02639344262295082,
+              "rerank": 0.9766591191291809
+            }
+          },
+          {
+            "question_id": "d13f423d-fa00-435f-b6e3-62c52fcf0d96",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 30,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.02724014336917563,
+              "rerank": 0.973709762096405
+            }
+          },
+          {
+            "question_id": "0d4df686-dd79-4150-bc97-d2144e19b49d",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 29,
+              "sparse_rank": 8,
+              "dense_image_rank": null,
+              "rrf": 0.02594183740912095,
+              "rerank": 0.973709762096405
+            }
+          },
+          {
+            "question_id": "1b41b169-63cb-431a-ae30-7a19ce479006",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 27,
+              "sparse_rank": 12,
+              "dense_image_rank": null,
+              "rrf": 0.025383141762452106,
+              "rerank": 0.973709762096405
+            }
+          },
+          {
+            "question_id": "c5297ce2-47af-41bf-9432-9657d37e2b7a",
+            "family": "rotation_series",
+            "sub_type": "90deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 13,
+              "dense_image_rank": null,
+              "rrf": 0.029571646010002173,
+              "rerank": 0.972014307975769
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 0.041666666666666664,
+        "ndcg@5": 0.565602538756171,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.2,
+        "mrr@5": 0.2,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.6,
+        "recall@10": 0.25,
+        "ndcg@10": 0.8314633982851435,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.6,
+        "mrr@10": 0.2
+      },
+      {
+        "query": "step rotating cw in steps of 30 degrees",
+        "family": "rotation_series",
+        "sub_type": "30deg_cw_4step",
+        "n_relevant": 19,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "9608facd-c139-4424-b832-4dbe1ae6f153",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 2,
+              "dense_image_rank": null,
+              "rrf": 0.03252247488101534,
+              "rerank": 0.9571133255958557
+            }
+          },
+          {
+            "question_id": "a1d1882c-46ed-4c75-b91b-cc3542ae354e",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_3step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03252247488101534,
+              "rerank": 0.9458968639373779
+            }
+          },
+          {
+            "question_id": "fe27cf67-f7f8-45cd-83c0-60cc1fad0292",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 19,
+              "sparse_rank": 12,
+              "dense_image_rank": null,
+              "rrf": 0.026547116736990152,
+              "rerank": 0.9274517297744751
+            }
+          },
+          {
+            "question_id": "0676daf6-d8b5-4b62-a344-91fb05ee9c53",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 18,
+              "sparse_rank": 13,
+              "dense_image_rank": null,
+              "rrf": 0.02651914295749912,
+              "rerank": 0.9274517297744751
+            }
+          },
+          {
+            "question_id": "a9b2e5a0-ff0b-40f3-b258-60c0ee61693b",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 20,
+              "sparse_rank": 18,
+              "dense_image_rank": null,
+              "rrf": 0.02532051282051282,
+              "rerank": 0.9274517297744751
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.05263157894736842,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.8,
+        "recall@5": 0.21052631578947367,
+        "ndcg@5": 0.8930068676327362,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.8,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.9,
+        "recall@10": 0.47368421052631576,
+        "ndcg@10": 0.9611431194798773,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.9,
+        "mrr@10": 1.0
+      },
+      {
+        "query": "procedural rotating cw in steps of 30 degrees",
+        "family": "rotation_series",
+        "sub_type": "30deg_cw_3step",
+        "n_relevant": 21,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "0676daf6-d8b5-4b62-a344-91fb05ee9c53",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 11,
+              "dense_image_rank": null,
+              "rrf": 0.03047794966520434,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "fe27cf67-f7f8-45cd-83c0-60cc1fad0292",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 6,
+              "sparse_rank": 10,
+              "dense_image_rank": null,
+              "rrf": 0.029437229437229435,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "4b554031-1efe-4eed-943b-a1ed4906cf6d",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": 17,
+              "dense_image_rank": null,
+              "rrf": 0.029116045245077504,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "a9b2e5a0-ff0b-40f3-b258-60c0ee61693b",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 3,
+              "sparse_rank": 16,
+              "dense_image_rank": null,
+              "rrf": 0.029030910609857977,
+              "rerank": 0.969614565372467
+            }
+          },
+          {
+            "question_id": "195b3986-5a66-43a3-81ad-cc5c142461a4",
+            "family": "rotation_series",
+            "sub_type": "30deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 5,
+              "sparse_rank": 23,
+              "dense_image_rank": null,
+              "rrf": 0.027432808155699723,
+              "rerank": 0.969614565372467
+            }
+          }
+        ],
+        "hit_rate@1": 0.0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.5,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 0.0,
+        "mrr@1": 0.0,
+        "hit_rate@5": 0.0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.6438542785953449,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.0,
+        "mrr@5": 0.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.09523809523809523,
+        "ndcg@10": 0.8314297885803221,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 0.1111111111111111
+      },
+      {
+        "query": "hook rotating ccw in steps of 120 degrees",
+        "family": "rotation_series",
+        "sub_type": "120deg_ccw_3step",
+        "n_relevant": 23,
+        "n_returned": 10,
+        "top5": [
+          {
+            "question_id": "f6cd4619-0648-45b2-ad1e-711a59d319b4",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 1,
+              "sparse_rank": 1,
+              "dense_image_rank": null,
+              "rrf": 0.03278688524590164,
+              "rerank": 0.9611798524856567
+            }
+          },
+          {
+            "question_id": "09115b5b-2766-4d42-992f-8d755422d7a2",
+            "family": "rotation_series",
+            "sub_type": "120deg_cw_4step",
+            "scores": {
+              "dense_text_rank": 2,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.016129032258064516,
+              "rerank": 0.9337365627288818
+            }
+          },
+          {
+            "question_id": "047d044d-c4f3-4ee3-a733-baac966147cb",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_3step",
+            "scores": {
+              "dense_text_rank": 11,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014084507042253521,
+              "rerank": 0.8918476104736328
+            }
+          },
+          {
+            "question_id": "cf65a900-fc88-423c-ac67-5e57e8ed0ca8",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 9,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.014492753623188406,
+              "rerank": 0.8017748594284058
+            }
+          },
+          {
+            "question_id": "2e91373e-df72-4a2e-a784-46ba6604500e",
+            "family": "rotation_series",
+            "sub_type": "120deg_ccw_4step",
+            "scores": {
+              "dense_text_rank": 12,
+              "sparse_rank": null,
+              "dense_image_rank": null,
+              "rrf": 0.013888888888888888,
+              "rerank": 0.800750195980072
+            }
+          }
+        ],
+        "hit_rate@1": 1.0,
+        "precision@1": 1.0,
+        "recall@1": 0.043478260869565216,
+        "ndcg@1": 1.0,
+        "family_acc@1": 1.0,
+        "subtype_acc@1": 1.0,
+        "mrr@1": 1.0,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 0.08695652173913043,
+        "ndcg@5": 0.9714089025373848,
+        "family_acc@5": 1.0,
+        "subtype_acc@5": 0.4,
+        "mrr@5": 1.0,
+        "hit_rate@10": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 0.08695652173913043,
+        "ndcg@10": 0.9787950465815365,
+        "family_acc@10": 1.0,
+        "subtype_acc@10": 0.2,
+        "mrr@10": 1.0
+      }
+    ]
+  },
+  "leg_contribution": {
+    "n_results_inspected": 135,
+    "dense_text_leg_share": 1.0,
+    "sparse_leg_share": 0.3037037037037037,
+    "dense_image_leg_share": 0.0,
+    "note": "image leg is never populated here \u2014 eval queries are text-only, no image passed to search()."
+  },
+  "filter_correctness": {
+    "n_checked": 300,
+    "n_violations": 0,
+    "violations": [],
+    "correct": true
+  },
+  "latency": {
+    "rerank_true": {
+      "n_queries": 27,
+      "mean_s": 0.5315282484387152,
+      "p50_s": 0.4588117499370128,
+      "p95_s": 0.7980234159622341,
+      "min_s": 0.37566537491511554,
+      "max_s": 0.8218648750334978
+    },
+    "rerank_false": {
+      "n_queries": 27,
+      "mean_s": 0.058682949183060336,
+      "p50_s": 0.05641250009648502,
+      "p95_s": 0.0797897920710966,
+      "min_s": 0.04490758408792317,
+      "max_s": 0.08287279203068465
+    }
+  }
+}

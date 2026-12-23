@@ -1,16 +1,19 @@
-"""Visual RAG inspection UI. One tab per phase; each checks its own prerequisites.
-
-Covers Phase 0-5 (DB foundation through hybrid retrieval + API serving). Later
-phases (dedup, eval, ingest) add their own tabs on top of this file.
-"""
+"""Visual RAG inspection UI. One tab per phase; each checks its own prerequisites."""
+import json
+import os
+import sys
+import urllib.request
+import urllib.error
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import streamlit as st
+from dotenv import load_dotenv
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")  # before the settings below are read
 
 DB_DSN = os.environ.get("VISUAL_RAG_DSN", "dbname=visual_rag")
 API_URL = os.environ.get("VISUAL_RAG_API_URL", "http://localhost:8000")
@@ -242,8 +245,109 @@ def tab_api_console():
     st.markdown(f"[Swagger UI]({API_URL}/docs)")
 
 
+def tab_dedup_tester():
+    st.header("Dedup Tester")
+    if not CORPUS_PATH.exists():
+        st.warning("Complete Phase 1 first (run `rag/normalize.py`).")
+        return
+    corpus = load_corpus()
+    by_id = {r["question_id"]: r for r in corpus}
+    families = sorted({r["family"] for r in corpus})
+    fam = st.selectbox("Family", families, key="dedup_family")
+    fam_recs = [r for r in corpus if r["family"] == fam]
+    idx = st.slider("Candidate record index", 0, len(fam_recs) - 1, 0, key="dedup_idx")
+    candidate = fam_recs[idx]
+    st.image(str(REPO_ROOT / "data" / candidate["image_paths"]["question"]), width=150)
+    st.caption(f"{candidate['sub_type']}  (question_id excluded from its own neighbor search)")
+
+    if st.button("Check for duplicates"):
+        from rag.dedup import check_duplicate
+        result = check_duplicate(candidate)
+        if result["is_duplicate"]:
+            st.error(f"DUPLICATE — colliding with {result['colliding_ids']}")
+        else:
+            st.success("No duplicate found")
+
+        col1, col2 = st.columns(2)
+        with col1:
+            st.subheader("Text matches (same sub_type)")
+            for qid, sim in result["text_matches"]:
+                nrec = by_id.get(qid)
+                if nrec:
+                    st.image(str(REPO_ROOT / "data" / nrec["image_paths"]["question"]), width=80,
+                              caption=f"{sim:.4f}  {'COLLIDE' if qid in result['colliding_ids'] else ''}")
+        with col2:
+            st.subheader("Image matches (same sub_type)")
+            for qid, sim in result["image_matches"]:
+                nrec = by_id.get(qid)
+                if nrec:
+                    st.image(str(REPO_ROOT / "data" / nrec["image_paths"]["question"]), width=80,
+                              caption=f"{sim:.4f}  {'COLLIDE' if qid in result['colliding_ids'] else ''}")
+
+
+def tab_eval_dashboard():
+    st.header("Eval Dashboard")
+    eval_dir = Path(__file__).resolve().parents[1] / "eval"
+    queries_path = eval_dir / "labeled_queries.jsonl"
+    if not queries_path.exists():
+        st.warning("Complete Phase 7 first (add `eval/labeled_queries.jsonl`).")
+        return
+
+    if st.button("Run evaluation"):
+        sys.path.insert(0, str(eval_dir.parent))
+        from eval.run_eval import evaluate
+
+        with st.spinner("Running with rerank..."):
+            with_rerank = evaluate(rerank=True)
+        with st.spinner("Running without rerank..."):
+            without_rerank = evaluate(rerank=False)
+
+        col1, col2 = st.columns(2)
+        col1.metric("Recall@5 (rerank on)", f"{with_rerank['recall_at_k']:.3f}")
+        col1.metric("MRR (rerank on)", f"{with_rerank['mrr']:.3f}")
+        col2.metric("Recall@5 (rerank off)", f"{without_rerank['recall_at_k']:.3f}")
+        col2.metric("MRR (rerank off)", f"{without_rerank['mrr']:.3f}")
+
+        st.subheader("Per-query hit/miss (rerank on)")
+        st.dataframe(pd.DataFrame(with_rerank["per_query"]))
+
+
+def tab_ingest_reports():
+    st.header("Ingest Reports")
+    reports_dir = RAG_DATA / "ingest_reports"
+    if not reports_dir.exists() or not list(reports_dir.glob("*.json")):
+        st.warning("No ingest runs yet — run `python -m rag.ingest <jsonl>` first.")
+        return
+
+    report_files = sorted(reports_dir.glob("*.json"), reverse=True)
+    rows = []
+    for rf in report_files:
+        r = json.loads(rf.read_text())
+        rows.append({"timestamp": r["timestamp"], "source": Path(r["source_file"]).name,
+                      "added": r["added"], "skipped": r["skipped"], "flagged": r["flagged"]})
+    st.dataframe(pd.DataFrame(rows))
+
+    labels = [rf.stem for rf in report_files]
+    pick = st.selectbox("Drill into a run", labels)
+    r = json.loads((reports_dir / f"{pick}.json").read_text())
+    st.json(r)
+
+    if r.get("duplicates_report"):
+        dup_path = Path(r["duplicates_report"])
+        if dup_path.exists():
+            st.subheader("Flagged duplicates")
+            for line in dup_path.read_text().splitlines():
+                d = json.loads(line)
+                c1, c2 = st.columns([1, 4])
+                img_path = REPO_ROOT / "data" / d["image_paths"]["question"]
+                if img_path.exists():
+                    c1.image(str(img_path), width=100)
+                c2.write(f"candidate {d['question_id']} collides with {d['colliding_ids']}")
+
+
 tabs = st.tabs(["DB Status", "Corpus Browser", "Similarity Explorer", "DB Browser",
-                "Search Playground", "API Console"])
+                "Search Playground", "API Console", "Dedup Tester", "Eval Dashboard",
+                "Ingest Reports"])
 with tabs[0]:
     tab_db_status()
 with tabs[1]:
@@ -256,3 +360,9 @@ with tabs[4]:
     tab_search_playground()
 with tabs[5]:
     tab_api_console()
+with tabs[6]:
+    tab_dedup_tester()
+with tabs[7]:
+    tab_eval_dashboard()
+with tabs[8]:
+    tab_ingest_reports()

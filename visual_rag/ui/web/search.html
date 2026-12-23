@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Visual RAG // Search</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#0f1115", "on-primary": "#ffffff",
+          secondary: "#0265d2", "on-secondary": "#ffffff",
+          error: "#b91c1c", "error-container": "#ffdad6",
+          surface: "#faf8fe", "surface-bright": "#faf8fe",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f4f3f8",
+          "surface-container": "#eeedf3",
+          "surface-container-high": "#e9e7ed",
+          "on-surface": "#111318", "on-surface-variant": "#57595d",
+          outline: "#71747e", "outline-variant": "#d9dbe0",
+        },
+        borderRadius: { DEFAULT: "0.375rem", lg: "0.5rem", xl: "0.75rem", "2xl": "1rem", full: "9999px" },
+        fontFamily: {
+          sans: ["Inter", "-apple-system", "sans-serif"],
+          mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+  .material-symbols-outlined { font-size: 18px; line-height: 1; }
+  .tech-grid {
+    background-size: 32px 32px;
+    background-image: linear-gradient(to right, rgba(17,19,24,0.03) 1px, transparent 1px),
+                       linear-gradient(to bottom, rgba(17,19,24,0.03) 1px, transparent 1px);
+  }
+  .chip.selected { border-color: #0f1115; background: #0f1115; color: #fff; }
+  .chip.selected .chip-icon { color: #fff; }
+  .seg.active { background: #fff; color: #0f1115; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.06); border: 1px solid #d9dbe0; }
+  #result-detail:empty { display: none; }
+</style>
+</head>
+<body class="bg-surface text-on-surface antialiased tech-grid min-h-screen flex flex-col">
+
+<header class="bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/60 sticky top-0 z-50">
+  <div class="flex justify-between items-center h-[58px] px-6 max-w-[1280px] mx-auto w-full">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full border border-primary flex items-center justify-center">
+        <span class="font-mono-code text-[11px] font-bold">VR</span>
+      </div>
+      <span class="text-[15px] font-semibold tracking-[-0.015em]">Visual RAG</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div id="health-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/60 font-mono-code text-[11px] text-on-surface-variant">
+        <span id="health-dot" class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+        <span id="health-text">Checking engine…</span>
+      </div>
+      <span id="user-badge" class="hidden items-center gap-2 font-mono-code text-[11px] text-on-surface-variant">
+        <span id="user-name"></span>
+        <a href="index.html" class="text-outline hover:text-primary" title="Sign out" onclick="signOut()">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+        </a>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-8 flex flex-col gap-8">
+
+  <section class="flex flex-col gap-1.5 pt-1">
+    <span class="font-mono-code text-[11px] font-semibold tracking-wider text-secondary uppercase">Phase 4-5 · Hybrid retrieval</span>
+    <h1 class="text-[32px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.15]">What are you looking for?</h1>
+  </section>
+
+  <section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/70 p-6 sm:p-7 flex flex-col gap-6 shadow-sm">
+    <div class="flex flex-col gap-3">
+      <label class="text-[13px] font-semibold text-primary uppercase font-mono-code tracking-wide">Family</label>
+      <div class="flex flex-wrap gap-2" id="family-chips">
+        <button class="chip selected flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant/70 text-[13px] font-medium transition-all" data-family="">
+          <span class="material-symbols-outlined chip-icon text-outline text-[17px]">apps</span> Any
+        </button>
+        <button class="chip flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant/70 text-[13px] font-medium transition-all" data-family="fold_punch">
+          <span class="material-symbols-outlined chip-icon text-outline text-[17px]">note_stack</span> Fold Punch
+        </button>
+        <button class="chip flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant/70 text-[13px] font-medium transition-all" data-family="mirror_water">
+          <span class="material-symbols-outlined chip-icon text-outline text-[17px]">water</span> Mirror Water
+        </button>
+        <button class="chip flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant/70 text-[13px] font-medium transition-all" data-family="rotation_series">
+          <span class="material-symbols-outlined chip-icon text-outline text-[17px]">rotate_right</span> Rotation Series
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <label class="text-[13px] font-semibold text-primary uppercase font-mono-code tracking-wide">Difficulty</label>
+      <div class="inline-flex p-1 bg-surface-container-low rounded-lg border border-outline-variant/60 w-fit" id="difficulty-seg">
+        <button class="seg active px-3.5 py-1.5 rounded-md text-[13px] text-on-surface-variant transition-all" data-difficulty="">Any</button>
+        <button class="seg px-3.5 py-1.5 rounded-md text-[13px] text-on-surface-variant transition-all" data-difficulty="1">1</button>
+        <button class="seg px-3.5 py-1.5 rounded-md text-[13px] text-on-surface-variant transition-all" data-difficulty="2">2</button>
+        <button class="seg px-3.5 py-1.5 rounded-md text-[13px] text-on-surface-variant transition-all" data-difficulty="3">3</button>
+        <button class="seg px-3.5 py-1.5 rounded-md text-[13px] text-on-surface-variant transition-all" data-difficulty="4">4</button>
+        <button class="seg px-3.5 py-1.5 rounded-md text-[13px] text-on-surface-variant transition-all" data-difficulty="5">5</button>
+      </div>
+    </div>
+
+    <div class="h-[1px] bg-outline-variant/50 w-full"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
+      <div class="md:col-span-7 flex flex-col gap-1.5">
+        <label class="font-mono-code text-[11px] font-semibold tracking-wider text-primary uppercase">Query</label>
+        <input id="query-input" class="w-full bg-surface-container-lowest border border-outline-variant/80 rounded-lg px-3.5 py-2.5 text-[14px] focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="e.g. 45 degree clockwise rotation series" type="text" value="45 degree clockwise rotation series">
+      </div>
+      <div class="md:col-span-2 flex flex-col gap-1.5">
+        <label class="font-mono-code text-[11px] font-semibold tracking-wider text-primary uppercase">Top K</label>
+        <select id="topk-select" class="w-full bg-surface-container-lowest border border-outline-variant/80 rounded-lg px-3 py-2.5 text-[13px] font-medium focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+      <div class="md:col-span-3 flex items-center gap-2 pb-2.5">
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input id="rerank-toggle" checked class="w-4 h-4 rounded border-outline-variant/90 focus:ring-0" type="checkbox">
+          <span class="text-[13px] font-medium">Rerank (cross-encoder)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button id="search-btn" class="bg-primary text-on-primary hover:bg-neutral-800 transition-colors px-6 py-2.5 rounded-full text-[14px] font-medium flex items-center gap-2 shadow-xs active:scale-[0.99]">
+          <span>Search</span>
+          <span class="material-symbols-outlined text-[17px]">search</span>
+        </button>
+        <button id="example-btn" class="bg-surface-container-lowest border border-outline-variant/80 hover:bg-surface-container-high/40 px-5 py-2.5 rounded-full text-[14px] font-medium transition-colors">
+          Try an example
+        </button>
+      </div>
+      <div id="query-time" class="flex items-center gap-1.5 text-outline font-mono-code text-[11px] font-medium"></div>
+    </div>
+
+    <div id="loading-banner" class="hidden rounded-xl border border-outline-variant/70 bg-surface-container-low p-4 items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+      <span class="font-mono-code text-[12px] font-semibold tracking-tight">Searching…</span>
+    </div>
+    <div id="error-banner" class="hidden rounded-xl border border-error/40 bg-error-container/40 p-4 text-[13px] text-error font-medium"></div>
+  </section>
+
+  <section class="flex flex-col gap-5">
+    <div class="flex items-end justify-between flex-wrap gap-3">
+      <h2 class="text-[22px] font-bold tracking-[-0.02em]">Results</h2>
+      <span id="results-count" class="font-mono-code text-[12px] text-on-surface-variant"></span>
+    </div>
+
+    <div id="export-actions" class="hidden items-center justify-between flex-wrap gap-4 rounded-2xl p-5 border border-indigo-200"
+         style="background: linear-gradient(135deg, rgba(37,99,235,0.07), rgba(99,102,241,0.07), rgba(147,51,234,0.07));">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+             style="background: linear-gradient(135deg, #2563eb, #9333ea);">
+          <span class="material-symbols-outlined text-[20px] text-white">picture_as_pdf</span>
+        </div>
+        <div>
+          <div class="text-[14px] font-semibold text-primary">Turn these results into a paper</div>
+          <div class="text-[12px] text-on-surface-variant">Exports exactly the <span id="export-count" class="font-mono-code font-semibold"></span> questions shown below, in this order.</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="export-paper-btn" class="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-full text-[13px] font-semibold shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
+                style="background: linear-gradient(135deg, #2563eb, #4f46e5);">
+          <span class="material-symbols-outlined text-[16px]">description</span> Candidate paper (PDF)
+        </button>
+        <button id="export-key-btn" class="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-full text-[13px] font-semibold shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
+                style="background: linear-gradient(135deg, #7c3aed, #c026d3);">
+          <span class="material-symbols-outlined text-[16px]">key</span> Answer key (PDF)
+        </button>
+      </div>
+    </div>
+    <div id="export-error" class="hidden text-[12px] text-error font-medium"></div>
+    <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="empty-state" class="rounded-2xl border border-dashed border-outline-variant p-10 flex flex-col items-center gap-2 text-center">
+      <span class="material-symbols-outlined text-outline text-[28px]">search</span>
+      <p class="text-[14px] font-semibold">No search yet</p>
+      <p class="text-[13px] text-on-surface-variant">Enter a query above and hit Search to retrieve matching questions.</p>
+    </div>
+    <div id="result-detail" class="rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-6"></div>
+  </section>
+
+  <section class="flex flex-col gap-4 pb-6">
+    <div>
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-[22px] font-bold tracking-[-0.02em] flex items-center gap-2">
+          <span class="material-symbols-outlined" style="color:#b45309;">auto_awesome</span> Generate new questions
+        </h2>
+        <button id="prompt-toggle-btn" disabled class="inline-flex items-center gap-1 text-[12px] font-semibold underline disabled:no-underline disabled:opacity-40 disabled:cursor-not-allowed" style="color:#b45309;">
+          <span class="material-symbols-outlined text-[14px]">data_object</span>
+          <span id="prompt-toggle-label">View context before generating</span>
+        </button>
+      </div>
+      <p class="text-[13px] text-on-surface-variant mt-1">
+        Your current search results' params are sent to the LLM as examples; it proposes new
+        params only. The geometry engine computes the answer, builds the distractors, renders the
+        images and runs the dedup + quality gates — <span class="font-semibold" style="color:#b45309;">the LLM never decides an answer</span>.
+        Accepted questions are added to the corpus.
+      </p>
+      <div id="prompt-box" class="hidden mt-2 rounded-lg border p-3" style="border-color:#fde68a; background:#fffbeb;">
+        <div class="font-mono-code text-[10px] font-bold uppercase tracking-wide mb-1" style="color:#92400e;">system prompt</div>
+        <pre id="prompt-system" class="font-mono-code text-[11px] whitespace-pre-wrap mb-3" style="color:#78350f;"></pre>
+        <div class="font-mono-code text-[10px] font-bold uppercase tracking-wide mb-1" style="color:#92400e;">user message (built by the server from your current results)</div>
+        <pre id="prompt-user" class="font-mono-code text-[11px] whitespace-pre-wrap" style="color:#78350f;"></pre>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap">
+      <button id="generate-btn" disabled class="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-full text-[14px] font-semibold shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-40 disabled:hover:scale-100 disabled:shadow-none"
+              style="background: linear-gradient(135deg, #d97706, #b45309);">
+        <span class="material-symbols-outlined text-[17px]">auto_awesome</span> Generate questions from these results
+      </button>
+      <div class="flex items-center gap-2">
+        <label class="font-mono-code text-[11px] font-semibold uppercase tracking-wide text-on-surface-variant">Number of questions</label>
+        <select id="generate-count" class="bg-surface-container-lowest border border-outline-variant/80 rounded-lg px-3 py-2 text-[13px] font-medium focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="1">1</option>
+          <option value="3" selected>3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+    </div>
+    <div id="generate-loading" class="hidden items-center gap-2 text-on-surface-variant text-[13px]">
+      <span class="w-2 h-2 rounded-full animate-ping" style="background:#d97706;"></span> Generating — LLM proposes params, engine verifies and renders…
+    </div>
+    <div id="generate-sources" class="hidden flex-wrap gap-2"></div>
+    <div id="generate-export-actions" class="hidden items-center gap-2.5 flex-wrap">
+      <span class="font-mono-code text-[11px] text-on-surface-variant">export generated questions:</span>
+      <button id="export-draft-paper-btn" class="inline-flex items-center gap-1.5 text-white px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all hover:shadow-md hover:scale-[1.02]"
+              style="background: linear-gradient(135deg, #d97706, #b45309);">
+        <span class="material-symbols-outlined text-[14px]">description</span> Questions (PDF)
+      </button>
+      <button id="export-draft-key-btn" class="inline-flex items-center gap-1.5 text-white px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all hover:shadow-md hover:scale-[1.02]"
+              style="background: linear-gradient(135deg, #b45309, #92400e);">
+        <span class="material-symbols-outlined text-[14px]">key</span> Answer key (PDF)
+      </button>
+    </div>
+    <div id="generate-output" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="generate-error" class="hidden text-[13px] font-medium whitespace-pre-wrap" style="color:#92400e;"></div>
+    <details id="generate-log" class="hidden rounded-lg border p-3" style="border-color:#fde68a; background:#fffbeb;">
+      <summary class="font-mono-code text-[11px] font-semibold cursor-pointer" style="color:#92400e;">Checks run on this batch (params validation, dedup, option evaluator)</summary>
+      <pre id="generate-log-text" class="font-mono-code text-[11px] whitespace-pre-wrap mt-2" style="color:#78350f;"></pre>
+    </details>
+  </section>
+
+  <section id="my-generated" class="flex flex-col gap-4 pb-6">
+    <div>
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-[22px] font-bold tracking-[-0.02em] flex items-center gap-2">
+          <span class="material-symbols-outlined" style="color:#4338ca;">history</span> My generated questions
+          <span id="my-count" class="font-mono-code text-[12px] font-semibold px-2 py-0.5 rounded-full" style="background:#eef2ff; color:#4338ca;">0</span>
+        </h2>
+        <div id="my-export-actions" class="hidden items-center gap-2.5 flex-wrap">
+          <button id="my-paper-btn" class="inline-flex items-center gap-1.5 text-white px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all hover:shadow-md hover:scale-[1.02]"
+                  style="background: linear-gradient(135deg, #6366f1, #4338ca);">
+            <span class="material-symbols-outlined text-[14px]">description</span> Questions (PDF)
+          </button>
+          <button id="my-key-btn" class="inline-flex items-center gap-1.5 text-white px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all hover:shadow-md hover:scale-[1.02]"
+                  style="background: linear-gradient(135deg, #4338ca, #312e81);">
+            <span class="material-symbols-outlined text-[14px]">key</span> Answer key (PDF)
+          </button>
+        </div>
+      </div>
+      <p class="text-[13px] text-on-surface-variant mt-1">
+        Every question you have generated, newest first. New questions are checked against this list by the
+        repetition evaluator — <span class="font-semibold" style="color:#4338ca;">you never get the same folds, the same figure and axis, or a turned / flipped copy again</span>.
+      </p>
+    </div>
+    <div id="my-empty" class="text-[13px] text-on-surface-variant">You have not generated any questions yet.</div>
+    <div id="my-error" class="hidden text-[13px] font-medium" style="color:#92400e;"></div>
+    <div id="my-output" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+  </section>
+
+  <section class="flex flex-col gap-4 pb-4">
+    <div>
+      <h2 class="text-[22px] font-bold tracking-[-0.02em] flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary">forum</span> Ask about the dataset
+      </h2>
+      <p class="text-[13px] text-on-surface-variant mt-1">
+        Retrieves the most relevant real questions, then an LLM answers grounded only in those —
+        it never invents a new question. Needs <span class="font-mono-code text-[11px] bg-surface-container px-1.5 py-0.5 rounded">VISUAL_RAG_OPENROUTER_API_KEY</span> set in <span class="font-mono-code text-[11px] bg-surface-container px-1.5 py-0.5 rounded">visual_rag/.env</span>.
+      </p>
+    </div>
+    <div class="flex gap-2 flex-wrap">
+      <input id="ask-input" class="flex-1 min-w-[240px] bg-surface-container-lowest border border-outline-variant/80 rounded-lg px-3.5 py-2.5 text-[14px] focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. what kinds of mirror_water questions are there?" type="text">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <label class="font-mono-code text-[10px] font-semibold uppercase tracking-wide text-on-surface-variant">context</label>
+        <select id="ask-topk" class="bg-surface-container-lowest border border-outline-variant/80 rounded-lg px-2.5 py-2.5 text-[13px] font-medium focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+      <button id="ask-btn" class="bg-primary text-on-primary hover:bg-neutral-800 px-5 py-2.5 rounded-full text-[14px] font-medium flex items-center gap-2 shrink-0">
+        <span>Ask</span><span class="material-symbols-outlined text-[17px]">send</span>
+      </button>
+    </div>
+    <button id="ask-example-btn" class="self-start bg-surface-container-lowest border border-outline-variant/80 hover:bg-surface-container-high/40 px-4 py-1.5 rounded-full text-[12px] font-medium transition-colors">
+      Try an example
+    </button>
+    <div id="ask-loading" class="hidden items-center gap-2 text-on-surface-variant text-[13px]">
+      <span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span> Thinking…
+    </div>
+    <div id="ask-answer" class="hidden rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-5"></div>
+  </section>
+
+</main>
+
+<footer class="border-t border-outline-variant/60 mt-4">
+  <div class="max-w-[1280px] mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between gap-1 font-mono-code text-[10px] text-on-surface-variant tracking-wide">
+    <span>VISUAL RAG // GEOMETRIC REASONING RETRIEVAL SYSTEM</span>
+  </div>
+</footer>
+
+<script>
+const TOKEN = (() => { try { return sessionStorage.getItem("visual_rag_token"); } catch (e) { return null; } })();
+if (!TOKEN) window.location.href = "index.html";
+const AUTH_JSON = { "Content-Type": "application/json", "Authorization": `Bearer ${TOKEN}` };
+
+function signOut() {
+  fetch("/logout", { method: "POST", headers: AUTH_JSON }).catch(() => {});
+  try { sessionStorage.removeItem("visual_rag_user"); sessionStorage.removeItem("visual_rag_token"); } catch (e) {}
+}
+
+function backToSignIn(res) {
+  if (res.status === 401) { signOut(); window.location.href = "index.html"; return true; }
+  return false;
+}
+
+const EXAMPLES = [
+  "45 degree clockwise rotation series",
+  "two vertical folds four punches",
+  "arrow water reflection",
+  "circle sheet with star punches",
+  "procedural figure reflected across a vertical mirror line",
+];
+let exampleIdx = 0;
+
+const ASK_EXAMPLES = [
+  "What kinds of mirror_water questions are there?",
+  "How do these rotation_series questions differ from each other?",
+  "Compare the fold_punch sub_types shown here",
+  "Which of these questions looks hardest, and why?",
+  "Summarize what's being tested across these results",
+];
+let askExampleIdx = 0;
+let state = { family: "", difficulty: "", rerank: true, topK: 10 };
+
+function famLabel(f) {
+  return { fold_punch: "Fold Punch", mirror_water: "Mirror Water", rotation_series: "Rotation Series" }[f] || f;
+}
+
+async function pollHealth() {
+  const dot = document.getElementById("health-dot");
+  const text = document.getElementById("health-text");
+  try {
+    const res = await fetch("/health");
+    const data = await res.json();
+    if (data.db_ok && data.models_loaded) {
+      dot.className = "w-1.5 h-1.5 rounded-full bg-secondary animate-pulse";
+      text.textContent = "Engine: Ready";
+    } else {
+      dot.className = "w-1.5 h-1.5 rounded-full bg-error";
+      text.textContent = `Engine: DB ${data.db_ok ? "ok" : "down"} / models ${data.models_loaded ? "loaded" : "loading"}`;
+    }
+  } catch (e) {
+    dot.className = "w-1.5 h-1.5 rounded-full bg-error";
+    text.textContent = "Engine: unreachable";
+  }
+}
+
+document.querySelectorAll("#family-chips .chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#family-chips .chip").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state.family = btn.dataset.family;
+  });
+});
+
+document.querySelectorAll("#difficulty-seg .seg").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#difficulty-seg .seg").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.difficulty = btn.dataset.difficulty;
+  });
+});
+
+document.getElementById("rerank-toggle").addEventListener("change", (e) => { state.rerank = e.target.checked; });
+document.getElementById("topk-select").addEventListener("change", (e) => { state.topK = parseInt(e.target.value, 10); });
+document.getElementById("example-btn").addEventListener("click", () => {
+  document.getElementById("query-input").value = EXAMPLES[exampleIdx % EXAMPLES.length];
+  exampleIdx++;
+});
+document.getElementById("search-btn").addEventListener("click", runSearch);
+document.getElementById("query-input").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+
+function scorePill(label, value) {
+  if (value === null || value === undefined) return "";
+  const v = typeof value === "number" ? (Number.isInteger(value) ? value : value.toFixed(3)) : value;
+  return `<span class="font-mono-code text-[10px] font-medium bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant">${label}=${v}</span>`;
+}
+
+let currentResults = [];
+
+function renderResults(results) {
+  currentResults = results;
+  const grid = document.getElementById("results-grid");
+  const empty = document.getElementById("empty-state");
+  const count = document.getElementById("results-count");
+  const exportActions = document.getElementById("export-actions");
+  document.getElementById("result-detail").innerHTML = "";
+  document.getElementById("export-error").classList.add("hidden");
+  grid.innerHTML = "";
+  count.textContent = `(${results.length} found)`;
+  document.getElementById("generate-btn").disabled = results.length === 0;
+  document.getElementById("prompt-toggle-btn").disabled = results.length === 0;
+  refreshPromptPreviewIfOpen();
+  if (results.length === 0) {
+    empty.classList.remove("hidden");
+    exportActions.classList.add("hidden"); exportActions.classList.remove("flex");
+    return;
+  }
+  empty.classList.add("hidden");
+  exportActions.classList.remove("hidden"); exportActions.classList.add("flex");
+  document.getElementById("export-count").textContent = results.length;
+
+  results.forEach((r, i) => {
+    const imgUrl = `/data/${r.image_dir}/question.png`;
+    const s = r.scores || {};
+    const card = document.createElement("div");
+    card.className = "group bg-surface-container-lowest rounded-xl border border-outline-variant/70 overflow-hidden flex flex-col hover:border-primary/80 transition-all shadow-xs cursor-pointer";
+    card.innerHTML = `
+      <div class="h-40 bg-surface-container-low border-b border-outline-variant/40 flex items-center justify-center relative overflow-hidden">
+        <img src="${imgUrl}" alt="${r.sub_type}" class="max-h-full max-w-full object-contain" loading="lazy">
+        <span class="absolute top-2.5 right-2.5 bg-surface-container-high font-mono-code text-[10px] font-semibold px-2 py-0.5 rounded text-on-surface-variant">#${i + 1}</span>
+      </div>
+      <div class="p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-code text-[10px] text-secondary font-bold tracking-wider uppercase">${famLabel(r.family)}</span>
+          <span class="font-mono-code text-[11px] text-outline">difficulty ${r.difficulty}</span>
+        </div>
+        <h3 class="text-[13px] font-semibold truncate" title="${r.sub_type}">${r.sub_type}</h3>
+        <div class="flex flex-wrap gap-1">
+          ${scorePill("dense", s.dense_text_rank)}
+          ${scorePill("sparse", s.sparse_rank)}
+          ${scorePill("img", s.dense_image_rank)}
+          ${scorePill("rrf", s.rrf)}
+          ${scorePill("rerank", s.rerank)}
+        </div>
+      </div>`;
+    card.addEventListener("click", () => renderDetail(r));
+    grid.appendChild(card);
+  });
+}
+
+function renderDetail(r) {
+  const detail = document.getElementById("result-detail");
+  const dir = `/data/${r.image_dir}`;
+  detail.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-[16px] font-bold">${r.family} / ${r.sub_type}</h3>
+      <button id="close-detail" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+      <div class="flex flex-col items-center gap-1">
+        <img src="${dir}/question.png" class="w-full border border-outline-variant/60 rounded-lg bg-surface-container-low">
+        <span class="font-mono-code text-[10px] text-on-surface-variant">question</span>
+      </div>
+      ${["A", "B", "C", "D"].map((opt) => `
+        <div class="flex flex-col items-center gap-1">
+          <img src="${dir}/${opt}.png" class="w-full border ${opt === r.correct_option ? "border-secondary ring-1 ring-secondary" : "border-outline-variant/60"} rounded-lg bg-surface-container-low">
+          <span class="font-mono-code text-[10px] ${opt === r.correct_option ? "text-secondary font-bold" : "text-on-surface-variant"}">${opt}${opt === r.correct_option ? " ✓" : ""}</span>
+        </div>`).join("")}
+    </div>
+    <p class="text-[13px] text-on-surface-variant mb-3">${r.embedding_text}</p>
+    <pre class="font-mono-code text-[11px] bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 overflow-x-auto">${JSON.stringify(r.scores, null, 2)}</pre>`;
+  document.getElementById("close-detail").addEventListener("click", () => { detail.innerHTML = ""; });
+  detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function runSearch() {
+  const query = document.getElementById("query-input").value.trim();
+  if (!query) return;
+  const loading = document.getElementById("loading-banner");
+  const errorBanner = document.getElementById("error-banner");
+  loading.classList.remove("hidden"); loading.classList.add("flex");
+  errorBanner.classList.add("hidden");
+  document.getElementById("search-btn").disabled = true;
+
+  const filters = {};
+  if (state.family) filters.family = state.family;
+  if (state.difficulty) filters.difficulty = parseInt(state.difficulty, 10);
+
+  const t0 = performance.now();
+  try {
+    const res = await fetch("/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, filters: Object.keys(filters).length ? filters : null, top_k: state.topK, rerank: state.rerank }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const elapsed = Math.round(performance.now() - t0);
+    document.getElementById("query-time").innerHTML = `<span class="material-symbols-outlined text-secondary text-[16px]">bolt</span><span>Query time: ${elapsed}ms</span>`;
+    renderResults(data.results);
+  } catch (e) {
+    errorBanner.textContent = `Search failed: ${e.message}`;
+    errorBanner.classList.remove("hidden");
+  } finally {
+    loading.classList.add("hidden"); loading.classList.remove("flex");
+    document.getElementById("search-btn").disabled = false;
+  }
+}
+
+async function downloadExport(endpoint, filename, btn, body, errorElId = "export-error") {
+  const errorEl = document.getElementById(errorElId);
+  errorEl.classList.add("hidden");
+  const originalHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="material-symbols-outlined text-[15px] animate-spin">progress_activity</span> Building…`;
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    errorEl.textContent = `Export failed: ${e.message}`;
+    errorEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHtml;
+  }
+}
+document.getElementById("export-paper-btn").addEventListener("click", (e) =>
+  downloadExport("/export/paper", "candidate_paper.pdf", e.currentTarget,
+    { question_ids: currentResults.map((r) => r.question_id) }));
+document.getElementById("export-key-btn").addEventListener("click", (e) =>
+  downloadExport("/export/answer_key", "answer_key.pdf", e.currentTarget,
+    { question_ids: currentResults.map((r) => r.question_id) }));
+document.getElementById("export-draft-paper-btn").addEventListener("click", (e) =>
+  downloadExport("/export/paper", "generated_paper.pdf", e.currentTarget,
+    { question_ids: currentGenerated.map((r) => r.question_id) }, "generate-error"));
+document.getElementById("export-draft-key-btn").addEventListener("click", (e) =>
+  downloadExport("/export/answer_key", "generated_answer_key.pdf", e.currentTarget,
+    { question_ids: currentGenerated.map((r) => r.question_id) }, "generate-error"));
+
+async function runAsk() {
+  const query = document.getElementById("ask-input").value.trim();
+  if (!query) return;
+  const loading = document.getElementById("ask-loading");
+  const answerBox = document.getElementById("ask-answer");
+  loading.classList.remove("hidden"); loading.classList.add("flex");
+  answerBox.classList.add("hidden");
+  document.getElementById("ask-btn").disabled = true;
+
+  try {
+    const topK = parseInt(document.getElementById("ask-topk").value, 10);
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, top_k: topK }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const sourcesHtml = (data.sources || []).map((r, i) => `
+      <div class="flex items-center gap-2 bg-surface-container-low border border-outline-variant/50 rounded-lg px-2.5 py-1.5">
+        <img src="/data/${r.image_dir}/question.png" class="w-8 h-8 object-contain rounded bg-surface-container-lowest">
+        <span class="font-mono-code text-[10px] text-on-surface-variant">[${i + 1}] ${famLabel(r.family)} / ${r.sub_type}</span>
+      </div>`).join("");
+    answerBox.innerHTML = `
+      ${data.model ? `<span class="font-mono-code text-[10px] text-outline uppercase tracking-wide">model: ${data.model}</span>` : ""}
+      <p class="text-[14px] leading-relaxed whitespace-pre-wrap ${data.model ? "mt-2" : ""}">${data.answer}</p>
+      ${sourcesHtml ? `<div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-outline-variant/40">${sourcesHtml}</div>` : ""}
+    `;
+    answerBox.classList.remove("hidden");
+  } catch (e) {
+    answerBox.innerHTML = `<p class="text-[13px] text-error font-medium">Ask failed: ${e.message}</p>`;
+    answerBox.classList.remove("hidden");
+  } finally {
+    loading.classList.add("hidden"); loading.classList.remove("flex");
+    document.getElementById("ask-btn").disabled = false;
+  }
+}
+
+let currentGenerated = [];
+
+async function runGenerate() {
+  const loading = document.getElementById("generate-loading");
+  const output = document.getElementById("generate-output");
+  const sourcesBox = document.getElementById("generate-sources");
+  const errorBox = document.getElementById("generate-error");
+  const exportActions = document.getElementById("generate-export-actions");
+  const btn = document.getElementById("generate-btn");
+  const count = document.getElementById("generate-count").value;
+  loading.classList.remove("hidden"); loading.classList.add("flex");
+  output.classList.add("hidden"); output.classList.remove("grid");
+  sourcesBox.classList.add("hidden"); sourcesBox.classList.remove("flex");
+  exportActions.classList.add("hidden"); exportActions.classList.remove("flex");
+  errorBox.classList.add("hidden");
+  document.getElementById("generate-log").classList.add("hidden");
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("/generate", {
+      method: "POST",
+      headers: AUTH_JSON,
+      body: JSON.stringify({ question_ids: currentResults.map((r) => r.question_id), count: parseInt(count, 10) }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    currentGenerated = data.generated || [];
+    const logText = (data.log || []).join("\n");
+    document.getElementById("generate-log-text").textContent =
+      "Every question below passed: engine validation, dedup against the corpus, and the visual option " +
+      "evaluator (no two options look alike, no malformed distractor).\n\n" + (logText || "(no rejections)");
+    document.getElementById("generate-log").classList.remove("hidden");
+
+    if (currentGenerated.length === 0) {
+      errorBox.textContent = `No question passed the engine's checks.\n${logText}`;
+      errorBox.classList.remove("hidden");
+      return;
+    }
+    if (data.not_ingested && data.not_ingested.length) {
+      errorBox.textContent = `${data.not_ingested.length} generated question(s) were flagged as duplicates at ingest and not added.`;
+      errorBox.classList.remove("hidden");
+    }
+
+    sourcesBox.innerHTML = `<span class="font-mono-code text-[10px] self-center text-on-surface-variant">params modelled on:</span>` +
+      (data.based_on || []).map((r) => `
+        <div class="flex items-center gap-1.5 bg-surface-container-low border border-outline-variant/50 rounded-lg px-2 py-1">
+          <img src="/data/${r.image_dir}/question.png" class="w-6 h-6 object-contain rounded bg-surface-container-lowest">
+          <span class="font-mono-code text-[10px] text-on-surface-variant">${famLabel(r.family)}/${r.sub_type}</span>
+        </div>`).join("");
+    sourcesBox.classList.remove("hidden"); sourcesBox.classList.add("flex");
+
+    output.innerHTML = currentGenerated.map((r, i) => `
+      <div class="rounded-xl border-2 p-4 flex flex-col gap-2.5" style="border-color:#fcd34d; background:#fffbeb;">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-code text-[9px] font-bold uppercase tracking-wide" style="color:#92400e;"
+                title="${r.origin === "llm" ? "params proposed by the LLM" : "LLM params kept failing checks; the random sampler filled this slot"}">
+            #${i + 1} · ${r.origin === "llm" ? "LLM params" : "random fallback"}
+          </span>
+          <span class="font-mono-code text-[10px]" style="color:#92400e;">difficulty ${r.difficulty}</span>
+        </div>
+        <div class="font-mono-code text-[10px] text-on-surface-variant">${famLabel(r.family)} / ${r.sub_type}</div>
+        <img src="/data/${r.image_dir}/question.png" class="w-full max-h-40 object-contain rounded-lg bg-surface-container-lowest border" style="border-color:#fde68a;">
+        <div class="grid grid-cols-4 gap-1.5">
+          ${["A", "B", "C", "D"].map((l) => `
+            <div class="flex flex-col items-center gap-0.5">
+              <img src="/data/${r.image_dir}/${l}.png" class="w-full rounded bg-surface-container-lowest border reveal-opt" data-idx="${i}" data-correct="${l === r.correct_option}" style="border-color:#fde68a;">
+              <span class="font-mono-code text-[10px] font-bold" style="color:#92400e;">${l}</span>
+            </div>`).join("")}
+        </div>
+        <button class="reveal-btn self-start text-[11px] font-semibold underline" style="color:#b45309;" data-idx="${i}">Show answer</button>
+      </div>`).join("");
+    output.classList.remove("hidden"); output.classList.add("grid");
+    output.querySelectorAll(".reveal-btn").forEach((b) => b.addEventListener("click", () => {
+      const showing = b.textContent === "Hide answer";
+      output.querySelectorAll(`.reveal-opt[data-idx="${b.dataset.idx}"][data-correct="true"]`).forEach((img) => {
+        img.style.borderColor = showing ? "#fde68a" : "#15803d";
+        img.style.boxShadow = showing ? "" : "0 0 0 2px #15803d";
+      });
+      b.textContent = showing ? "Show answer" : "Hide answer";
+    }));
+    exportActions.classList.remove("hidden"); exportActions.classList.add("flex");
+    loadMyGenerated();
+  } catch (e) {
+    errorBox.textContent = `Generate failed: ${e.message}`;
+    errorBox.classList.remove("hidden");
+  } finally {
+    loading.classList.add("hidden"); loading.classList.remove("flex");
+    btn.disabled = currentResults.length === 0;
+  }
+}
+document.getElementById("generate-btn").addEventListener("click", runGenerate);
+
+let myGenerated = [];
+
+async function loadMyGenerated() {
+  const output = document.getElementById("my-output");
+  const errorEl = document.getElementById("my-error");
+  try {
+    const res = await fetch("/my/generated", { headers: AUTH_JSON });
+    if (backToSignIn(res)) return;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    myGenerated = (await res.json()).questions || [];
+    errorEl.classList.add("hidden");
+  } catch (e) {
+    errorEl.textContent = `Could not load your generated questions: ${e.message}`;
+    errorEl.classList.remove("hidden");
+    return;
+  }
+  document.getElementById("my-count").textContent = myGenerated.length;
+  const has = myGenerated.length > 0;
+  document.getElementById("my-empty").classList.toggle("hidden", has);
+  const actions = document.getElementById("my-export-actions");
+  actions.classList.toggle("hidden", !has); actions.classList.toggle("flex", has);
+  output.classList.toggle("hidden", !has); output.classList.toggle("grid", has);
+  output.innerHTML = myGenerated.map((r, i) => `
+    <div class="rounded-xl border p-3 flex flex-col gap-2" style="border-color:#c7d2fe; background:#f8faff;">
+      <div class="flex items-center justify-between">
+        <span class="font-mono-code text-[9px] font-bold uppercase tracking-wide" style="color:#4338ca;">${r.origin === "llm" ? "LLM params" : "random fallback"}</span>
+        <span class="font-mono-code text-[9px]" style="color:#4338ca;">${new Date(r.generated_at).toLocaleString()}</span>
+      </div>
+      <div class="font-mono-code text-[10px] text-on-surface-variant truncate" title="${r.sub_type}">${famLabel(r.family)} / ${r.sub_type}</div>
+      <img src="/data/${r.image_dir}/question.png" class="w-full max-h-28 object-contain rounded bg-surface-container-lowest border" style="border-color:#c7d2fe;">
+      <div class="grid grid-cols-4 gap-1">
+        ${["A", "B", "C", "D"].map((l) => `<img src="/data/${r.image_dir}/${l}.png" title="${l}" class="w-full rounded bg-surface-container-lowest border my-opt" data-idx="${i}" data-correct="${l === r.correct_option}" style="border-color:#c7d2fe;">`).join("")}
+      </div>
+      <button class="my-reveal self-start text-[11px] font-semibold underline" style="color:#4338ca;" data-idx="${i}">Show answer</button>
+    </div>`).join("");
+  output.querySelectorAll(".my-reveal").forEach((b) => b.addEventListener("click", () => {
+    const showing = b.dataset.on === "1";
+    output.querySelectorAll(`.my-opt[data-idx="${b.dataset.idx}"][data-correct="true"]`).forEach((img) => {
+      img.style.boxShadow = showing ? "" : "0 0 0 2px #15803d";
+    });
+    b.dataset.on = showing ? "0" : "1";
+    b.textContent = showing ? "Show answer" : `Hide answer (${myGenerated[b.dataset.idx].correct_option})`;
+  }));
+}
+document.getElementById("my-paper-btn").addEventListener("click", (e) =>
+  downloadExport("/export/paper", "my_generated_paper.pdf", e.currentTarget,
+    { question_ids: myGenerated.map((r) => r.question_id) }, "my-error"));
+document.getElementById("my-key-btn").addEventListener("click", (e) =>
+  downloadExport("/export/answer_key", "my_generated_answer_key.pdf", e.currentTarget,
+    { question_ids: myGenerated.map((r) => r.question_id) }, "my-error"));
+
+async function refreshPromptPreviewIfOpen() {
+  if (document.getElementById("prompt-box").classList.contains("hidden")) return;
+  const sys = document.getElementById("prompt-system");
+  const user = document.getElementById("prompt-user");
+  if (!currentResults.length) {
+    sys.textContent = "";
+    user.textContent = "(run a search first — this preview is built from your current results)";
+    return;
+  }
+  try {
+    const res = await fetch("/generate/prompt", {
+      method: "POST",
+      headers: AUTH_JSON,
+      body: JSON.stringify({ question_ids: currentResults.map((r) => r.question_id),
+                             count: parseInt(document.getElementById("generate-count").value, 10) }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    sys.textContent = d.system;
+    user.textContent = d.user;
+  } catch (e) {
+    user.textContent = `Could not load the prompt preview: ${e.message}`;
+  }
+}
+
+document.getElementById("prompt-toggle-btn").addEventListener("click", () => {
+  const box = document.getElementById("prompt-box");
+  const label = document.getElementById("prompt-toggle-label");
+  const isHidden = box.classList.contains("hidden");
+  box.classList.toggle("hidden");
+  label.textContent = isHidden ? "Hide context before generating" : "View context before generating";
+  if (isHidden) refreshPromptPreviewIfOpen();
+});
+document.getElementById("generate-count").addEventListener("change", refreshPromptPreviewIfOpen);
+document.getElementById("ask-btn").addEventListener("click", runAsk);
+document.getElementById("ask-input").addEventListener("keydown", (e) => { if (e.key === "Enter") runAsk(); });
+document.getElementById("ask-example-btn").addEventListener("click", () => {
+  document.getElementById("ask-input").value = ASK_EXAMPLES[askExampleIdx % ASK_EXAMPLES.length];
+  askExampleIdx++;
+});
+
+pollHealth();
+setInterval(pollHealth, 8000);
+loadMyGenerated();
+
+try {
+  const user = sessionStorage.getItem("visual_rag_user");
+  if (user) {
+    document.getElementById("user-name").textContent = user;
+    document.getElementById("user-badge").classList.remove("hidden");
+    document.getElementById("user-badge").classList.add("inline-flex");
+  }
+} catch (e) {}
+</script>
+</body>
+</html>

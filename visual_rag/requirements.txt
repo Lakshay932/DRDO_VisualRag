@@ -1,10 +1,33 @@
-psycopg[binary]
-pgvector
-sentence-transformers
-transformers
-open_clip_torch
-fastapi
-uvicorn
-pandas
-pyarrow
-streamlit
+# Visual RAG — pinned to the versions the system was built and tested with (Python 3.12).
+# Install: python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# Database
+psycopg[binary]==3.3.4
+pgvector==0.5.0
+
+# Embeddings, reranking and models
+torch==2.13.0
+sentence-transformers==6.0.0
+transformers==5.15.1
+open_clip_torch==3.3.0
+
+# API and UIs
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.4
+streamlit==1.62.0
+
+# Geometry, images and data
+numpy==2.5.2
+scipy==1.18.0
+shapely==2.2.0
+pillow==12.3.0
+pandas==3.0.5
+pyarrow==25.0.1
+
+# LLM client and config
+openai==3.28.0
+python-dotenv==1.2.4
+
+# Evaluation scripts
+requests==2.34.2

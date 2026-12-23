@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In // DRDO VR — Visual Reasoning Engine</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config JSON Hook -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#000000",
+            "on-primary-container": "#858383",
+            "surface-tint": "#5f5e5e",
+            "on-surface-variant": "#444748",
+            "primary-container": "#1c1b1b",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e9e7ed",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#003ea8",
+            "on-tertiary-container": "#497cff",
+            "on-background": "#1a1b1f",
+            "on-tertiary-fixed": "#00174b",
+            "on-primary-fixed-variant": "#474646",
+            "inverse-surface": "#2f3034",
+            "primary-fixed": "#e5e2e1",
+            "primary-fixed-dim": "#c8c6c5",
+            "surface-container": "#eeedf3",
+            "tertiary-fixed-dim": "#b4c5ff",
+            "secondary-container": "#5095fe",
+            "secondary-fixed-dim": "#aac7ff",
+            "on-surface": "#1a1b1f",
+            "surface": "#faf8fe",
+            "surface-bright": "#faf8fe",
+            "background": "#faf8fe",
+            "outline-variant": "#c4c7c7",
+            "secondary-fixed": "#d7e3ff",
+            "on-secondary": "#ffffff",
+            "outline": "#747878",
+            "primary": "#000000",
+            "on-secondary-fixed": "#001b3e",
+            "tertiary-container": "#00174b",
+            "on-secondary-fixed-variant": "#00458e",
+            "tertiary-fixed": "#dbe1ff",
+            "surface-variant": "#e3e2e7",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#e3e2e7",
+            "surface-dim": "#dad9df",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#002d61",
+            "secondary": "#005cba",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f4f3f8",
+            "on-primary-fixed": "#1c1b1b",
+            "inverse-primary": "#c8c6c5",
+            "inverse-on-surface": "#f1f0f5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin-lg": "2.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "gutter-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-mono-md": ["JetBrains Mono"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-hero": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-mono-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Technical Grid Dot Matrix Pattern */
+    .bg-dot-matrix {
+      background-image: radial-gradient(rgba(116, 120, 120, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Exclusion Cursor */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      mix-blend-mode: difference;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out, width 0.2s ease-out, height 0.2s ease-out;
+      will-change: transform;
+    }
+
+    .custom-cursor-active {
+      transform: translate(-50%, -50%) scale(2.2);
+    }
+
+    /* Subdued input outline cleanup */
+    input:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* Typewriter Cursor Pulse & Styling */
+    .typewriter-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.88em;
+      vertical-align: -0.06em;
+      margin-left: 2px;
+      background: linear-gradient(to bottom, #2563eb, #9333ea);
+      border-radius: 1px;
+      animation: typewriter-blink 0.85s infinite;
+    }
+
+    @keyframes typewriter-blink {
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typewriter-caret {
+        animation: none;
+        opacity: 0;
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="h-full bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary bg-dot-matrix flex flex-col justify-between relative overflow-x-hidden">
+<!-- Interactive Hardware Accelerated Exclusion Cursor -->
+<div class="custom-cursor hidden md:block" id="cursor" style="transform: translate3d(368px, 47px, 0px) translate(-50%, -50%);"></div>
+<!-- Main Container: 1440px target layout -->
+<div class="w-full max-w-[1440px] mx-auto min-h-screen px-margin sm:px-margin-lg flex flex-col justify-between py-6 md:py-8">
+<!-- Top Status Ribbon (Minimalist Defence Bar) -->
+<header class="flex items-center justify-between w-full pb-4">
+<div class="hidden sm:flex items-center gap-4 text-on-surface-variant">
+<span class="font-label-mono-sm text-label-mono-sm text-outline flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">encrypted</span>
+          NODE: DEL-DEF-04
+        </span>
+<div class="h-3 w-px bg-outline-variant/60"></div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">
+          CLEARANCE LEVEL: 4
+        </span>
+</div>
+</header>
+<!-- Split Layout Content Arena -->
+<main class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center my-auto py-4">
+<!-- Left Column (55% / 7 cols) -->
+<section class="lg:col-span-7 flex flex-col justify-center space-y-8 pr-0 lg:pr-6">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-secondary uppercase tracking-widest font-semibold">
+<span class="">Visual Reasoning Matrix</span>
+<span class="text-outline-variant">/</span>
+<span class="">Automated Suite</span>
+</div>
+<h1 class="font-display-hero text-display-hero sm:text-6xl text-primary font-medium tracking-tight leading-[1.08]">
+            Generate visual reasoning papers <span class="inline-block whitespace-nowrap"><span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text font-semibold selection:text-transparent" id="typewriter-text">in seconds.</span><span aria-hidden="true" class="typewriter-caret"></span></span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+            Procedurally generated non-verbal aptitude tests, spatial benchmarks, and figure matrices engineered for defence assessments.
+          </p>
+</div>
+<!-- Abstract Geometric Figure Matrix (3x3 Procedural Blueprint) -->
+<div class="w-full max-w-lg bg-surface-container-lowest/80 backdrop-blur-md rounded-xl border border-outline-variant/50 p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-outline tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-secondary">dataset</span>
+              SYNTHETIC SPATIAL MATRIX [ISO-8842]
+            </span>
+<span class="font-label-mono-sm text-label-mono-sm text-secondary font-medium">RULE: ROTATE 45° + INVERT</span>
+</div>
+<!-- 3x3 Schematic Grid -->
+<div class="grid grid-cols-3 gap-2.5 p-1 bg-surface-container-low/50 rounded-lg">
+<!-- Cell 1 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R1·C1</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<rect class="stroke-outline-variant" height="20" stroke-dasharray="2 2" width="20" x="10" y="10"></rect>
+<polygon points="20,10 30,30 10,30"></polygon>
+<circle class="fill-primary" cx="20" cy="23" r="2.5"></circle>
+</svg>
+</div>
+<!-- Cell 2 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R1·C2</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<rect class="stroke-outline-variant" height="20" stroke-dasharray="2 2" width="20" x="10" y="10"></rect>
+<g transform="rotate(45, 20, 20)">
+<polygon points="20,10 30,30 10,30"></polygon>
+<circle class="fill-primary" cx="20" cy="23" r="2.5"></circle>
+</g>
+</svg>
+</div>
+<!-- Cell 3 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R1·C3</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<rect class="stroke-outline-variant" height="20" stroke-dasharray="2 2" width="20" x="10" y="10"></rect>
+<g transform="rotate(90, 20, 20)">
+<polygon points="20,10 30,30 10,30"></polygon>
+<circle class="fill-primary" cx="20" cy="23" r="2.5"></circle>
+</g>
+</svg>
+</div>
+<!-- Cell 4 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R2·C1</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<circle class="stroke-outline-variant" cx="20" cy="20" r="12" stroke-dasharray="2 2"></circle>
+<polygon points="20,12 28,26 12,26"></polygon>
+<circle class="fill-primary" cx="20" cy="21" r="2.5"></circle>
+</svg>
+</div>
+<!-- Cell 5 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R2·C2</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<circle class="stroke-outline-variant" cx="20" cy="20" r="12" stroke-dasharray="2 2"></circle>
+<g transform="rotate(45, 20, 20)">
+<polygon points="20,12 28,26 12,26"></polygon>
+<circle class="fill-primary" cx="20" cy="21" r="2.5"></circle>
+</g>
+</svg>
+</div>
+<!-- Cell 6 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R2·C3</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<circle class="stroke-outline-variant" cx="20" cy="20" r="12" stroke-dasharray="2 2"></circle>
+<g transform="rotate(90, 20, 20)">
+<polygon points="20,12 28,26 12,26"></polygon>
+<circle class="fill-primary" cx="20" cy="21" r="2.5"></circle>
+</g>
+</svg>
+</div>
+<!-- Cell 7 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R3·C1</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<line class="stroke-outline-variant" stroke-dasharray="2 2" x1="8" x2="32" y1="20" y2="20"></line>
+<polygon points="20,10 29,28 11,28"></polygon>
+<circle class="stroke-secondary fill-secondary/20" cx="20" cy="22" r="3"></circle>
+</svg>
+</div>
+<!-- Cell 8 -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-outline-variant/40 flex items-center justify-center p-3 relative group hover:border-primary transition-colors">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-outline">R3·C2</span>
+<svg class="w-9 h-9 stroke-primary fill-none stroke-[1.2]" viewbox="0 0 40 40">
+<line class="stroke-outline-variant" stroke-dasharray="2 2" x1="8" x2="32" y1="20" y2="20"></line>
+<g transform="rotate(45, 20, 20)">
+<polygon points="20,10 29,28 11,28"></polygon>
+<circle class="stroke-secondary fill-secondary/20" cx="20" cy="22" r="3"></circle>
+</g>
+</svg>
+</div>
+<!-- Cell 9 (Target / Question Cell) -->
+<div class="aspect-square bg-surface-container-lowest rounded-md border border-dashed border-secondary/70 flex flex-col items-center justify-center p-3 relative bg-secondary/5">
+<span class="absolute top-1 left-1.5 font-label-mono-sm text-[8px] text-secondary font-bold">TARGET?</span>
+<span class="font-label-mono-md text-headline-sm font-semibold text-secondary animate-pulse">?</span>
+<span class="font-label-mono-sm text-[9px] text-secondary/80 mt-1">EVAL</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-mono-sm text-label-mono-sm text-outline">LATENCY: 12ms · SEED: #8904-B</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              VERIFIED SYNTAX
+            </span>
+</div>
+</div>
+<!-- Anchored Bottom-Left Monogram Logo -->
+<div class="flex items-center gap-3 pt-2">
+<div class="w-10 h-10 rounded-full border border-primary flex items-center justify-center bg-surface-container-lowest shadow-sm">
+<svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+<polyline points="2 17 12 22 22 17"></polyline>
+<polyline points="2 12 12 17 22 12"></polyline>
+</svg>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">
+              DRDO VR // Visual Reasoning Engine
+            </div>
+<div class="font-label-mono-sm text-label-mono-sm text-outline">
+              CENTRE FOR ARTIFICIAL INTELLIGENCE &amp; ROBOTICS (CAIR)
+            </div>
+</div>
+</div>
+</section>
+<!-- Right Column (45% / 5 cols, centered vertically) -->
+<section class="lg:col-span-5 flex justify-center lg:justify-end">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] p-8 sm:p-10 relative backdrop-blur-xl">
+<!-- Restricted Badge Ribbon -->
+<div class="flex items-center justify-between mb-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container font-label-mono-sm text-label-mono-sm font-semibold text-on-surface-variant border border-outline-variant/40">
+<span class="material-symbols-outlined text-[12px] text-error">lock</span>
+              CONFIDENTIAL PORTAL
+            </span>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">TLS 1.3 / EAL6+</span>
+</div>
+<!-- Card Header -->
+<div class="space-y-1.5 mb-7">
+<h2 class="font-headline-md text-headline-md font-semibold text-primary tracking-tight">
+              Restricted Access Sign In
+            </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Enter your official credentials or Defence ID to access the generator workspace.
+            </p>
+</div>
+<!-- Form Area -->
+<form class="space-y-5" onsubmit="event.preventDefault();">
+<!-- Field 1: ID -->
+<div class="space-y-1.5">
+<label class="block font-label-mono-sm text-label-mono-sm font-medium text-on-surface tracking-wide uppercase" for="officer-id">
+                Email address or Defence Officer ID
+              </label>
+<div class="relative rounded-lg">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/70 rounded-lg px-3.5 py-2.5 font-label-mono-sm text-label-mono-md text-primary placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-150" id="officer-id" name="officer-id" placeholder="officer.id@drdo.gov.in" required="" type="text" value="officer.id@drdo.gov.in"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</div>
+</div>
+</div>
+<!-- Field 2: Password -->
+<div class="space-y-1.5">
+<label class="block font-label-mono-sm text-label-mono-sm font-medium text-on-surface tracking-wide uppercase" for="password">
+                Password
+              </label>
+<div class="relative rounded-lg">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/70 rounded-lg px-3.5 py-2.5 font-label-mono-sm text-label-mono-md text-primary placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-150" id="password" name="password" placeholder="••••••••••••" required="" type="password" value="SecretDefenceKey2025!"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center pr-3 text-outline hover:text-primary transition-colors cursor-pointer" id="toggle-pwd-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="pwd-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Row: Remember me + Forgot key -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-0 focus:ring-offset-0 focus:outline-none transition-colors cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Remember device</span>
+</label>
+<a class="font-body-sm text-body-sm text-on-surface-variant/80 hover:text-primary transition-colors underline-offset-2 hover:underline" href="#reset">
+                Forgot security key?
+              </a>
+</div>
+<!-- Primary Action CTA -->
+<div class="pt-2">
+<button class="w-full bg-primary hover:bg-neutral-800 text-on-primary rounded-lg py-2.5 px-4 font-body-md text-body-md font-semibold flex items-center justify-center gap-2 border border-black transition-all duration-150 active:scale-[0.99] shadow-sm" type="submit">
+<span class="">Sign in to Workspace</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="relative flex items-center justify-center my-4">
+<div class="border-t border-outline-variant/40 w-full"></div>
+<span class="bg-surface-container-lowest px-3 font-label-mono-sm text-label-mono-sm text-outline uppercase tracking-wider">or</span>
+</div>
+<!-- Secondary PKI / Single Sign-On Option -->
+<button class="w-full bg-surface hover:bg-surface-container-low text-primary border border-outline-variant/70 rounded-lg py-2.5 px-4 font-body-md text-body-md font-medium flex items-center justify-center gap-2.5 transition-all duration-150 active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">token</span>
+<span class="">Sign in via Defence Knowledge Grid (DKG PKI)</span>
+</button>
+<!-- Bottom Security Trust Seal -->
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-center gap-2 text-center text-outline">
+<span class="material-symbols-outlined text-[15px] text-emerald-600">verified_user</span>
+<span class="font-label-mono-sm text-[11px] tracking-tight">
+                Protected by AES-256 GCM &amp; Multi-Factor CAC Token
+              </span>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Restrained Defence Footer -->
+<footer class="pt-6 border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant/70">
+<div class="font-label-mono-sm text-label-mono-sm flex items-center gap-2 text-center sm:text-left">
+<span class="">SYS_VER: 4.8.2-PROD</span>
+<span class="">·</span>
+<span class="font-medium text-error">RESTRICTED DISTRIBUTION</span>
+<span class="">·</span>
+<span class="">OFFICIAL USE ONLY / INTERNAL DEFENCE USE</span>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-outline">
+        © 2025 DRDO // MINISTRY OF DEFENCE, GOVT OF INDIA
+      </div>
+</footer>
+</div>
+<!-- Micro-Interactions & Hardware Cursor Script -->
+<script>
+    // Smooth Exclusion Cursor Logic
+    const cursor = document.getElementById('cursor');
+    if (cursor) {
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      });
+
+      // Hover enlargement on interactive targets
+      const interactiveElements = document.querySelectorAll('button, a, input, [role="button"]');
+      interactiveElements.forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.add('custom-cursor-active');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('custom-cursor-active');
+        });
+      });
+    }
+
+    // Toggle Password Visibility
+    const togglePwdBtn = document.getElementById('toggle-pwd-btn');
+    const pwdInput = document.getElementById('password');
+    const pwdIcon = document.getElementById('pwd-icon');
+
+    if (togglePwdBtn && pwdInput && pwdIcon) {
+      togglePwdBtn.addEventListener('click', () => {
+        const isPassword = pwdInput.getAttribute('type') === 'password';
+        pwdInput.setAttribute('type', isPassword ? 'text' : 'password');
+        pwdIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+
+    // Typewriter Effect for "in seconds."
+    (function initTypewriter() {
+      const el = document.getElementById('typewriter-text');
+      if (!el) return;
+
+      const fullText = "in seconds.";
+      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (mediaQuery.matches) {
+        el.textContent = fullText;
+        return;
+      }
+
+      let charIndex = 0;
+      let isDeleting = false;
+      el.textContent = "";
+
+      function step() {
+        if (!isDeleting) {
+          charIndex++;
+          el.textContent = fullText.slice(0, charIndex);
+          if (charIndex === fullText.length) {
+            isDeleting = true;
+            setTimeout(step, 2400); // Hold full text before deleting
+            return;
+          }
+          setTimeout(step, 85 + Math.random() * 40);
+        } else {
+          charIndex--;
+          el.textContent = fullText.slice(0, charIndex);
+          if (charIndex === 0) {
+            isDeleting = false;
+            setTimeout(step, 600); // Short pause before retyping
+            return;
+          }
+          setTimeout(step, 45);
+        }
+      }
+
+      // Initial slight pause before typing starts
+      setTimeout(step, 400);
+    })();
+  </script>
+</body></html>

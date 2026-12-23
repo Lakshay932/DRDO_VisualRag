@@ -1,0 +1,41 @@
+{
+ "user": "examiner1",
+ "family": "fold_punch",
+ "count_per_run": 2,
+ "generated_per_run": [
+  2,
+  2
+ ],
+ "history_before": 0,
+ "history_after": 4,
+ "history_newest_first": true,
+ "run2_repeats_of_earlier": 0,
+ "repeat_rejections_sent_back_to_llm": 0,
+ "prompt_has_do_not_repeat_list": true,
+ "other_user_history_unchanged": true,
+ "logs": [
+  [
+   "round 1: 2 proposed, 2 still needed, errors: [\"question 1 (fold_punch): fold 3: the horizontal crease at 0.35 does not cut across the current paper; the paper before this fold is the polygon [[1.0, 1.0], [0.5, 0.5], [0.0, 1.0]]; valid folds there include [{'axis': 'vertical', 'at': 0.5, 'fold_from': 'left'}, {'axis': 'horizontal', 'at': 0.6667, 'fold_from': 'bottom'}, {'axis': 'diagonal_main', 'at': 0.6667, 'fold_from': 'top_left'}, {'axis': 'diagonal_anti', 'at': 1.6667, 'fold_from': 'top_right'}]\", \"question 2 (fold_punch): fold 3: folding the bottom part over the horizontal crease at 0.7 sticks out past the paper (the flap is bigger than the part it folds onto) - fold the smaller side; the paper before this fold is the polygon [[0.0, 1.0], [0.5, 0.5], [0.0, 0.0]]; valid folds there include [{'axis': 'vertical', 'at': 0.3333, 'fold_from': 'right'}, {'axis': 'horizontal', 'at': 0.5, 'fold_from': 'bottom'}, {'axis': 'diagonal_main', 'at': 0.6667, 'fold_from': 'top_left'}, {'axis': 'diagonal_anti', 'at': 0.3333, 'fold_from': 'bottom_left'}]\"]",
+   "round 2: LLM call failed (ValueError: reply cut off at max_tokens=8000 (the model ran out of room)) - stopping LLM rounds"
+  ],
+  [
+   "round 1: 2 proposed, 1 still needed, errors: [\"question 2 (fold_punch): fold 2: folding the top part over the horizontal crease at 0.35 sticks out past the paper (the flap is bigger than the part it folds onto) - fold the smaller side; the paper before this fold is the polygon [[0.3, 1.0], [0.65, 1.0], [0.65, 0.0], [0.3, 0.0], [0.0, 0.0], [0.0, 1.0]]; valid folds there include [{'axis': 'vertical', 'at': 0.325, 'fold_from': 'left'}, {'axis': 'horizontal', 'at': 0.5, 'fold_from': 'bottom'}, {'axis': 'diagonal_main', 'at': -0.2375, 'fold_from': 'bottom_right'}, {'axis': 'diagonal_anti', 'at': 0.4125, 'fold_from': 'bottom_left'}]\"]",
+   "round 2: 1 proposed, 0 still needed, errors: []"
+  ]
+ ],
+ "usage": [
+  {
+   "llm_calls": 2,
+   "prompt_tokens": 4674,
+   "completion_tokens": 10889,
+   "seconds": 249.7
+  },
+  {
+   "llm_calls": 2,
+   "prompt_tokens": 4773,
+   "completion_tokens": 9776,
+   "seconds": 291.8
+  }
+ ],
+ "forced_repeat_reason": "repeat of this user's earlier question: it uses exactly the same folds as one you generated before (only the punches differ) - choose clearly different params"
+}

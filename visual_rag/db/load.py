@@ -1,12 +1,16 @@
 """Phase 3: load corpus.jsonl + embedding parquets into Postgres."""
 import json
 import logging
-import os
+import sys
 from pathlib import Path
 
 import pandas as pd
 import psycopg
 from pgvector.psycopg import register_vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rag.ingest import UPSERT_SQL, record_row  # noqa: E402
+from rag.retrieve import DSN  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger(__name__)
@@ -15,34 +19,6 @@ RAG_DATA = Path(__file__).resolve().parents[1] / "data"
 CORPUS_PATH = RAG_DATA / "corpus.jsonl"
 TEXT_PARQUET = RAG_DATA / "embeddings" / "text_dense.parquet"
 IMAGE_PARQUET = RAG_DATA / "embeddings" / "image_dense.parquet"
-DSN = os.environ.get("VISUAL_RAG_DSN", "dbname=visual_rag")
-
-UPSERT_SQL = """
-INSERT INTO questions (
-    question_id, family, sub_type, difficulty, exam_style, tags,
-    correct_option, stem, explanation, embedding_text, image_dir,
-    params, created_at, text_vec, image_vec
-) VALUES (
-    %(question_id)s, %(family)s, %(sub_type)s, %(difficulty)s, %(exam_style)s, %(tags)s,
-    %(correct_option)s, %(stem)s, %(explanation)s, %(embedding_text)s, %(image_dir)s,
-    %(params)s, %(created_at)s, %(text_vec)s, %(image_vec)s
-)
-ON CONFLICT (question_id) DO UPDATE SET
-    family = EXCLUDED.family,
-    sub_type = EXCLUDED.sub_type,
-    difficulty = EXCLUDED.difficulty,
-    exam_style = EXCLUDED.exam_style,
-    tags = EXCLUDED.tags,
-    correct_option = EXCLUDED.correct_option,
-    stem = EXCLUDED.stem,
-    explanation = EXCLUDED.explanation,
-    embedding_text = EXCLUDED.embedding_text,
-    image_dir = EXCLUDED.image_dir,
-    params = EXCLUDED.params,
-    created_at = EXCLUDED.created_at,
-    text_vec = EXCLUDED.text_vec,
-    image_vec = EXCLUDED.image_vec;
-"""
 
 
 def main():
@@ -54,27 +30,7 @@ def main():
 
     conn = psycopg.connect(DSN)
     register_vector(conn)
-
-    rows = []
-    for qid, rec in records.items():
-        rows.append({
-            "question_id": qid,
-            "family": rec["family"],
-            "sub_type": rec["sub_type"],
-            "difficulty": rec["difficulty"],
-            "exam_style": rec["exam_style"],
-            "tags": rec["tags"],
-            "correct_option": rec["correct_option"],
-            "stem": rec["text"]["stem"],
-            "explanation": rec["text"]["explanation"],
-            "embedding_text": rec["embedding_text"],
-            "image_dir": str(Path(rec["image_paths"]["question"]).parent),
-            "params": json.dumps(rec["params"]),
-            "created_at": rec["created_at"],
-            "text_vec": text_vecs.get(qid),
-            "image_vec": image_vecs.get(qid),
-        })
-
+    rows = [record_row(rec, text_vecs.get(qid), image_vecs.get(qid)) for qid, rec in records.items()]
     with conn.cursor() as cur:
         cur.executemany(UPSERT_SQL, rows)
     conn.commit()

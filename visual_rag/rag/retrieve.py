@@ -1,7 +1,6 @@
 """Phase 4: hybrid retrieval — dense text + sparse FTS + optional dense image, RRF-fused, reranked."""
 import logging
 import os
-from pathlib import Path
 
 import psycopg
 from pgvector.psycopg import register_vector
@@ -48,6 +47,21 @@ def _get_reranker():
     return _reranker
 
 
+def encode_text(text):
+    """bge-m3 embedding of one text, unit-normalized (what text_vec stores)."""
+    return _get_text_model().encode([text], normalize_embeddings=True)[0].tolist()
+
+
+def encode_image(img):
+    """SigLIP embedding of one PIL image, unit-normalized (what image_vec stores)."""
+    import torch
+    model, preprocess = _get_image_model()
+    with torch.no_grad():
+        feat = model.encode_image(preprocess(img).unsqueeze(0))
+        feat = feat / feat.norm(dim=-1, keepdim=True)
+    return feat[0].tolist()
+
+
 def _filter_clause(filters):
     if not filters:
         return "", {}
@@ -61,12 +75,13 @@ def _filter_clause(filters):
     return " AND " + " AND ".join(clauses), params
 
 
-def _dense_text_leg(conn, qvec, filters, limit=50):
+def _dense_leg(conn, column, vec, filters, limit=50):
+    """Nearest neighbours by cosine distance on `column` (text_vec or image_vec)."""
     where, params = _filter_clause(filters)
-    params["qvec"] = qvec
+    params["vec"] = vec
     rows = conn.execute(
-        f"SELECT question_id, text_vec <=> %(qvec)s::vector AS dist FROM questions "
-        f"WHERE text_vec IS NOT NULL{where} ORDER BY dist LIMIT {limit}",
+        f"SELECT question_id, {column} <=> %(vec)s::vector AS dist FROM questions "
+        f"WHERE {column} IS NOT NULL{where} ORDER BY dist LIMIT {limit}",
         params).fetchall()
     return [(str(qid), rank + 1, dist) for rank, (qid, dist) in enumerate(rows)]
 
@@ -80,16 +95,6 @@ def _sparse_leg(conn, query, filters, limit=50):
         f"ORDER BY rank DESC LIMIT {limit}",
         params).fetchall()
     return [(str(qid), rank + 1, score) for rank, (qid, score) in enumerate(rows)]
-
-
-def _dense_image_leg(conn, ivec, filters, limit=50):
-    where, params = _filter_clause(filters)
-    params["ivec"] = ivec
-    rows = conn.execute(
-        f"SELECT question_id, image_vec <=> %(ivec)s::vector AS dist FROM questions "
-        f"WHERE image_vec IS NOT NULL{where} ORDER BY dist LIMIT {limit}",
-        params).fetchall()
-    return [(str(qid), rank + 1, dist) for rank, (qid, dist) in enumerate(rows)]
 
 
 def _rrf_fuse(*legs):
@@ -106,20 +111,14 @@ def search(query, image=None, filters=None, top_k=10, rerank=True):
     conn = psycopg.connect(DSN)
     register_vector(conn)
 
-    qvec = _get_text_model().encode([query], normalize_embeddings=True)[0].tolist()
     legs = [
-        ("dense_text", _dense_text_leg(conn, qvec, filters)),
+        ("dense_text", _dense_leg(conn, "text_vec", encode_text(query), filters)),
         ("sparse", _sparse_leg(conn, query, filters)),
     ]
     if image is not None:
-        import torch
         from PIL import Image
-        model, preprocess = _get_image_model()
         img = image if isinstance(image, Image.Image) else Image.open(image).convert("RGB")
-        with torch.no_grad():
-            feat = model.encode_image(preprocess(img).unsqueeze(0))
-            feat = feat / feat.norm(dim=-1, keepdim=True)
-        legs.append(("dense_image", _dense_image_leg(conn, feat[0].tolist(), filters)))
+        legs.append(("dense_image", _dense_leg(conn, "image_vec", encode_image(img), filters)))
 
     rrf_scores, per_leg_ranks = _rrf_fuse(*legs)
     fused = sorted(rrf_scores.items(), key=lambda kv: kv[1], reverse=True)[:20]
@@ -131,7 +130,7 @@ def search(query, image=None, filters=None, top_k=10, rerank=True):
 
     rows = conn.execute(
         "SELECT question_id, family, sub_type, difficulty, embedding_text, "
-        "correct_option, image_dir FROM questions WHERE question_id = ANY(%(ids)s)",
+        "correct_option, image_dir, params FROM questions WHERE question_id = ANY(%(ids)s)",
         {"ids": candidate_ids}).fetchall()
     conn.close()
     by_id = {str(r[0]): r for r in rows}
@@ -140,7 +139,7 @@ def search(query, image=None, filters=None, top_k=10, rerank=True):
     for qid, rrf_score in fused:
         if qid not in by_id:
             continue
-        _, family, sub_type, difficulty, embedding_text, correct_option, image_dir = by_id[qid]
+        _, family, sub_type, difficulty, embedding_text, correct_option, image_dir, params = by_id[qid]
         results.append({
             "question_id": qid,
             "family": family,
@@ -149,6 +148,7 @@ def search(query, image=None, filters=None, top_k=10, rerank=True):
             "embedding_text": embedding_text,
             "correct_option": correct_option,
             "image_dir": image_dir,
+            "params": params,
             "scores": {
                 "dense_text_rank": per_leg_ranks.get(qid, {}).get("dense_text"),
                 "sparse_rank": per_leg_ranks.get(qid, {}).get("sparse"),

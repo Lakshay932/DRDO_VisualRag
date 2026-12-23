@@ -1,4 +1,20 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Secrets — copy visual_rag/.env.example to visual_rag/.env
+.env
+
+# Scratch output of the geometry batch scripts (the real bank lives in data/)
+visual_rag/rag/geometry/data/
+
+# OS / editor / logs
 .DS_Store
+.idea/
+.vscode/
+*.log
+
+# Local graphify knowledge-graph output
+graphify-out/

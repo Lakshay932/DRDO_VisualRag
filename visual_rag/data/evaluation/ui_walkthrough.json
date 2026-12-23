@@ -1,0 +1,74 @@
+{
+ "search page redirects to sign-in without a session": {
+  "pass": true,
+  "detail": ""
+ },
+ "wrong password rejected": {
+  "pass": true,
+  "detail": ""
+ },
+ "sign-in reaches the search page": {
+  "pass": true,
+  "detail": "Examiner 3"
+ },
+ "history section loads": {
+  "pass": true,
+  "detail": "2 questions before"
+ },
+ "search returns results": {
+  "pass": true,
+  "detail": "10 cards"
+ },
+ "result detail opens": {
+  "pass": true,
+  "detail": ""
+ },
+ "family + difficulty filter respected": {
+  "pass": true,
+  "detail": "10 cards"
+ },
+ "export paper downloads a PDF": {
+  "pass": true,
+  "detail": "candidate_paper.pdf"
+ },
+ "export answer key downloads a PDF": {
+  "pass": true,
+  "detail": "answer_key.pdf"
+ },
+ "ask returns an answer": {
+  "pass": true,
+  "detail": ""
+ },
+ "context preview loads": {
+  "pass": true,
+  "detail": ""
+ },
+ "generate run 1 produces a question": {
+  "pass": true,
+  "detail": ""
+ },
+ "generate run 2 produces a question": {
+  "pass": true,
+  "detail": ""
+ },
+ "history grows by the generated questions": {
+  "pass": true,
+  "detail": "2 -> 4"
+ },
+ "export my generated questions": {
+  "pass": true,
+  "detail": ""
+ },
+ "sign-out ends the session": {
+  "pass": true,
+  "detail": ""
+ },
+ "no JavaScript errors": {
+  "pass": true,
+  "detail": ""
+ },
+ "no failed requests": {
+  "pass": true,
+  "detail": ""
+ }
+}
