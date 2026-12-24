@@ -251,9 +251,19 @@ The embeddings are cached in `data/embeddings/`, so loading takes seconds:
 ### 5. Create examiner accounts
 
 ```bash
-.venv/bin/python -m rag.users add examiner1 '<password>' "Examiner 1"
+.venv/bin/python -m rag.users add examiner1 'examiner1pass' "Examiner 1"
+.venv/bin/python -m rag.users add examiner2 'examiner2pass' "Examiner 2"
 .venv/bin/python -m rag.users list
 ```
+
+**Default demo credentials** (created by the commands above):
+
+| Username | Password |
+|---|---|
+| `examiner1` | `examiner1pass` |
+| `examiner2` | `examiner2pass` |
+
+Change a password at any time with `python -m rag.users add <username> '<new_password>' "<Display Name>"`.
 
 ### 6. Run
 
